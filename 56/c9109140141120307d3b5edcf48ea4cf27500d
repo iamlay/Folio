@@ -1,0 +1,116 @@
+Folio.xcodeproj/project.pbxproj
+  h_523b24c2ba7179 1-701
+Folio.xcodeproj/xcshareddata/xcschemes/Folio.xcscheme
+  h_523b24c2ba7179 1-88
+Folio.xcodeproj/xcshareddata/xcschemes/FolioShareExtension.xcscheme
+  h_523b24c2ba7179 1-103
+Folio.xcodeproj/xcuserdata/leichuanying.xcuserdatad/xcschemes/xcschememanagement.plist
+  h_523b24c2ba7179 1-37
+Folio/App/ContentView.swift
+  h_523b24c2ba7179 1-165
+Folio/App/FolioApp.swift
+  h_523b24c2ba7179 1-14
+Folio/App/LaunchSplashView.swift
+  h_523b24c2ba7179 1-617
+Folio/Core/Models/FolioCard.swift
+  h_523b24c2ba7179 1-335
+Folio/Core/Models/SampleData.swift
+  h_523b24c2ba7179 1-140
+Folio/Core/Motion/FolioMotion.swift
+  h_523b24c2ba7179 1-128
+Folio/Core/Motion/HapticManager.swift
+  h_523b24c2ba7179 1-34
+Folio/Core/Motion/MotionManager.swift
+  h_523b24c2ba7179 1-113
+Folio/Core/OCR/CardTextParser.swift
+  h_523b24c2ba7179 1-651
+Folio/Core/OCR/FolioOCRService.swift
+  h_523b24c2ba7179 1-164
+Folio/Core/Print/TicketPrintEngine.swift
+  h_523b24c2ba7179 1-253
+Folio/Core/Storage/FolioBackupService.swift
+  h_523b24c2ba7179 1-129
+Folio/Core/Storage/FolioCardEntity.swift
+  h_523b24c2ba7179 1-222
+Folio/Core/Storage/FolioSharedInbox.swift
+  h_523b24c2ba7179 1-61
+Folio/Core/Storage/FolioWidgetSnapshot.swift
+  h_523b24c2ba7179 1-141
+Folio/Core/Storage/FolioWidgetSyncBridge.swift
+  h_523b24c2ba7179 1-96
+Folio/Core/Store/FolioStoreManager.swift
+  h_523b24c2ba7179 1-190
+Folio/Extensions/ShareExtension/FolioShareExtension.entitlements
+  h_523b24c2ba7179 1-10
+Folio/Extensions/ShareExtension/Info.plist
+  h_523b24c2ba7179 1-41
+Folio/Extensions/ShareExtension/ShareViewController.swift
+  h_523b24c2ba7179 1-215
+Folio/Extensions/Widgets/FolioWidgets.entitlements
+  h_523b24c2ba7179 1-10
+Folio/Extensions/Widgets/FolioWidgets.swift
+  h_523b24c2ba7179 1-631
+Folio/Extensions/Widgets/Info.plist
+  h_523b24c2ba7179 1-29
+Folio/Features/CardTypes/GiftCard/GiftCardBackView.swift
+  h_523b24c2ba7179 1-170
+Folio/Features/CardTypes/GiftCard/GiftCardFrontView.swift
+  h_523b24c2ba7179 1-173
+Folio/Features/CardTypes/TrainTicket/TrainTicketBackView.swift
+  h_523b24c2ba7179 1-105
+Folio/Features/CardTypes/TrainTicket/TrainTicketFrontView.swift
+  h_523b24c2ba7179 1-391
+Folio/Features/Deck/CardDetailOverlay.swift
+  h_523b24c2ba7179 1-296
+Folio/Features/Deck/DeckView.swift
+  h_523b24c2ba7179 1-601
+Folio/Features/Deck/TrashSheet.swift
+  h_523b24c2ba7179 1-154
+Folio/Features/Editor/CardEditorSheet.swift
+  h_523b24c2ba7179 1-702
+Folio/Features/Footprint/FootprintPosterEngine.swift
+  h_523b24c2ba7179 1-401
+Folio/Features/Footprint/RailwayFootprintModel.swift
+  h_523b24c2ba7179 1-301
+Folio/Features/Footprint/RailwayFootprintSheet.swift
+  h_523b24c2ba7179 1-874
+Folio/Features/Onboarding/OnboardingView.swift
+  h_523b24c2ba7179 1-2016
+Folio/Features/PrintStudio/TicketPrintPreviewSheet.swift
+  h_523b24c2ba7179 1-197
+Folio/Features/Pro/FolioProPaywallSheet.swift
+  h_523b24c2ba7179 1-297
+Folio/Features/Settings/SettingsSheet.swift
+  h_523b24c2ba7179 1-360
+Folio/FolioDebug.entitlements
+  h_523b24c2ba7179 1-16
+Folio/FolioRelease.entitlements
+  h_523b24c2ba7179 1-10
+Folio/Info.plist
+  h_523b24c2ba7179 1-63
+Folio/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json
+  h_523b24c2ba7179 1-14
+Folio/Resources/Assets.xcassets/Contents.json
+  h_523b24c2ba7179 1-6
+Folio/Resources/Assets.xcassets/LaunchBackground.colorset/Contents.json
+  h_523b24c2ba7179 1-20
+Folio/Resources/FolioProducts.storekit
+  h_523b24c2ba7179 1-45
+Folio/Resources/Localizable.xcstrings
+  h_523b24c2ba7179 1-1100
+Folio/Resources/PrivacyInfo.xcprivacy
+  h_523b24c2ba7179 1-32
+README.md
+  h_523b24c2ba7179 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "56c9109140141120307d3b5edcf48ea4cf27500d",
+  "prompts": {},
+  "humans": {
+    "h_523b24c2ba7179": {
+      "author": "Ray <1187074543@qq.com>"
+    }
+  }
+}
