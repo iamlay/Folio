@@ -1,0 +1,45 @@
+{
+  "identifier" : "F0110A01-9B2C-4D3E-8F4A-5B6C7D8E9F01",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "18.00",
+      "familyShareable" : true,
+      "internalID" : "6700000001",
+      "localizations" : [
+        {
+          "description" : "一次买断永久解锁 A4 省纸拼版打印、iCloud 私有同步与高级足迹海报主题，无订阅费。",
+          "displayName" : "Foliot Pro（永久买断）",
+          "locale" : "zh_CN"
+        },
+        {
+          "description" : "One-time purchase unlocking A4 multi-ticket printing, private iCloud sync, and premium footprint poster themes forever.",
+          "displayName" : "Foliot Pro (Lifetime)",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.iamlay.folio.pro.lifetime",
+      "referenceName" : "Foliot Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6700000000",
+    "_developerTeamID" : "356DMCBGE9",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "zh_CN",
+    "_storefront" : "CHN",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

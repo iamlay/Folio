@@ -1,0 +1,296 @@
+import SwiftUI
+
+struct CardDetailOverlay: View {
+    @Binding var card: FolioCard
+    var allTickets: [PrintableTicketItem]
+    var namespace: Namespace.ID
+    var onUpdate: (FolioCard) -> Void
+    var onDelete: (FolioCard) -> Void
+    var onDismiss: () -> Void
+
+    private let motion = MotionManager.shared
+    @State private var motionToken: UUID? = nil
+    @State private var isFlipped = false
+    @State private var isUnlocked = false
+    @State private var dragOffset: CGFloat = 0
+    @State private var showCopyToast = false
+    @State private var showPrintSheet = false
+    @State private var showEditSheet = false
+    @State private var showDeleteConfirm = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some View {
+        let backdropOpacity = max(0.0, 1.0 - min(0.75, abs(dragOffset) / 450.0))
+
+        ZStack {
+            // Hardware-accelerated frosted backdrop (replaces expensive full-ScrollView dynamic blur)
+            ZStack {
+                Rectangle()
+                    .fill(.ultraThinMaterial)
+                Color.black.opacity(0.45)
+            }
+            .opacity(backdropOpacity)
+            .ignoresSafeArea()
+            .onTapGesture {
+                dismiss()
+            }
+
+            VStack(spacing: 24) {
+                Spacer()
+
+                // 3D Flippable Card
+                ZStack {
+                    // Front
+                    CardFrontRouterView(
+                        card: card,
+                        motion: isFlipped ? nil : motion
+                    )
+                    .opacity(isFlipped ? 0 : 1)
+                    .rotation3DEffect(
+                        .degrees(isFlipped ? 180 : 0),
+                        axis: (x: 0, y: 1, z: 0),
+                        perspective: 0.45
+                    )
+
+                    // Back
+                    cardBackView
+                        .opacity(isFlipped ? 1 : 0)
+                        .rotation3DEffect(
+                            .degrees(isFlipped ? 0 : -180),
+                            axis: (x: 0, y: 1, z: 0),
+                            perspective: 0.45
+                        )
+                }
+                .matchedGeometryEffect(id: card.id, in: namespace)
+                .padding(.horizontal, 20)
+                .offset(y: dragOffset)
+                .modifier(MotionTiltModifier(motion: motion, enabled: !reduceMotion))
+                .gesture(
+                    DragGesture()
+                        .onChanged { value in
+                            if value.translation.height > 0 {
+                                dragOffset = value.translation.height * 0.72
+                            }
+                        }
+                        .onEnded { value in
+                            if value.translation.height > 120 {
+                                dismiss()
+                            } else {
+                                withAnimation(FolioMotion.heroSpring) {
+                                    dragOffset = 0
+                                }
+                            }
+                        }
+                )
+                .onTapGesture {
+                    flipCard()
+                }
+
+                // Controls Pill
+                HStack(spacing: 14) {
+                    Button {
+                        flipCard()
+                    } label: {
+                        Label(isFlipped ? "查看正面" : "翻转背面", systemImage: "arrow.triangle.2.circlepath")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 12)
+                            .background(.ultraThinMaterial, in: Capsule())
+                            .overlay(Capsule().strokeBorder(.white.opacity(0.22), lineWidth: 0.8))
+                    }
+
+                    Button {
+                        HapticManager.cardTap()
+                        showEditSheet = true
+                    } label: {
+                        Label("编辑", systemImage: "pencil")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 12)
+                            .background(.ultraThinMaterial, in: Capsule())
+                            .overlay(Capsule().strokeBorder(.white.opacity(0.22), lineWidth: 0.8))
+                    }
+                    .accessibilityLabel("编辑卡片")
+
+                    Button(role: .destructive) {
+                        HapticManager.cardTap()
+                        showDeleteConfirm = true
+                    } label: {
+                        Image(systemName: "trash")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(Color(red: 1.0, green: 0.42, blue: 0.40))
+                            .frame(width: 44, height: 44)
+                            .background(.ultraThinMaterial, in: Circle())
+                            .overlay(Circle().strokeBorder(.white.opacity(0.22), lineWidth: 0.8))
+                    }
+                    .accessibilityLabel("删除卡片")
+                    .confirmationDialog(
+                        "将「\(card.title)」移入废纸篓？",
+                        isPresented: $showDeleteConfirm,
+                        titleVisibility: .visible
+                    ) {
+                        Button("移入废纸篓", role: .destructive) {
+                            HapticManager.stampImpact()
+                            onDelete(card)
+                        }
+                        Button("取消", role: .cancel) {}
+                    } message: {
+                        Text("卡片将在废纸篓保留 30 天，期间随时可以恢复。")
+                    }
+
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundStyle(.white)
+                            .frame(width: 44, height: 44)
+                            .background(.ultraThinMaterial, in: Circle())
+                            .overlay(Circle().strokeBorder(.white.opacity(0.22), lineWidth: 0.8))
+                    }
+                    .accessibilityLabel("关闭")
+                }
+
+                // Subtle hint
+                Text(isFlipped ? "轻点卡片翻回正面 · 下拉收起" : "轻点卡片翻转查看敏感信息 / 印章与打印")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.55))
+
+                Spacer()
+            }
+
+            // Copy confirmation toast
+            if showCopyToast {
+                VStack {
+                    Spacer()
+                    Label("兑换码已复制", systemImage: "checkmark.circle.fill")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(.ultraThinMaterial, in: Capsule())
+                        .overlay(Capsule().strokeBorder(.white.opacity(0.2), lineWidth: 0.8))
+                        .padding(.bottom, 50)
+                }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .sheet(isPresented: $showPrintSheet) {
+            if case .trainTicket(let payload) = card.payload {
+                TicketPrintPreviewSheet(
+                    currentCard: card,
+                    currentPayload: payload,
+                    allTickets: allTickets
+                )
+            }
+        }
+        .sheet(isPresented: $showEditSheet) {
+            CardEditorSheet(
+                existingCard: card,
+                onSave: { updated in
+                    onUpdate(updated)
+                },
+                onDelete: { deleted in
+                    onDelete(deleted)
+                }
+            )
+        }
+        .onAppear {
+            updateMotionState()
+        }
+        .onDisappear {
+            releaseMotion()
+        }
+        .onChange(of: scenePhase) { _, _ in
+            updateMotionState()
+        }
+        .onChange(of: reduceMotion) { _, _ in
+            updateMotionState()
+        }
+    }
+
+    private func updateMotionState() {
+        if !reduceMotion && scenePhase == .active {
+            if motionToken == nil {
+                motionToken = motion.beginUpdates()
+            }
+        } else {
+            releaseMotion()
+        }
+    }
+
+    private func releaseMotion() {
+        if let token = motionToken {
+            motion.endUpdates(token)
+            motionToken = nil
+        }
+    }
+
+    @ViewBuilder
+    private var cardBackView: some View {
+        switch card.payload {
+        case .giftCard(let payload):
+            GiftCardBackView(
+                card: card,
+                payload: payload,
+                isUnlocked: $isUnlocked,
+                onCopy: {
+                    withAnimation(FolioMotion.deckSpring) {
+                        showCopyToast = true
+                    }
+                    Task {
+                        try? await Task.sleep(for: .seconds(1.6))
+                        withAnimation(.easeOut(duration: 0.25)) {
+                            showCopyToast = false
+                        }
+                    }
+                },
+                onToggleUsed: {
+                    HapticManager.stampImpact()
+                    withAnimation(FolioMotion.stampSpring) {
+                        if card.status == .used {
+                            card.status = .active
+                            card.redeemedDate = nil
+                        } else {
+                            card.status = .used
+                            card.redeemedDate = Date()
+                        }
+                    }
+                }
+            )
+        case .trainTicket(let payload):
+            TrainTicketBackView(
+                card: card,
+                payload: payload,
+                onTogglePostmark: {
+                    HapticManager.stampImpact()
+                    withAnimation(FolioMotion.stampSpring) {
+                        var updated = payload
+                        updated.hasPostmark.toggle()
+                        card.payload = .trainTicket(updated)
+                    }
+                },
+                onPrintPreview: {
+                    HapticManager.cardTap()
+                    showPrintSheet = true
+                }
+            )
+        }
+    }
+
+    private func flipCard() {
+        HapticManager.cardFlip()
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : FolioMotion.flipSpring) {
+            isFlipped.toggle()
+        }
+    }
+
+    private func dismiss() {
+        HapticManager.cardTap()
+        isUnlocked = false
+        onDismiss()
+    }
+}

@@ -1,0 +1,701 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03BF0E96F8BB9E3DE16B64D8 /* Folio/Core/Motion/FolioMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3A31549E40842E69168F856 /* Folio/Core/Motion/FolioMotion.swift */; };
+		168E961A04598FC656BE8D61 /* Folio/Core/Models/FolioCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19D77FF9720A9FA0652BA921 /* Folio/Core/Models/FolioCard.swift */; };
+		28B8536A5AFBEC3A2A3F8206 /* Folio/Core/OCR/FolioOCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F260CA7B215E4779124BC9 /* Folio/Core/OCR/FolioOCRService.swift */; };
+		333AF410B1A5AC6272F5AC52 /* Folio/Core/OCR/CardTextParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7212686322FD3CDF59F76E6 /* Folio/Core/OCR/CardTextParser.swift */; };
+		4AB1F954FE74D4A71AC280CE /* Folio/Features/Settings/SettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E1DE2BFD6FF246D53F23430 /* Folio/Features/Settings/SettingsSheet.swift */; };
+		58EDF4F36FA6A2B9B81A8D02 /* Folio/Features/CardTypes/GiftCard/GiftCardBackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F537911AB3FFB9728CF7E3AF /* Folio/Features/CardTypes/GiftCard/GiftCardBackView.swift */; };
+		65EFF071B74A6AF865DE7ED6 /* Folio/Features/Editor/CardEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CCE3D72322B41F5A1BAA803 /* Folio/Features/Editor/CardEditorSheet.swift */; };
+		68B5502DABC5DA1BA31F1EBC /* Folio/Core/Motion/HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E4F3B51439D381D782FE092 /* Folio/Core/Motion/HapticManager.swift */; };
+		6EEC31993C7F8272DA63D108 /* Folio/Features/CardTypes/GiftCard/GiftCardFrontView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 015BDAC1AE019C8510E71C7E /* Folio/Features/CardTypes/GiftCard/GiftCardFrontView.swift */; };
+		7AED840508D56D6F24F80E40 /* Folio/Resources/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0307115522CAE9E89DDB0141 /* Folio/Resources/Assets.xcassets */; };
+		7BBE35140EBD3940224ECEB2 /* FolioShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6E6B89CFCA8780B46F1532D2 /* FolioShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		808FCC4A51C4EC388B915FE4 /* Folio/Core/Print/TicketPrintEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8EFD02297911510A2580785 /* Folio/Core/Print/TicketPrintEngine.swift */; };
+		8140822FC343AF18098BD4DF /* Folio/Features/Deck/CardDetailOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF9519B2C9F1478320CA6B1D /* Folio/Features/Deck/CardDetailOverlay.swift */; };
+		8A4ACF94D0A3DC38E9A25149 /* Folio/Features/Deck/TrashSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55AE16A770464A51129281D9 /* Folio/Features/Deck/TrashSheet.swift */; };
+		9192B7C62594B67958385836 /* Folio/Features/PrintStudio/TicketPrintPreviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C557C823F5351B13CA3D473 /* Folio/Features/PrintStudio/TicketPrintPreviewSheet.swift */; };
+		A34FC024A9436C8B0FED7174 /* Folio/Features/CardTypes/TrainTicket/TrainTicketFrontView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9A74096DD1A37FC67C9087 /* Folio/Features/CardTypes/TrainTicket/TrainTicketFrontView.swift */; };
+		A7050BB93ABC314AE702A54A /* Folio/Core/Motion/MotionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 772AF4EA1B31C045BB54721C /* Folio/Core/Motion/MotionManager.swift */; };
+		A90C69925920334AFEBD26AA /* Folio/Extensions/ShareExtension/ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5F461321A3B77F4B86BB529 /* Folio/Extensions/ShareExtension/ShareViewController.swift */; };
+		A9E718492EEF37C27E7366F4 /* Folio/Core/Storage/FolioCardEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72C37F09C1AA120126D564F2 /* Folio/Core/Storage/FolioCardEntity.swift */; };
+		B44CCA7A30D672DA0050CBF3 /* Capability.txt in Resources */ = {isa = PBXBuildFile; fileRef = B44CCA7930D672DA0050CBF3 /* Capability.txt */; };
+		B7E41A9C2D8F4E6A8C109001 /* Folio/Features/Onboarding/OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E41A9C2D8F4E6A8C109002 /* Folio/Features/Onboarding/OnboardingView.swift */; };
+		C6DBDC7122813E8EF8DA96C2 /* Folio/Core/Storage/FolioSharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71344094CEA0EB6FF1995863 /* Folio/Core/Storage/FolioSharedInbox.swift */; };
+		C8EAE346D259EC62EDB9BA5C /* Folio/Features/Deck/DeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F56C88C53DD87D8E97F4B91 /* Folio/Features/Deck/DeckView.swift */; };
+		C9C1304E1E3E12D3B6ED8F74 /* Folio/Core/Storage/FolioBackupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2420E0AF1E1EF79A8E531ECF /* Folio/Core/Storage/FolioBackupService.swift */; };
+		D01461F57C774C11E5FC9823 /* Folio/App/ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1750FDCA313036B896AE4D5 /* Folio/App/ContentView.swift */; };
+		D10000000000000000002001 /* Folio/Core/Storage/FolioWidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000001001 /* Folio/Core/Storage/FolioWidgetSnapshot.swift */; };
+		D10000000000000000002002 /* Folio/Core/Storage/FolioWidgetSyncBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000001002 /* Folio/Core/Storage/FolioWidgetSyncBridge.swift */; };
+		D10000000000000000002003 /* Folio/Core/Storage/FolioWidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000001001 /* Folio/Core/Storage/FolioWidgetSnapshot.swift */; };
+		D10000000000000000002004 /* Folio/Extensions/Widgets/FolioWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000001003 /* Folio/Extensions/Widgets/FolioWidgets.swift */; };
+		D10000000000000000002005 /* FolioWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D10000000000000000001006 /* FolioWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D4A92F8C1E3B4A7C9B012345 /* Folio/App/LaunchSplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A92F8C1E3B4A7C9B012346 /* Folio/App/LaunchSplashView.swift */; };
+		DA5C7404D662836AE05CBC95 /* Folio/Core/Storage/FolioSharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71344094CEA0EB6FF1995863 /* Folio/Core/Storage/FolioSharedInbox.swift */; };
+		E10000000000000000002001 /* Folio/Core/Store/FolioStoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000001001 /* Folio/Core/Store/FolioStoreManager.swift */; };
+		E10000000000000000002002 /* Folio/Features/Pro/FolioProPaywallSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000001002 /* Folio/Features/Pro/FolioProPaywallSheet.swift */; };
+		E4D22D318C352863DFA49999 /* Folio/App/FolioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA1FD7AC39C6445A4647695 /* Folio/App/FolioApp.swift */; };
+		F100A1B2C3D4E5F600001001 /* Folio/Features/Footprint/RailwayFootprintModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100A1B2C3D4E5F600002001 /* Folio/Features/Footprint/RailwayFootprintModel.swift */; };
+		F100A1B2C3D4E5F600001002 /* Folio/Features/Footprint/FootprintPosterEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100A1B2C3D4E5F600002002 /* Folio/Features/Footprint/FootprintPosterEngine.swift */; };
+		F100A1B2C3D4E5F600001003 /* Folio/Features/Footprint/RailwayFootprintSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100A1B2C3D4E5F600002003 /* Folio/Features/Footprint/RailwayFootprintSheet.swift */; };
+		F20000000000000000002001 /* Folio/Resources/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F20000000000000000001001 /* Folio/Resources/PrivacyInfo.xcprivacy */; };
+		F20000000000000000002002 /* Folio/Resources/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F20000000000000000001001 /* Folio/Resources/PrivacyInfo.xcprivacy */; };
+		F20000000000000000002003 /* Folio/Resources/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F20000000000000000001001 /* Folio/Resources/PrivacyInfo.xcprivacy */; };
+		F20000000000000000002004 /* Folio/Resources/Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F20000000000000000001002 /* Folio/Resources/Localizable.xcstrings */; };
+		F53F59F60BA562E0A73879EC /* Folio/Core/Models/SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F99BD3F6C1EA301FE99F1965 /* Folio/Core/Models/SampleData.swift */; };
+		FEFAAC2FB45A92705C22B86B /* Folio/Features/CardTypes/TrainTicket/TrainTicketBackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B74229A1E94301B88874274 /* Folio/Features/CardTypes/TrainTicket/TrainTicketBackView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D10000000000000000003008 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A3D56EF609F2D0DCC84FB0AB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D10000000000000000003001;
+			remoteInfo = FolioWidgets;
+		};
+		E36563412EC63317097A6F01 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A3D56EF609F2D0DCC84FB0AB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7EDEFF4826B37CCE9635FB08;
+			remoteInfo = FolioShareExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		496AF46EC2762DDF91F78F13 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7BBE35140EBD3940224ECEB2 /* FolioShareExtension.appex in Embed Foundation Extensions */,
+				D10000000000000000002005 /* FolioWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		015BDAC1AE019C8510E71C7E /* Folio/Features/CardTypes/GiftCard/GiftCardFrontView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/CardTypes/GiftCard/GiftCardFrontView.swift; sourceTree = "<group>"; };
+		0307115522CAE9E89DDB0141 /* Folio/Resources/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Folio/Resources/Assets.xcassets; sourceTree = "<group>"; };
+		19D77FF9720A9FA0652BA921 /* Folio/Core/Models/FolioCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Models/FolioCard.swift; sourceTree = "<group>"; };
+		1F56C88C53DD87D8E97F4B91 /* Folio/Features/Deck/DeckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/Deck/DeckView.swift; sourceTree = "<group>"; };
+		2420E0AF1E1EF79A8E531ECF /* Folio/Core/Storage/FolioBackupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Storage/FolioBackupService.swift; sourceTree = "<group>"; };
+		3583B67B80F5B6D91FB7136F /* Folio/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Folio/Info.plist; sourceTree = "<group>"; };
+		3CCE3D72322B41F5A1BAA803 /* Folio/Features/Editor/CardEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/Editor/CardEditorSheet.swift; sourceTree = "<group>"; };
+		3DA1FD7AC39C6445A4647695 /* Folio/App/FolioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/App/FolioApp.swift; sourceTree = "<group>"; };
+		45EA539453777076A22BF5A5 /* Folio/Extensions/ShareExtension/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Folio/Extensions/ShareExtension/Info.plist; sourceTree = "<group>"; };
+		4C9A74096DD1A37FC67C9087 /* Folio/Features/CardTypes/TrainTicket/TrainTicketFrontView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/CardTypes/TrainTicket/TrainTicketFrontView.swift; sourceTree = "<group>"; };
+		4E1DE2BFD6FF246D53F23430 /* Folio/Features/Settings/SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/Settings/SettingsSheet.swift; sourceTree = "<group>"; };
+		55AE16A770464A51129281D9 /* Folio/Features/Deck/TrashSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/Deck/TrashSheet.swift; sourceTree = "<group>"; };
+		5B74229A1E94301B88874274 /* Folio/Features/CardTypes/TrainTicket/TrainTicketBackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/CardTypes/TrainTicket/TrainTicketBackView.swift; sourceTree = "<group>"; };
+		6E6B89CFCA8780B46F1532D2 /* FolioShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FolioShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		71344094CEA0EB6FF1995863 /* Folio/Core/Storage/FolioSharedInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Storage/FolioSharedInbox.swift; sourceTree = "<group>"; };
+		72C37F09C1AA120126D564F2 /* Folio/Core/Storage/FolioCardEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Storage/FolioCardEntity.swift; sourceTree = "<group>"; };
+		772AF4EA1B31C045BB54721C /* Folio/Core/Motion/MotionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Motion/MotionManager.swift; sourceTree = "<group>"; };
+		8E4F3B51439D381D782FE092 /* Folio/Core/Motion/HapticManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Motion/HapticManager.swift; sourceTree = "<group>"; };
+		9C557C823F5351B13CA3D473 /* Folio/Features/PrintStudio/TicketPrintPreviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/PrintStudio/TicketPrintPreviewSheet.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B5C /* FolioRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = FolioRelease.entitlements; path = Folio/FolioRelease.entitlements; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B5D /* FolioShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = FolioShareExtension.entitlements; path = Folio/Extensions/ShareExtension/FolioShareExtension.entitlements; sourceTree = "<group>"; };
+		A8EFD02297911510A2580785 /* Folio/Core/Print/TicketPrintEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Print/TicketPrintEngine.swift; sourceTree = "<group>"; };
+		AF9519B2C9F1478320CA6B1D /* Folio/Features/Deck/CardDetailOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/Deck/CardDetailOverlay.swift; sourceTree = "<group>"; };
+		B44CCA7930D672DA0050CBF3 /* Capability.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Capability.txt; sourceTree = "<group>"; };
+		B44CCA7B30D672E70050CBF3 /* FolioDebug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = FolioDebug.entitlements; path = Folio/FolioDebug.entitlements; sourceTree = "<group>"; };
+		B7E41A9C2D8F4E6A8C109002 /* Folio/Features/Onboarding/OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/Onboarding/OnboardingView.swift; sourceTree = "<group>"; };
+		B9F260CA7B215E4779124BC9 /* Folio/Core/OCR/FolioOCRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/OCR/FolioOCRService.swift; sourceTree = "<group>"; };
+		C5F461321A3B77F4B86BB529 /* Folio/Extensions/ShareExtension/ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Extensions/ShareExtension/ShareViewController.swift; sourceTree = "<group>"; };
+		D10000000000000000001001 /* Folio/Core/Storage/FolioWidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Storage/FolioWidgetSnapshot.swift; sourceTree = "<group>"; };
+		D10000000000000000001002 /* Folio/Core/Storage/FolioWidgetSyncBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Storage/FolioWidgetSyncBridge.swift; sourceTree = "<group>"; };
+		D10000000000000000001003 /* Folio/Extensions/Widgets/FolioWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Extensions/Widgets/FolioWidgets.swift; sourceTree = "<group>"; };
+		D10000000000000000001004 /* Folio/Extensions/Widgets/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Folio/Extensions/Widgets/Info.plist; sourceTree = "<group>"; };
+		D10000000000000000001005 /* FolioWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = FolioWidgets.entitlements; path = Folio/Extensions/Widgets/FolioWidgets.entitlements; sourceTree = "<group>"; };
+		D10000000000000000001006 /* FolioWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FolioWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1750FDCA313036B896AE4D5 /* Folio/App/ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/App/ContentView.swift; sourceTree = "<group>"; };
+		D4A92F8C1E3B4A7C9B012346 /* Folio/App/LaunchSplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/App/LaunchSplashView.swift; sourceTree = "<group>"; };
+		E10000000000000000001001 /* Folio/Core/Store/FolioStoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Store/FolioStoreManager.swift; sourceTree = "<group>"; };
+		E10000000000000000001002 /* Folio/Features/Pro/FolioProPaywallSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/Pro/FolioProPaywallSheet.swift; sourceTree = "<group>"; };
+		E10000000000000000001003 /* Folio/Resources/FolioProducts.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Folio/Resources/FolioProducts.storekit; sourceTree = "<group>"; };
+		E9E5DB626B079F5BA11FEDF3 /* Folio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Folio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F100A1B2C3D4E5F600002001 /* Folio/Features/Footprint/RailwayFootprintModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/Footprint/RailwayFootprintModel.swift; sourceTree = "<group>"; };
+		F100A1B2C3D4E5F600002002 /* Folio/Features/Footprint/FootprintPosterEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/Footprint/FootprintPosterEngine.swift; sourceTree = "<group>"; };
+		F100A1B2C3D4E5F600002003 /* Folio/Features/Footprint/RailwayFootprintSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/Footprint/RailwayFootprintSheet.swift; sourceTree = "<group>"; };
+		F20000000000000000001001 /* Folio/Resources/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = Folio/Resources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F20000000000000000001002 /* Folio/Resources/Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Folio/Resources/Localizable.xcstrings; sourceTree = "<group>"; };
+		F3A31549E40842E69168F856 /* Folio/Core/Motion/FolioMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Motion/FolioMotion.swift; sourceTree = "<group>"; };
+		F537911AB3FFB9728CF7E3AF /* Folio/Features/CardTypes/GiftCard/GiftCardBackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/CardTypes/GiftCard/GiftCardBackView.swift; sourceTree = "<group>"; };
+		F7212686322FD3CDF59F76E6 /* Folio/Core/OCR/CardTextParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/OCR/CardTextParser.swift; sourceTree = "<group>"; };
+		F99BD3F6C1EA301FE99F1965 /* Folio/Core/Models/SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Models/SampleData.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6EFAB1ECC0D092E20FE51FCD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		82F7385D4FEF2F2E8083F7F6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000000000000000003003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1507F349832A04790D3C1273 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				B44CCA7930D672DA0050CBF3 /* Capability.txt */,
+				D1750FDCA313036B896AE4D5 /* Folio/App/ContentView.swift */,
+				3DA1FD7AC39C6445A4647695 /* Folio/App/FolioApp.swift */,
+				D4A92F8C1E3B4A7C9B012346 /* Folio/App/LaunchSplashView.swift */,
+				19D77FF9720A9FA0652BA921 /* Folio/Core/Models/FolioCard.swift */,
+				F99BD3F6C1EA301FE99F1965 /* Folio/Core/Models/SampleData.swift */,
+				F3A31549E40842E69168F856 /* Folio/Core/Motion/FolioMotion.swift */,
+				8E4F3B51439D381D782FE092 /* Folio/Core/Motion/HapticManager.swift */,
+				772AF4EA1B31C045BB54721C /* Folio/Core/Motion/MotionManager.swift */,
+				F7212686322FD3CDF59F76E6 /* Folio/Core/OCR/CardTextParser.swift */,
+				B9F260CA7B215E4779124BC9 /* Folio/Core/OCR/FolioOCRService.swift */,
+				A8EFD02297911510A2580785 /* Folio/Core/Print/TicketPrintEngine.swift */,
+				2420E0AF1E1EF79A8E531ECF /* Folio/Core/Storage/FolioBackupService.swift */,
+				72C37F09C1AA120126D564F2 /* Folio/Core/Storage/FolioCardEntity.swift */,
+				71344094CEA0EB6FF1995863 /* Folio/Core/Storage/FolioSharedInbox.swift */,
+				D10000000000000000001001 /* Folio/Core/Storage/FolioWidgetSnapshot.swift */,
+				D10000000000000000001002 /* Folio/Core/Storage/FolioWidgetSyncBridge.swift */,
+				E10000000000000000001001 /* Folio/Core/Store/FolioStoreManager.swift */,
+				C5F461321A3B77F4B86BB529 /* Folio/Extensions/ShareExtension/ShareViewController.swift */,
+				D10000000000000000001003 /* Folio/Extensions/Widgets/FolioWidgets.swift */,
+				F537911AB3FFB9728CF7E3AF /* Folio/Features/CardTypes/GiftCard/GiftCardBackView.swift */,
+				015BDAC1AE019C8510E71C7E /* Folio/Features/CardTypes/GiftCard/GiftCardFrontView.swift */,
+				5B74229A1E94301B88874274 /* Folio/Features/CardTypes/TrainTicket/TrainTicketBackView.swift */,
+				4C9A74096DD1A37FC67C9087 /* Folio/Features/CardTypes/TrainTicket/TrainTicketFrontView.swift */,
+				AF9519B2C9F1478320CA6B1D /* Folio/Features/Deck/CardDetailOverlay.swift */,
+				1F56C88C53DD87D8E97F4B91 /* Folio/Features/Deck/DeckView.swift */,
+				55AE16A770464A51129281D9 /* Folio/Features/Deck/TrashSheet.swift */,
+				3CCE3D72322B41F5A1BAA803 /* Folio/Features/Editor/CardEditorSheet.swift */,
+				F100A1B2C3D4E5F600002001 /* Folio/Features/Footprint/RailwayFootprintModel.swift */,
+				F100A1B2C3D4E5F600002002 /* Folio/Features/Footprint/FootprintPosterEngine.swift */,
+				F100A1B2C3D4E5F600002003 /* Folio/Features/Footprint/RailwayFootprintSheet.swift */,
+				B7E41A9C2D8F4E6A8C109002 /* Folio/Features/Onboarding/OnboardingView.swift */,
+				9C557C823F5351B13CA3D473 /* Folio/Features/PrintStudio/TicketPrintPreviewSheet.swift */,
+				E10000000000000000001002 /* Folio/Features/Pro/FolioProPaywallSheet.swift */,
+				4E1DE2BFD6FF246D53F23430 /* Folio/Features/Settings/SettingsSheet.swift */,
+				0307115522CAE9E89DDB0141 /* Folio/Resources/Assets.xcassets */,
+				E10000000000000000001003 /* Folio/Resources/FolioProducts.storekit */,
+				F20000000000000000001001 /* Folio/Resources/PrivacyInfo.xcprivacy */,
+				F20000000000000000001002 /* Folio/Resources/Localizable.xcstrings */,
+				3583B67B80F5B6D91FB7136F /* Folio/Info.plist */,
+				45EA539453777076A22BF5A5 /* Folio/Extensions/ShareExtension/Info.plist */,
+				D10000000000000000001004 /* Folio/Extensions/Widgets/Info.plist */,
+			);
+			name = Sources;
+			sourceTree = "<group>";
+		};
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+				B44CCA7B30D672E70050CBF3 /* FolioDebug.entitlements */,
+				A1B2C3D4E5F60718293A4B5C /* FolioRelease.entitlements */,
+				A1B2C3D4E5F60718293A4B5D /* FolioShareExtension.entitlements */,
+				D10000000000000000001005 /* FolioWidgets.entitlements */,
+				1507F349832A04790D3C1273 /* Sources */,
+				547D009064F7C3F13BEF3460 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		547D009064F7C3F13BEF3460 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E9E5DB626B079F5BA11FEDF3 /* Folio.app */,
+				6E6B89CFCA8780B46F1532D2 /* FolioShareExtension.appex */,
+				D10000000000000000001006 /* FolioWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7EDEFF4826B37CCE9635FB08 /* FolioShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 024378617F345505653ED528 /* Build configuration list for PBXNativeTarget "FolioShareExtension" */;
+			buildPhases = (
+				95DAD0AC89EF1F52E2DEFFA0 /* Sources */,
+				82F7385D4FEF2F2E8083F7F6 /* Frameworks */,
+				6D28937945D4D810B2D340B2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FolioShareExtension;
+			productName = FolioShareExtension;
+			productReference = 6E6B89CFCA8780B46F1532D2 /* FolioShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CBF827BD5DC0640CBEFAE87A /* Folio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E448BFC952083E66CDD07B2B /* Build configuration list for PBXNativeTarget "Folio" */;
+			buildPhases = (
+				4821909E9BF9E73E471FEA84 /* Sources */,
+				6EFAB1ECC0D092E20FE51FCD /* Frameworks */,
+				F667297ED3AB90EAC07798D4 /* Resources */,
+				496AF46EC2762DDF91F78F13 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A9E32C96EBA78E88DAE1552F /* PBXTargetDependency */,
+				D10000000000000000003009 /* PBXTargetDependency */,
+			);
+			name = Folio;
+			productName = Folio;
+			productReference = E9E5DB626B079F5BA11FEDF3 /* Folio.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D10000000000000000003001 /* FolioWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D10000000000000000003005 /* Build configuration list for PBXNativeTarget "FolioWidgets" */;
+			buildPhases = (
+				D10000000000000000003002 /* Sources */,
+				D10000000000000000003003 /* Frameworks */,
+				D10000000000000000003004 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FolioWidgets;
+			productName = FolioWidgets;
+			productReference = D10000000000000000001006 /* FolioWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A3D56EF609F2D0DCC84FB0AB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					7EDEFF4826B37CCE9635FB08 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					CBF827BD5DC0640CBEFAE87A = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					D10000000000000000003001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "Folio" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 547D009064F7C3F13BEF3460 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CBF827BD5DC0640CBEFAE87A /* Folio */,
+				7EDEFF4826B37CCE9635FB08 /* FolioShareExtension */,
+				D10000000000000000003001 /* FolioWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6D28937945D4D810B2D340B2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F20000000000000000002002 /* Folio/Resources/PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000000000000000003004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F20000000000000000002003 /* Folio/Resources/PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F667297ED3AB90EAC07798D4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B44CCA7A30D672DA0050CBF3 /* Capability.txt in Resources */,
+				7AED840508D56D6F24F80E40 /* Folio/Resources/Assets.xcassets in Resources */,
+				F20000000000000000002001 /* Folio/Resources/PrivacyInfo.xcprivacy in Resources */,
+				F20000000000000000002004 /* Folio/Resources/Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4821909E9BF9E73E471FEA84 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E4D22D318C352863DFA49999 /* Folio/App/FolioApp.swift in Sources */,
+				D01461F57C774C11E5FC9823 /* Folio/App/ContentView.swift in Sources */,
+				D4A92F8C1E3B4A7C9B012345 /* Folio/App/LaunchSplashView.swift in Sources */,
+				168E961A04598FC656BE8D61 /* Folio/Core/Models/FolioCard.swift in Sources */,
+				F53F59F60BA562E0A73879EC /* Folio/Core/Models/SampleData.swift in Sources */,
+				A9E718492EEF37C27E7366F4 /* Folio/Core/Storage/FolioCardEntity.swift in Sources */,
+				C9C1304E1E3E12D3B6ED8F74 /* Folio/Core/Storage/FolioBackupService.swift in Sources */,
+				C6DBDC7122813E8EF8DA96C2 /* Folio/Core/Storage/FolioSharedInbox.swift in Sources */,
+				D10000000000000000002001 /* Folio/Core/Storage/FolioWidgetSnapshot.swift in Sources */,
+				D10000000000000000002002 /* Folio/Core/Storage/FolioWidgetSyncBridge.swift in Sources */,
+				E10000000000000000002001 /* Folio/Core/Store/FolioStoreManager.swift in Sources */,
+				28B8536A5AFBEC3A2A3F8206 /* Folio/Core/OCR/FolioOCRService.swift in Sources */,
+				333AF410B1A5AC6272F5AC52 /* Folio/Core/OCR/CardTextParser.swift in Sources */,
+				808FCC4A51C4EC388B915FE4 /* Folio/Core/Print/TicketPrintEngine.swift in Sources */,
+				A7050BB93ABC314AE702A54A /* Folio/Core/Motion/MotionManager.swift in Sources */,
+				68B5502DABC5DA1BA31F1EBC /* Folio/Core/Motion/HapticManager.swift in Sources */,
+				03BF0E96F8BB9E3DE16B64D8 /* Folio/Core/Motion/FolioMotion.swift in Sources */,
+				C8EAE346D259EC62EDB9BA5C /* Folio/Features/Deck/DeckView.swift in Sources */,
+				8140822FC343AF18098BD4DF /* Folio/Features/Deck/CardDetailOverlay.swift in Sources */,
+				8A4ACF94D0A3DC38E9A25149 /* Folio/Features/Deck/TrashSheet.swift in Sources */,
+				65EFF071B74A6AF865DE7ED6 /* Folio/Features/Editor/CardEditorSheet.swift in Sources */,
+				F100A1B2C3D4E5F600001001 /* Folio/Features/Footprint/RailwayFootprintModel.swift in Sources */,
+				F100A1B2C3D4E5F600001002 /* Folio/Features/Footprint/FootprintPosterEngine.swift in Sources */,
+				F100A1B2C3D4E5F600001003 /* Folio/Features/Footprint/RailwayFootprintSheet.swift in Sources */,
+				B7E41A9C2D8F4E6A8C109001 /* Folio/Features/Onboarding/OnboardingView.swift in Sources */,
+				9192B7C62594B67958385836 /* Folio/Features/PrintStudio/TicketPrintPreviewSheet.swift in Sources */,
+				E10000000000000000002002 /* Folio/Features/Pro/FolioProPaywallSheet.swift in Sources */,
+				4AB1F954FE74D4A71AC280CE /* Folio/Features/Settings/SettingsSheet.swift in Sources */,
+				6EEC31993C7F8272DA63D108 /* Folio/Features/CardTypes/GiftCard/GiftCardFrontView.swift in Sources */,
+				58EDF4F36FA6A2B9B81A8D02 /* Folio/Features/CardTypes/GiftCard/GiftCardBackView.swift in Sources */,
+				A34FC024A9436C8B0FED7174 /* Folio/Features/CardTypes/TrainTicket/TrainTicketFrontView.swift in Sources */,
+				FEFAAC2FB45A92705C22B86B /* Folio/Features/CardTypes/TrainTicket/TrainTicketBackView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		95DAD0AC89EF1F52E2DEFFA0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A90C69925920334AFEBD26AA /* Folio/Extensions/ShareExtension/ShareViewController.swift in Sources */,
+				DA5C7404D662836AE05CBC95 /* Folio/Core/Storage/FolioSharedInbox.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000000000000000003002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D10000000000000000002003 /* Folio/Core/Storage/FolioWidgetSnapshot.swift in Sources */,
+				D10000000000000000002004 /* Folio/Extensions/Widgets/FolioWidgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A9E32C96EBA78E88DAE1552F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7EDEFF4826B37CCE9635FB08 /* FolioShareExtension */;
+			targetProxy = E36563412EC63317097A6F01 /* PBXContainerItemProxy */;
+		};
+		D10000000000000000003009 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D10000000000000000003001 /* FolioWidgets */;
+			targetProxy = D10000000000000000003008 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2714C197EE3D117B46D63FEB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Folio/Extensions/ShareExtension/FolioShareExtension.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 202612191800;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Folio/Extensions/ShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.iamlay.folio.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = FolioShareExtensionDevelopment;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		5168EC249178A1C677D39061 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Folio/FolioRelease.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 202612191800;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Folio/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.iamlay.folio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = FolioDistribution;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		8114F511525968E7AF370D00 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Folio/Extensions/ShareExtension/FolioShareExtension.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 202612191800;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Folio/Extensions/ShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.iamlay.folio.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = FolioShareExtensionDis;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		88A29AB70C762FCDF6D9A1D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		9C3DD18F295F7A74B9917F35 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Folio/FolioDebug.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 202612191800;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Folio/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.iamlay.folio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = FolioDevelopment;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C19BB360D63F1BA9F02BAB59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D10000000000000000003006 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Folio/Extensions/Widgets/FolioWidgets.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 202612191800;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Folio/Extensions/Widgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.iamlay.folio.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = FolioWidgetDevelopment;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D10000000000000000003007 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Folio/Extensions/Widgets/FolioWidgets.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 202612191800;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Folio/Extensions/Widgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.iamlay.folio.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = FolioWidgetDistribution;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		024378617F345505653ED528 /* Build configuration list for PBXNativeTarget "FolioShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2714C197EE3D117B46D63FEB /* Debug */,
+				8114F511525968E7AF370D00 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "Folio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C19BB360D63F1BA9F02BAB59 /* Debug */,
+				88A29AB70C762FCDF6D9A1D3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D10000000000000000003005 /* Build configuration list for PBXNativeTarget "FolioWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D10000000000000000003006 /* Debug */,
+				D10000000000000000003007 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E448BFC952083E66CDD07B2B /* Build configuration list for PBXNativeTarget "Folio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9C3DD18F295F7A74B9917F35 /* Debug */,
+				5168EC249178A1C677D39061 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A3D56EF609F2D0DCC84FB0AB /* Project object */;
+}
