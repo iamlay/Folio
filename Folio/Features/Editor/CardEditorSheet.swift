@@ -71,6 +71,7 @@ struct CardEditorSheet: View {
 
     init(
         existingCard: FolioCard? = nil,
+        initialCategory: CardCategory? = nil,
         initialImport: PendingSharedImport? = nil,
         onSave: @escaping (FolioCard) -> Void,
         onDelete: ((FolioCard) -> Void)? = nil
@@ -80,7 +81,7 @@ struct CardEditorSheet: View {
         self.onSave = onSave
         self.onDelete = onDelete
 
-        let cat = existingCard?.category ?? .giftCard
+        let cat = existingCard?.category ?? initialCategory ?? .giftCard
         _category = State(initialValue: cat)
         _status = State(initialValue: existingCard?.status ?? .active)
         _theme = State(initialValue: existingCard?.theme ?? (cat == .giftCard ? .auroraMist : .railwayBlue))

@@ -8,6 +8,8 @@ struct SettingsSheet: View {
     let activeCount: Int
     let trashedCount: Int
     let isUsingCloudKit: Bool
+    var isEmbeddedInTab: Bool = false
+    var onOpenTrash: (() -> Void)? = nil
     var onReplayOnboarding: () -> Void = {}
 
     @Environment(\.dismiss) private var dismiss
@@ -159,6 +161,30 @@ struct SettingsSheet: View {
                             .font(.system(size: 14, weight: .medium))
                     }
 
+                    if let onOpenTrash {
+                        Button {
+                            HapticManager.cardTap()
+                            onOpenTrash()
+                        } label: {
+                            HStack {
+                                Label("废纸篓", systemImage: "trash")
+                                Spacer()
+                                if trashedCount > 0 {
+                                    Text("\(trashedCount)")
+                                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                                        .foregroundStyle(.white)
+                                        .padding(.horizontal, 8)
+                                        .padding(.vertical, 2)
+                                        .background(Color.red.opacity(0.88), in: Capsule())
+                                } else {
+                                    Text("空")
+                                        .font(.system(size: 13))
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                    }
+
                     if let lastBackupDate {
                         HStack {
                             Text("上次备份")
@@ -240,12 +266,15 @@ struct SettingsSheet: View {
                     }
                 }
             }
-            .navigationTitle("同步与备份")
-            .navigationBarTitleDisplayMode(.inline)
+            .safeAreaPadding(.bottom, isEmbeddedInTab ? 92 : 0)
+            .navigationTitle(isEmbeddedInTab ? "设置" : "同步与备份")
+            .navigationBarTitleDisplayMode(isEmbeddedInTab ? .large : .inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("完成") {
-                        dismiss()
+                if !isEmbeddedInTab {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("完成") {
+                            dismiss()
+                        }
                     }
                 }
             }
