@@ -67,9 +67,9 @@ struct DeckView: View {
             return p.currencyCode.uppercased()
         })
         if currencies.count <= 1, let only = currencies.first {
-            return "待用礼品卡 (\(only))"
+            return L10n.fmt("待用礼品卡 (%@)", only)
         }
-        return "待用礼品卡 (\(currencies.count)种币种)"
+        return L10n.fmt("待用礼品卡 (%lld种币种)", currencies.count)
     }
 
     private var activeGiftCardSummary: String {
@@ -292,7 +292,7 @@ struct DeckView: View {
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(Color(red: 0.96, green: 0.78, blue: 0.45))
                         .frame(width: 38, height: 38)
-                        .background(.ultraThinMaterial, in: Circle())
+                        .background(Color.white.opacity(0.09), in: Circle())
                         .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
                 }
                 .accessibilityLabel("铁路足迹与纪念邮戳墙")
@@ -305,7 +305,7 @@ struct DeckView: View {
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(.white.opacity(0.86))
                         .frame(width: 38, height: 38)
-                        .background(.ultraThinMaterial, in: Circle())
+                        .background(Color.white.opacity(0.09), in: Circle())
                         .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
                 }
                 .accessibilityLabel("同步与备份设置")
@@ -345,7 +345,7 @@ struct DeckView: View {
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(.white.opacity(0.92))
                         .frame(width: 38, height: 38)
-                        .background(.ultraThinMaterial, in: Circle())
+                        .background(Color.white.opacity(0.09), in: Circle())
                         .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
                 }
                 .accessibilityLabel(isExpandedDeck ? "切换为层叠视图" : "展开全部卡片")
@@ -378,8 +378,8 @@ struct DeckView: View {
                 showFootprintSheet = true
             } label: {
                 SummaryGlassCard(
-                    title: "待出行车票 · 足迹馆",
-                    value: "\(activeTicketCount) 张",
+                    title: L10n.tr("待出行车票 · 足迹馆"),
+                    value: L10n.fmt("%lld 张", activeTicketCount),
                     icon: "tram.fill",
                     tint: Color(red: 0.48, green: 0.88, blue: 0.72),
                     showsChevron: true
@@ -391,7 +391,7 @@ struct DeckView: View {
 
     private var filterCapsules: some View {
         HStack(spacing: 10) {
-            FilterCapsule(title: "全部", count: cards.count, isSelected: selectedCategory == nil) {
+            FilterCapsule(title: L10n.tr("全部"), count: cards.count, isSelected: selectedCategory == nil) {
                 HapticManager.cardTap()
                 withAnimation(FolioMotion.deckSpring) {
                     selectedCategory = nil
@@ -434,7 +434,7 @@ struct DeckView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 64)
             } else {
-                VStack(spacing: isExpandedDeck ? 18 : -118) {
+                LazyVStack(spacing: isExpandedDeck ? 18 : -118) {
                     ForEach(Array(items.enumerated()), id: \.element.id) { idx, card in
                         let isSelected = selectedCardID == card.id
 

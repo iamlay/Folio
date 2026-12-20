@@ -23,14 +23,14 @@ struct TrainTripRecord: Identifiable {
     }
 
     var trainTypeLabel: String {
-        guard let prefix = payload.trainNumber.uppercased().first else { return "其他" }
+        guard let prefix = payload.trainNumber.uppercased().first else { return L10n.tr("其他") }
         switch prefix {
-        case "G": return "高铁"
-        case "D", "C": return "动车/城际"
-        case "Z": return "直达"
-        case "T": return "特快"
-        case "K": return "快速"
-        default: return "普速/其他"
+        case "G": return L10n.tr("高铁")
+        case "D", "C": return L10n.tr("动车/城际")
+        case "Z": return L10n.tr("直达")
+        case "T": return L10n.tr("特快")
+        case "K": return L10n.tr("快速")
+        default: return L10n.tr("普速/其他")
         }
     }
 }
@@ -118,9 +118,9 @@ struct RailwayFootprintStats {
 
     var scopeTitle: String {
         if let selectedYear {
-            return "\(selectedYear) 年度铁路足迹"
+            return L10n.fmt("%lld 年度铁路足迹", selectedYear)
         }
-        return "全部铁路足迹"
+        return L10n.tr("全部铁路足迹")
     }
 
     static func build(from cards: [FolioCard], selectedYear: Int?) -> RailwayFootprintStats {

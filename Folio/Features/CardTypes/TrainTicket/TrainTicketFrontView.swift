@@ -251,10 +251,12 @@ struct TrainTicketFrontView: View {
         }
         .aspectRatio(1.586, contentMode: .fit)
         .clipShape(TicketCardShape(cornerRadius: 16, notchRadius: 6))
+        .compositingGroup()
+        .drawingGroup(opaque: false)
         .background {
             TicketCardShape(cornerRadius: 16, notchRadius: 6)
                 .fill(card.theme.gradientColors.last ?? Color.white)
-                .shadow(color: .black.opacity(0.24), radius: 14, x: 0, y: 9)
+                .shadow(color: .black.opacity(0.22), radius: 12, x: 0, y: 7)
         }
     }
 }

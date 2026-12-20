@@ -12,9 +12,9 @@ enum FootprintPosterTheme: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .darkGallery: return "暗夜美术馆"
-        case .vintagePaper: return "复古手账纸"
-        case .railwayBlue: return "经典铁路蓝"
+        case .darkGallery: return L10n.tr("暗夜美术馆")
+        case .vintagePaper: return L10n.tr("复古手账纸")
+        case .railwayBlue: return L10n.tr("经典铁路蓝")
         }
     }
 
@@ -75,8 +75,8 @@ enum FootprintPosterLayout: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .summaryPoster: return "年度收藏海报"
-        case .ticketStrip: return "票根收藏长图"
+        case .summaryPoster: return L10n.tr("年度收藏海报")
+        case .ticketStrip: return L10n.tr("票根收藏长图")
         }
     }
 }

@@ -25,16 +25,15 @@ struct SpecularSheenView: View {
                 LinearGradient(
                     stops: [
                         .init(color: .clear, location: 0.0),
-                        .init(color: .white.opacity(intensity * 0.35), location: 0.32),
-                        .init(color: .white.opacity(intensity), location: 0.48),
-                        .init(color: .white.opacity(intensity * 0.28), location: 0.64),
+                        .init(color: .white.opacity(intensity * 0.24), location: 0.32),
+                        .init(color: .white.opacity(intensity * 0.62), location: 0.48),
+                        .init(color: .white.opacity(intensity * 0.20), location: 0.64),
                         .init(color: .clear, location: 1.0)
                     ],
                     startPoint: UnitPoint(x: startX, y: startY),
                     endPoint: UnitPoint(x: endX, y: endY)
                 )
             )
-            .blendMode(.overlay)
             .allowsHitTesting(false)
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)

@@ -104,10 +104,12 @@ struct GiftCardFrontView: View {
         }
         .aspectRatio(1.586, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .compositingGroup()
+        .drawingGroup(opaque: false)
         .background {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .fill(card.theme.gradientColors.last ?? Color.black)
-                .shadow(color: .black.opacity(0.28), radius: 16, x: 0, y: 10)
+                .shadow(color: .black.opacity(0.24), radius: 12, x: 0, y: 8)
         }
     }
 }

@@ -49,6 +49,7 @@
 		F20000000000000000002002 /* Folio/Resources/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F20000000000000000001001 /* Folio/Resources/PrivacyInfo.xcprivacy */; };
 		F20000000000000000002003 /* Folio/Resources/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F20000000000000000001001 /* Folio/Resources/PrivacyInfo.xcprivacy */; };
 		F20000000000000000002004 /* Folio/Resources/Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F20000000000000000001002 /* Folio/Resources/Localizable.xcstrings */; };
+		F30000000000000000002001 /* Folio/Core/Localization/FolioLanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30000000000000000001001 /* Folio/Core/Localization/FolioLanguageManager.swift */; };
 		F53F59F60BA562E0A73879EC /* Folio/Core/Models/SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F99BD3F6C1EA301FE99F1965 /* Folio/Core/Models/SampleData.swift */; };
 		FEFAAC2FB45A92705C22B86B /* Folio/Features/CardTypes/TrainTicket/TrainTicketBackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B74229A1E94301B88874274 /* Folio/Features/CardTypes/TrainTicket/TrainTicketBackView.swift */; };
 /* End PBXBuildFile section */
@@ -131,6 +132,7 @@
 		F100A1B2C3D4E5F600002003 /* Folio/Features/Footprint/RailwayFootprintSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/Footprint/RailwayFootprintSheet.swift; sourceTree = "<group>"; };
 		F20000000000000000001001 /* Folio/Resources/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = Folio/Resources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F20000000000000000001002 /* Folio/Resources/Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Folio/Resources/Localizable.xcstrings; sourceTree = "<group>"; };
+		F30000000000000000001001 /* Folio/Core/Localization/FolioLanguageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Localization/FolioLanguageManager.swift; sourceTree = "<group>"; };
 		F3A31549E40842E69168F856 /* Folio/Core/Motion/FolioMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Motion/FolioMotion.swift; sourceTree = "<group>"; };
 		F537911AB3FFB9728CF7E3AF /* Folio/Features/CardTypes/GiftCard/GiftCardBackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/CardTypes/GiftCard/GiftCardBackView.swift; sourceTree = "<group>"; };
 		F7212686322FD3CDF59F76E6 /* Folio/Core/OCR/CardTextParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/OCR/CardTextParser.swift; sourceTree = "<group>"; };
@@ -169,6 +171,7 @@
 				D1750FDCA313036B896AE4D5 /* Folio/App/ContentView.swift */,
 				3DA1FD7AC39C6445A4647695 /* Folio/App/FolioApp.swift */,
 				D4A92F8C1E3B4A7C9B012346 /* Folio/App/LaunchSplashView.swift */,
+				F30000000000000000001001 /* Folio/Core/Localization/FolioLanguageManager.swift */,
 				19D77FF9720A9FA0652BA921 /* Folio/Core/Models/FolioCard.swift */,
 				F99BD3F6C1EA301FE99F1965 /* Folio/Core/Models/SampleData.swift */,
 				F3A31549E40842E69168F856 /* Folio/Core/Motion/FolioMotion.swift */,
@@ -370,6 +373,7 @@
 				E4D22D318C352863DFA49999 /* Folio/App/FolioApp.swift in Sources */,
 				D01461F57C774C11E5FC9823 /* Folio/App/ContentView.swift in Sources */,
 				D4A92F8C1E3B4A7C9B012345 /* Folio/App/LaunchSplashView.swift in Sources */,
+				F30000000000000000002001 /* Folio/Core/Localization/FolioLanguageManager.swift in Sources */,
 				168E961A04598FC656BE8D61 /* Folio/Core/Models/FolioCard.swift in Sources */,
 				F53F59F60BA562E0A73879EC /* Folio/Core/Models/SampleData.swift in Sources */,
 				A9E718492EEF37C27E7366F4 /* Folio/Core/Storage/FolioCardEntity.swift in Sources */,
@@ -443,7 +447,7 @@
 				CODE_SIGN_ENTITLEMENTS = Folio/Extensions/ShareExtension/FolioShareExtension.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 202612191800;
+				CURRENT_PROJECT_VERSION = 202612201400;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -475,7 +479,7 @@
 				CODE_SIGN_ENTITLEMENTS = Folio/FolioRelease.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 202612191800;
+				CURRENT_PROJECT_VERSION = 202612201400;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -505,7 +509,7 @@
 				CODE_SIGN_ENTITLEMENTS = Folio/Extensions/ShareExtension/FolioShareExtension.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 202612191800;
+				CURRENT_PROJECT_VERSION = 202612201400;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -551,7 +555,7 @@
 				CODE_SIGN_ENTITLEMENTS = Folio/FolioDebug.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 202612191800;
+				CURRENT_PROJECT_VERSION = 202612201400;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -599,7 +603,7 @@
 				CODE_SIGN_ENTITLEMENTS = Folio/Extensions/Widgets/FolioWidgets.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 202612191800;
+				CURRENT_PROJECT_VERSION = 202612201400;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -631,7 +635,7 @@
 				CODE_SIGN_ENTITLEMENTS = Folio/Extensions/Widgets/FolioWidgets.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 202612191800;
+				CURRENT_PROJECT_VERSION = 202612201400;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
 				GENERATE_INFOPLIST_FILE = NO;

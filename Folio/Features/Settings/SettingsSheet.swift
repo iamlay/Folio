@@ -14,6 +14,7 @@ struct SettingsSheet: View {
     @Environment(\.modelContext) private var modelContext
 
     @State private var store = FolioStoreManager.shared
+    @State private var languageManager = FolioLanguageManager.shared
     @State private var paywallTrigger: ProFeatureTrigger? = nil
 
     @State private var iCloudSyncEnabled = FolioSyncPreference.isICloudEnabled
@@ -106,35 +107,41 @@ struct SettingsSheet: View {
                     }
                     .padding(.vertical, 4)
 
-                    Toggle(isOn: $iCloudSyncEnabled) {
-                        HStack(spacing: 6) {
-                            Text("启用 iCloud 私有同步")
-                            if !store.isProUnlocked {
-                                Text("PRO")
-                                    .font(.system(size: 9, weight: .bold, design: .rounded))
-                                    .foregroundStyle(.black)
-                                    .padding(.horizontal, 5)
-                                    .padding(.vertical, 2)
-                                    .background(Color(red: 0.96, green: 0.78, blue: 0.45), in: Capsule())
+                    if FolioModelContainerFactory.isCloudKitConfiguredInEntitlements {
+                        Toggle(isOn: $iCloudSyncEnabled) {
+                            HStack(spacing: 6) {
+                                Text("启用 iCloud 私有同步")
+                                if !store.isProUnlocked {
+                                    Text("PRO")
+                                        .font(.system(size: 9, weight: .bold, design: .rounded))
+                                        .foregroundStyle(.black)
+                                        .padding(.horizontal, 5)
+                                        .padding(.vertical, 2)
+                                        .background(Color(red: 0.96, green: 0.78, blue: 0.45), in: Capsule())
+                                }
                             }
                         }
-                    }
-                    .onChange(of: iCloudSyncEnabled) { _, newValue in
-                        if newValue && !store.isProUnlocked {
-                            iCloudSyncEnabled = false
-                            paywallTrigger = .iCloudSync
+                        .onChange(of: iCloudSyncEnabled) { _, newValue in
+                            if newValue && !store.isProUnlocked {
+                                iCloudSyncEnabled = false
+                                paywallTrigger = .iCloudSync
+                                HapticManager.cardTap()
+                                return
+                            }
+                            FolioSyncPreference.isICloudEnabled = newValue
+                            showRestartHint = true
                             HapticManager.cardTap()
-                            return
                         }
-                        FolioSyncPreference.isICloudEnabled = newValue
-                        showRestartHint = true
-                        HapticManager.cardTap()
-                    }
 
-                    if showRestartHint {
-                        Label("同步开关变更将在重新启动 Foliot 后生效。", systemImage: "arrow.clockwise.circle")
+                        if showRestartHint {
+                            Label("同步开关变更将在重新启动 Foliot 后生效。", systemImage: "arrow.clockwise.circle")
+                                .font(.system(size: 12))
+                                .foregroundStyle(.orange)
+                        }
+                    } else {
+                        Label("当前版本使用纯本地安全存储，推荐使用下方 JSON 导出进行备份迁移。", systemImage: "lock.shield")
                             .font(.system(size: 12))
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(.secondary)
                     }
                 } header: {
                     Text("iCloud 私有同步（CloudKit）")
@@ -188,6 +195,17 @@ struct SettingsSheet: View {
                     Text("本地 JSON 备份与恢复")
                 } footer: {
                     Text("导出的 JSON 包含礼品卡兑换码等明文信息，建议保存至受密码保护的 iCloud 云盘或个人安全目录。恢复时按卡片 ID 自动去重合并，不会产生重复卡片。")
+                }
+
+                // Appearance & Language
+                Section("语言") {
+                    Picker(selection: $languageManager.selectedLanguage) {
+                        ForEach(AppLanguage.allCases) { lang in
+                            Text(lang.displayName).tag(lang)
+                        }
+                    } label: {
+                        Label("应用语言", systemImage: "globe")
+                    }
                 }
 
                 // Privacy & About

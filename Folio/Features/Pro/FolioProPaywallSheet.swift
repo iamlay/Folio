@@ -167,7 +167,7 @@ struct FolioProPaywallSheet: View {
 
                     VStack(alignment: .leading, spacing: 3) {
                         HStack(spacing: 6) {
-                            Text(perk.title)
+                            Text(L10n.tr(perk.title))
                                 .font(.system(size: 14.5, weight: .semibold))
                                 .foregroundStyle(.white)
                             if isHighlighted {
@@ -179,7 +179,7 @@ struct FolioProPaywallSheet: View {
                                     .background(perk.tint, in: Capsule())
                             }
                         }
-                        Text(perk.detail)
+                        Text(L10n.tr(perk.detail))
                             .font(.system(size: 12))
                             .foregroundStyle(.white.opacity(0.58))
                             .fixedSize(horizontal: false, vertical: true)

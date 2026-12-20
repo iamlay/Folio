@@ -13,26 +13,26 @@ enum ProFeatureTrigger: String, Identifiable {
     var headline: String {
         switch self {
         case .general:
-            return "一次买断，永久珍藏"
+            return L10n.tr("一次买断，永久珍藏")
         case .a4Imposition:
-            return "解锁 A4 省纸多张拼版打印"
+            return L10n.tr("解锁 A4 省纸多张拼版打印")
         case .iCloudSync:
-            return "解锁 iCloud 私有跨设备同步"
+            return L10n.tr("解锁 iCloud 私有跨设备同步")
         case .posterThemes:
-            return "解锁高级海报主题与票根长图"
+            return L10n.tr("解锁高级海报主题与票根长图")
         }
     }
 
     var subtitle: String {
         switch self {
         case .general:
-            return "告别按月订阅，一次性解锁 Foliot 全部专业收藏与导出工具。"
+            return L10n.tr("告别按月订阅，一次性解锁 Foliot 全部专业收藏与导出工具。")
         case .a4Imposition:
-            return "单张 1:1 打印永久免费；升级 Pro 即可将多张火车票拼入单页 A4（每页最多 8 张）并批量导出。"
+            return L10n.tr("单张 1:1 打印永久免费；升级 Pro 即可将多张火车票拼入单页 A4（每页最多 8 张）并批量导出。")
         case .iCloudSync:
-            return "本地存储与 JSON 备份永久免费；升级 Pro 即可通过您个人的私有 CloudKit 自动跨设备同步。"
+            return L10n.tr("本地存储与 JSON 备份永久免费；升级 Pro 即可通过您个人的私有 CloudKit 自动跨设备同步。")
         case .posterThemes:
-            return "暗夜美术馆年度海报永久免费；升级 Pro 解锁复古手账纸、经典铁路蓝与票根收藏长图导出。"
+            return L10n.tr("暗夜美术馆年度海报永久免费；升级 Pro 解锁复古手账纸、经典铁路蓝与票根收藏长图导出。")
         }
     }
 }

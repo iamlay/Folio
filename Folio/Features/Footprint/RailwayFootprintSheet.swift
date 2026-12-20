@@ -17,6 +17,7 @@ struct RailwayFootprintSheet: View {
         case cities = "城市足迹"
 
         var id: String { rawValue }
+        var title: String { L10n.tr(rawValue) }
     }
 
     private var stats: RailwayFootprintStats {
@@ -177,25 +178,25 @@ struct RailwayFootprintSheet: View {
     private var overviewMetricsGrid: some View {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
             metricCard(
-                title: "收藏车票",
-                value: "\(stats.tripCount) 张",
+                title: L10n.tr("收藏车票"),
+                value: L10n.fmt("%lld 张", stats.tripCount),
                 icon: "ticket.fill",
                 tint: Color(red: 0.48, green: 0.78, blue: 1.0)
             )
             metricCard(
-                title: "打卡城市",
-                value: "\(stats.cityCount) 座",
+                title: L10n.tr("打卡城市"),
+                value: L10n.fmt("%lld 座", stats.cityCount),
                 icon: "mappin.and.ellipse",
                 tint: Color(red: 0.48, green: 0.88, blue: 0.72)
             )
             metricCard(
-                title: "已集邮戳",
-                value: "\(stats.postmarkCount) 枚",
+                title: L10n.tr("已集邮戳"),
+                value: L10n.fmt("%lld 枚", stats.postmarkCount),
                 icon: "seal.fill",
                 tint: Color(red: 0.94, green: 0.48, blue: 0.48)
             )
             metricCard(
-                title: "累计票面",
+                title: L10n.tr("累计票面"),
                 value: stats.formattedTotalSpend,
                 icon: "yensign.circle.fill",
                 tint: Color(red: 0.96, green: 0.76, blue: 0.42)
@@ -239,7 +240,7 @@ struct RailwayFootprintSheet: View {
                         activeTab = tab
                     }
                 } label: {
-                    Text(tab.rawValue)
+                    Text(tab.title)
                         .font(.system(size: 13, weight: isSelected ? .semibold : .medium))
                         .foregroundStyle(isSelected ? .white : .white.opacity(0.6))
                         .frame(maxWidth: .infinity)

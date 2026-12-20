@@ -22,9 +22,6 @@ final class FolioCardEntity {
     var createdAt: Date = Date()
     var updatedAt: Date = Date()
 
-    @Transient private var cachedPayloadData: Data? = nil
-    @Transient private var cachedPayload: CardPayload? = nil
-
     private static let payloadEncoder = JSONEncoder()
     private static let payloadDecoder = JSONDecoder()
 
@@ -41,8 +38,7 @@ final class FolioCardEntity {
         self.notes = card.notes
         let encoded = (try? Self.payloadEncoder.encode(card.payload)) ?? Data()
         self.payloadData = encoded
-        self.cachedPayloadData = encoded
-        self.cachedPayload = card.payload
+        FolioPayloadDecodeCache.store(card.payload, for: encoded)
         self.deletedAt = card.deletedAt
         self.createdAt = Date()
         self.updatedAt = Date()
@@ -60,8 +56,7 @@ final class FolioCardEntity {
         self.notes = card.notes
         if let encoded = try? Self.payloadEncoder.encode(card.payload) {
             self.payloadData = encoded
-            self.cachedPayloadData = encoded
-            self.cachedPayload = card.payload
+            FolioPayloadDecodeCache.store(card.payload, for: encoded)
         }
         self.deletedAt = card.deletedAt
         self.updatedAt = Date()
@@ -77,14 +72,13 @@ final class FolioCardEntity {
         }
 
         let payload: CardPayload
-        if let cachedPayload, cachedPayloadData == payloadData {
-            payload = cachedPayload
+        if let cached = FolioPayloadDecodeCache.lookup(for: payloadData) {
+            payload = cached
         } else {
             guard let decoded = try? Self.payloadDecoder.decode(CardPayload.self, from: payloadData) else {
                 return nil
             }
-            self.cachedPayloadData = payloadData
-            self.cachedPayload = decoded
+            FolioPayloadDecodeCache.store(decoded, for: payloadData)
             payload = decoded
         }
 
@@ -102,6 +96,26 @@ final class FolioCardEntity {
             payload: payload,
             deletedAt: deletedAt
         )
+    }
+}
+
+private enum FolioPayloadDecodeCache {
+    private static let lock = NSLock()
+    private static var storage: [Data: CardPayload] = [:]
+
+    static func lookup(for data: Data) -> CardPayload? {
+        lock.lock()
+        defer { lock.unlock() }
+        return storage[data]
+    }
+
+    static func store(_ payload: CardPayload, for data: Data) {
+        lock.lock()
+        defer { lock.unlock() }
+        if storage.count > 256 {
+            storage.removeAll(keepingCapacity: true)
+        }
+        storage[data] = payload
     }
 }
 
@@ -132,12 +146,29 @@ enum FolioModelContainerFactory {
         let isUsingCloudKit: Bool
     }
 
+    /// Compile-time gate matching whether `FolioDebug.entitlements` / `FolioRelease.entitlements`
+    /// and the active Provisioning Profiles include `CloudKit` + `iCloud.com.iamlay.folio`.
+    /// Flip to `true` only after enabling iCloud (CloudKit) in both entitlements & Apple Developer Portal.
+    static let isCloudKitConfiguredInEntitlements = true
+
+    /// Safely checks whether the current build is configured for CloudKit private sync.
+    static func isCloudKitEntitled(containerID: String = FolioSyncPreference.cloudContainerIdentifier) -> Bool {
+        guard isCloudKitConfiguredInEntitlements else {
+            return false
+        }
+        #if targetEnvironment(simulator)
+        return false
+        #else
+        return FileManager.default.ubiquityIdentityToken != nil
+        #endif
+    }
+
     /// Creates a SwiftData ModelContainer with CloudKit private sync when enabled and entitled,
     /// gracefully falling back to local-only persistence if CloudKit is unavailable.
     static func makeContainer() -> BuildResult {
         let schema = Schema([FolioCardEntity.self])
 
-        if FolioSyncPreference.isICloudEnabled {
+        if FolioSyncPreference.isICloudEnabled && isCloudKitEntitled() {
             let cloudConfig = ModelConfiguration(
                 "FolioStore",
                 schema: schema,
@@ -218,5 +249,39 @@ enum FolioSeedService {
         }
         try? context.save()
         defaults.set(true, forKey: seededKey)
+    }
+}
+
+@MainActor
+enum FolioDeduplicationService {
+    /// Deduplicates entities sharing the same `id` (which can occur after CloudKit sync
+    /// because CloudKit does not permit `@Attribute(.unique)` constraints).
+    /// Keeps the most recently updated copy and removes redundant duplicates.
+    static func deduplicateIfNeeded(in context: ModelContext) {
+        let descriptor = FetchDescriptor<FolioCardEntity>()
+        guard let all = try? context.fetch(descriptor), all.count > 1 else { return }
+
+        var grouped: [UUID: [FolioCardEntity]] = [:]
+        for entity in all {
+            grouped[entity.id, default: []].append(entity)
+        }
+
+        var removedAny = false
+        for (_, group) in grouped where group.count > 1 {
+            let sorted = group.sorted { lhs, rhs in
+                if lhs.updatedAt != rhs.updatedAt {
+                    return lhs.updatedAt > rhs.updatedAt
+                }
+                return lhs.createdAt > rhs.createdAt
+            }
+            for duplicate in sorted.dropFirst() {
+                context.delete(duplicate)
+                removedAny = true
+            }
+        }
+
+        if removedAny {
+            try? context.save()
+        }
     }
 }

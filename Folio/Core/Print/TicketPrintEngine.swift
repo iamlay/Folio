@@ -9,8 +9,8 @@ enum PrintLayoutMode: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .single: return "单张 1:1"
-        case .a4Grid: return "A4 拼版 (最多8张/页)"
+        case .single: return L10n.tr("单张 1:1")
+        case .a4Grid: return L10n.tr("A4 拼版 (最多8张/页)")
         }
     }
 }

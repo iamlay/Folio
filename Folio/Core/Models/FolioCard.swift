@@ -9,8 +9,8 @@ enum CardCategory: String, CaseIterable, Identifiable, Codable {
 
     var displayName: String {
         switch self {
-        case .giftCard: return "礼品卡"
-        case .trainTicket: return "火车票"
+        case .giftCard: return L10n.tr("礼品卡")
+        case .trainTicket: return L10n.tr("火车票")
         }
     }
 
@@ -32,10 +32,10 @@ enum CardStatus: String, CaseIterable, Identifiable, Codable {
 
     var displayName: String {
         switch self {
-        case .active: return "待使用"
-        case .used: return "已使用"
-        case .expired: return "已过期"
-        case .archived: return "已归档"
+        case .active: return L10n.tr("待使用")
+        case .used: return L10n.tr("已使用")
+        case .expired: return L10n.tr("已过期")
+        case .archived: return L10n.tr("已归档")
         }
     }
 

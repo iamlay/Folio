@@ -14,14 +14,20 @@ struct ContentView: View {
     @State private var deckRevealed = false
 
     private var activeCards: [FolioCard] {
-        entities.filter { $0.deletedAt == nil }.compactMap { $0.toDomain() }
+        var seen = Set<UUID>()
+        return entities
+            .filter { $0.deletedAt == nil }
+            .compactMap { $0.toDomain() }
+            .filter { seen.insert($0.id).inserted }
     }
 
     private var trashedCards: [FolioCard] {
-        entities
+        var seen = Set<UUID>()
+        return entities
             .filter { $0.deletedAt != nil }
             .sorted { ($0.deletedAt ?? .distantPast) > ($1.deletedAt ?? .distantPast) }
             .compactMap { $0.toDomain() }
+            .filter { seen.insert($0.id).inserted }
     }
 
     var body: some View {
@@ -109,12 +115,14 @@ struct ContentView: View {
             }
         }
         .task {
+            FolioDeduplicationService.deduplicateIfNeeded(in: modelContext)
             FolioTrashService.purgeExpired(in: modelContext)
             FolioSeedService.seedIfNeeded(in: modelContext)
             checkPendingSharedImport()
             syncWidgets()
         }
         .onChange(of: entities.count) { _, _ in
+            FolioDeduplicationService.deduplicateIfNeeded(in: modelContext)
             syncWidgets()
         }
         .onOpenURL { url in
