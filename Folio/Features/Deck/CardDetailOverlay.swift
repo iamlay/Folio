@@ -3,6 +3,7 @@ import SwiftUI
 struct CardDetailOverlay: View {
     @Binding var card: FolioCard
     var allTickets: [PrintableTicketItem]
+    var heroID: String
     var namespace: Namespace.ID
     var onUpdate: (FolioCard) -> Void
     var onDelete: (FolioCard) -> Void
@@ -13,6 +14,8 @@ struct CardDetailOverlay: View {
     @State private var isFlipped = false
     @State private var isUnlocked = false
     @State private var dragOffset: CGFloat = 0
+    @State private var chromeVisible = false
+    @State private var isDismissing = false
     @State private var showCopyToast = false
     @State private var showPrintSheet = false
     @State private var showEditSheet = false
@@ -21,7 +24,8 @@ struct CardDetailOverlay: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        let backdropOpacity = max(0.0, 1.0 - min(0.75, abs(dragOffset) / 450.0))
+        let dragFade = max(0.0, 1.0 - min(0.75, abs(dragOffset) / 450.0))
+        let backdropOpacity = chromeVisible ? dragFade : 0.0
 
         ZStack {
             // Hardware-accelerated frosted backdrop (replaces expensive full-ScrollView dynamic blur)
@@ -44,7 +48,7 @@ struct CardDetailOverlay: View {
                     // Front
                     CardFrontRouterView(
                         card: card,
-                        motion: isFlipped ? nil : motion
+                        motion: (isFlipped || isDismissing) ? nil : motion
                     )
                     .opacity(isFlipped ? 0 : 1)
                     .rotation3DEffect(
@@ -62,10 +66,10 @@ struct CardDetailOverlay: View {
                             perspective: 0.45
                         )
                 }
-                .matchedGeometryEffect(id: card.id, in: namespace)
+                .matchedGeometryEffect(id: heroID, in: namespace)
                 .padding(.horizontal, 20)
                 .offset(y: dragOffset)
-                .modifier(MotionTiltModifier(motion: motion, enabled: !reduceMotion))
+                .modifier(MotionTiltModifier(motion: motion, enabled: !reduceMotion && !isDismissing))
                 .gesture(
                     DragGesture()
                         .onChanged { value in
@@ -153,11 +157,14 @@ struct CardDetailOverlay: View {
                     }
                     .accessibilityLabel("关闭")
                 }
+                .opacity(chromeVisible ? 1 : 0)
+                .offset(y: chromeVisible ? 0 : 14)
 
                 // Subtle hint
                 Text(isFlipped ? "轻点卡片翻回正面 · 下拉收起" : "轻点卡片翻转查看敏感信息 / 印章与打印")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.white.opacity(0.55))
+                    .opacity(chromeVisible ? 1 : 0)
 
                 Spacer()
             }
@@ -200,6 +207,9 @@ struct CardDetailOverlay: View {
         }
         .onAppear {
             updateMotionState()
+            withAnimation(.easeOut(duration: 0.22)) {
+                chromeVisible = true
+            }
         }
         .onDisappear {
             releaseMotion()
@@ -289,8 +299,18 @@ struct CardDetailOverlay: View {
     }
 
     private func dismiss() {
+        guard !isDismissing else { return }
+        isDismissing = true
         HapticManager.cardTap()
+        releaseMotion()
         isUnlocked = false
-        onDismiss()
+        withAnimation(.easeOut(duration: 0.16)) {
+            chromeVisible = false
+        }
+        withAnimation(FolioMotion.heroSpring) {
+            isFlipped = false
+            dragOffset = 0
+            onDismiss()
+        }
     }
 }

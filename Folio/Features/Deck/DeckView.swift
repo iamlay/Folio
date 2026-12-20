@@ -48,8 +48,12 @@ struct DeckView: View {
     @State private var activeFolder: CardCategory? = nil
     @State private var activeUpcomingID: UUID? = nil
     @State private var selectedCardID: UUID? = nil
+    @State private var selectedCardHeroID: String? = nil
     @State private var isExpandedDeck = false
+    @State private var containerWidth: CGFloat = 390
     @State private var deckCardWidth: CGFloat = 350
+    @State private var folderDragOffset: CGFloat = 0
+    @State private var isInteractiveEdgePop = false
     @State private var createInitialCategory: CardCategory? = nil
     @State private var showCreateSheet = false
     @State private var showFootprintSheet = false
@@ -59,6 +63,13 @@ struct DeckView: View {
     @State private var lastDeletedCard: FolioCard? = nil
     @State private var undoTask: Task<Void, Never>? = nil
     @Namespace private var cardNamespace
+
+    private let folderNavSpring = Animation.spring(response: 0.36, dampingFraction: 0.90, blendDuration: 0.08)
+
+    private var folderDragProgress: CGFloat {
+        guard activeFolder != nil, containerWidth > 0 else { return 0 }
+        return min(1, max(0, folderDragOffset / containerWidth))
+    }
 
     // MARK: - Derived Data
 
@@ -158,33 +169,86 @@ struct DeckView: View {
 
     // MARK: - Body
 
-    var body: some View {
-        ZStack {
-            LinearGradient(
-                colors: [
-                    Color(red: 0.07, green: 0.08, blue: 0.11),
-                    Color(red: 0.04, green: 0.04, blue: 0.06)
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .ignoresSafeArea()
+    private var walletBackground: some View {
+        LinearGradient(
+            colors: [
+                Color(red: 0.07, green: 0.08, blue: 0.11),
+                Color(red: 0.04, green: 0.04, blue: 0.06)
+            ],
+            startPoint: .top,
+            endPoint: .bottom
+        )
+        .ignoresSafeArea()
+    }
 
-            Group {
-                if let folder = activeFolder {
-                    folderDetailView(for: folder)
-                        .transition(.asymmetric(
-                            insertion: .move(edge: .trailing).combined(with: .opacity),
-                            removal: .move(edge: .trailing).combined(with: .opacity)
-                        ))
-                } else {
-                    homeFolderOverview
-                        .transition(.opacity)
+    var body: some View {
+        let isFolderOpen = activeFolder != nil
+        let homeScale: CGFloat = isFolderOpen ? (0.94 + 0.06 * folderDragProgress) : 1.0
+        let homeOffsetX: CGFloat = isFolderOpen ? (-24 * (1 - folderDragProgress)) : 0
+        let homeDimOpacity: Double = isFolderOpen ? (0.45 * Double(1 - folderDragProgress)) : 0
+
+        ZStack {
+            walletBackground
+
+            // Base layer: Keep home overview mounted so scroll & carousel state never jank on return
+            homeFolderOverview
+                .scaleEffect(homeScale)
+                .offset(x: homeOffsetX)
+                .overlay {
+                    Color.black
+                        .opacity(homeDimOpacity)
+                        .ignoresSafeArea()
+                        .allowsHitTesting(false)
                 }
+                .allowsHitTesting(!isFolderOpen && selectedCardID == nil)
+                .animation(isInteractiveEdgePop ? nil : folderNavSpring, value: activeFolder)
+                .zIndex(0)
+
+            // Pushed Folder Detail Layer with opaque Wallet background & native edge-swipe back
+            if let folder = activeFolder {
+                ZStack {
+                    walletBackground
+                    folderDetailView(for: folder)
+                }
+                .overlay(alignment: .leading) {
+                    Color.clear
+                        .frame(width: 26)
+                        .contentShape(Rectangle())
+                        .gesture(
+                            DragGesture(minimumDistance: 8, coordinateSpace: .global)
+                                .onChanged { value in
+                                    guard selectedCardID == nil else { return }
+                                    if !isInteractiveEdgePop {
+                                        guard value.translation.width > abs(value.translation.height) else { return }
+                                        isInteractiveEdgePop = true
+                                    }
+                                    folderDragOffset = max(0, value.translation.width)
+                                }
+                                .onEnded { value in
+                                    guard isInteractiveEdgePop else { return }
+                                    isInteractiveEdgePop = false
+                                    let shouldPop = value.translation.width > 88
+                                        || value.predictedEndTranslation.width > 180
+                                    if shouldPop {
+                                        HapticManager.cardTap()
+                                        withAnimation(folderNavSpring) {
+                                            activeFolder = nil
+                                            folderDragOffset = 0
+                                        }
+                                    } else {
+                                        withAnimation(folderNavSpring) {
+                                            folderDragOffset = 0
+                                        }
+                                    }
+                                }
+                        )
+                }
+                .offset(x: folderDragOffset)
+                .shadow(color: .black.opacity(0.45), radius: 18, x: -6, y: 0)
+                .allowsHitTesting(selectedCardID == nil)
+                .transition(.move(edge: .trailing))
+                .zIndex(2)
             }
-            .scaleEffect(selectedCardID == nil ? 1 : 0.96)
-            .allowsHitTesting(selectedCardID == nil)
-            .animation(FolioMotion.heroSpring, value: selectedCardID)
 
             // Hero Detail Overlay
             if let card = selectedCard {
@@ -199,18 +263,19 @@ struct DeckView: View {
                 CardDetailOverlay(
                     card: cardBinding,
                     allTickets: allTickets,
+                    heroID: selectedCardHeroID ?? "home-\(card.id.uuidString)",
                     namespace: cardNamespace,
                     onUpdate: onUpdateCard,
                     onDelete: { deleted in
                         moveCardToTrashWithUndo(deleted)
                         withAnimation(FolioMotion.heroSpring) {
                             selectedCardID = nil
+                            selectedCardHeroID = nil
                         }
                     },
                     onDismiss: {
-                        withAnimation(FolioMotion.heroSpring) {
-                            selectedCardID = nil
-                        }
+                        selectedCardID = nil
+                        selectedCardHeroID = nil
                     }
                 )
                 .zIndex(10)
@@ -223,11 +288,20 @@ struct DeckView: View {
                     .zIndex(20)
             }
         }
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            proxy.size.width
+        } action: { newWidth in
+            if newWidth > 0 {
+                containerWidth = newWidth
+                deckCardWidth = max(240, newWidth - 40)
+            }
+        }
         .preferredColorScheme(.dark)
         .onChange(of: requestedCategory) { _, newCategory in
             guard let newCategory else { return }
-            withAnimation(FolioMotion.deckSpring) {
+            withAnimation(folderNavSpring) {
                 activeFolder = newCategory
+                folderDragOffset = 0
             }
             requestedCategory = nil
         }
@@ -430,7 +504,8 @@ struct DeckView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 14) {
                     ForEach(items) { card in
-                        let isSelected = selectedCardID == card.id
+                        let heroID = "home-\(card.id.uuidString)"
+                        let isSelected = selectedCardID == card.id && selectedCardHeroID == heroID
                         ZStack {
                             Color.clear
                                 .aspectRatio(1.586, contentMode: .fit)
@@ -439,15 +514,16 @@ struct DeckView: View {
 
                             if !isSelected {
                                 CardFrontRouterView(card: card, isCompact: false)
-                                    .matchedGeometryEffect(id: card.id, in: cardNamespace)
+                                    .matchedGeometryEffect(id: heroID, in: cardNamespace)
                                     .onTapGesture {
                                         HapticManager.cardTap()
+                                        selectedCardHeroID = heroID
                                         withAnimation(FolioMotion.heroSpring) {
                                             selectedCardID = card.id
                                         }
                                     }
                                     .contextMenu {
-                                        cardContextMenu(for: card)
+                                        cardContextMenu(for: card, heroID: heroID)
                                     }
                             }
                         }
@@ -485,8 +561,9 @@ struct DeckView: View {
                     let folderCards = cards(in: category)
                     Button {
                         HapticManager.cardTap()
-                        withAnimation(FolioMotion.deckSpring) {
+                        withAnimation(folderNavSpring) {
                             activeFolder = category
+                            folderDragOffset = 0
                         }
                     } label: {
                         FolioFolderPocketCard(
@@ -542,8 +619,9 @@ struct DeckView: View {
                 HStack(spacing: 10) {
                     Button {
                         HapticManager.cardTap()
-                        withAnimation(FolioMotion.deckSpring) {
+                        withAnimation(folderNavSpring) {
                             activeFolder = nil
+                            folderDragOffset = 0
                         }
                     } label: {
                         HStack(spacing: 5) {
@@ -625,7 +703,7 @@ struct DeckView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 60)
                 } else {
-                    cardStackList(items: items)
+                    cardStackList(items: items, folder: folder)
                 }
             }
             .padding(.horizontal, 20)
@@ -715,10 +793,11 @@ struct DeckView: View {
         }
     }
 
-    private func cardStackList(items: [FolioCard]) -> some View {
+    private func cardStackList(items: [FolioCard], folder: CardCategory) -> some View {
         VStack(spacing: isExpandedDeck ? 16 : compactStackSpacing) {
             ForEach(Array(items.enumerated()), id: \.element.id) { idx, card in
-                let isSelected = selectedCardID == card.id
+                let heroID = "folder-\(folder.rawValue)-\(card.id.uuidString)"
+                let isSelected = selectedCardID == card.id && selectedCardHeroID == heroID
                 let isLastCard = idx == items.count - 1
 
                 ZStack {
@@ -732,15 +811,16 @@ struct DeckView: View {
                             card: card,
                             isCompact: !isExpandedDeck && !isLastCard
                         )
-                        .matchedGeometryEffect(id: card.id, in: cardNamespace)
+                        .matchedGeometryEffect(id: heroID, in: cardNamespace)
                         .onTapGesture {
                             HapticManager.cardTap()
+                            selectedCardHeroID = heroID
                             withAnimation(FolioMotion.heroSpring) {
                                 selectedCardID = card.id
                             }
                         }
                         .contextMenu {
-                            cardContextMenu(for: card)
+                            cardContextMenu(for: card, heroID: heroID)
                         }
                         .accessibilityElement(children: .combine)
                         .accessibilityLabel("\(card.title)，\(card.subtitle)，\(card.status.displayName)")
@@ -748,13 +828,6 @@ struct DeckView: View {
                     }
                 }
                 .zIndex(Double(idx))
-            }
-        }
-        .onGeometryChange(for: CGFloat.self) { proxy in
-            proxy.size.width
-        } action: { newWidth in
-            if newWidth > 0 {
-                deckCardWidth = newWidth
             }
         }
         .padding(.top, 4)
@@ -780,9 +853,10 @@ struct DeckView: View {
     // MARK: - Shared Helpers
 
     @ViewBuilder
-    private func cardContextMenu(for card: FolioCard) -> some View {
+    private func cardContextMenu(for card: FolioCard, heroID: String) -> some View {
         Button {
             HapticManager.cardTap()
+            selectedCardHeroID = heroID
             withAnimation(FolioMotion.heroSpring) {
                 selectedCardID = card.id
             }
