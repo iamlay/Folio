@@ -346,6 +346,18 @@ private struct PrivacyAndTermsSheet: View {
                         .font(.system(size: 13.5))
                         .foregroundStyle(.secondary)
                 }
+
+                Section("在线文档与技术支持") {
+                    Link(destination: URL(string: "https://folio.iamlay.com/privacy")!) {
+                        Label("在线查看完整隐私政策", systemImage: "safari")
+                    }
+                    Link(destination: URL(string: "https://folio.iamlay.com/terms")!) {
+                        Label("在线查看使用条款与免责声明", systemImage: "doc.text")
+                    }
+                    Link(destination: URL(string: "https://folio.iamlay.com/support")!) {
+                        Label("技术支持与常见问题", systemImage: "questionmark.circle")
+                    }
+                }
             }
             .navigationTitle("隐私政策与使用条款")
             .navigationBarTitleDisplayMode(.inline)

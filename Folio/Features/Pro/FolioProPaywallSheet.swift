@@ -288,10 +288,22 @@ struct FolioProPaywallSheet: View {
     }
 
     private var legalFooter: some View {
-        Text("一次买断非消耗型内购，无自动续费，支持同一 Apple ID 与家人共享免费恢复。免费版核心卡片管理、离线 OCR 与单张 1:1 打印永久免费。")
-            .font(.system(size: 11))
-            .foregroundStyle(.white.opacity(0.42))
-            .multilineTextAlignment(.center)
-            .lineSpacing(3)
+        VStack(spacing: 10) {
+            Text("一次买断非消耗型内购，无自动续费，支持同一 Apple ID 与家人共享免费恢复。免费版核心卡片管理、离线 OCR 与单张 1:1 打印永久免费。")
+                .font(.system(size: 11))
+                .foregroundStyle(.white.opacity(0.42))
+                .multilineTextAlignment(.center)
+                .lineSpacing(3)
+
+            HStack(spacing: 14) {
+                Link("隐私政策", destination: URL(string: "https://folio.iamlay.com/privacy")!)
+                Text("·").foregroundStyle(.white.opacity(0.3))
+                Link("使用条款", destination: URL(string: "https://folio.iamlay.com/terms")!)
+                Text("·").foregroundStyle(.white.opacity(0.3))
+                Link("技术支持", destination: URL(string: "https://folio.iamlay.com/support")!)
+            }
+            .font(.system(size: 11.5, weight: .medium))
+            .foregroundStyle(.white.opacity(0.62))
+        }
     }
 }
