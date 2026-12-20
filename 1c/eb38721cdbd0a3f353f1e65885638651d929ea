@@ -1,0 +1,14 @@
+Folio/Features/Deck/DeckView.swift
+  h_523b24c2ba7179 50-52,79-110,337,339-340,415,418-425,438,455-476,480,488,501,512,514,530,535,537,545-623,714,857,947,950,968
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1ceb38721cdbd0a3f353f1e65885638651d929ea",
+  "prompts": {},
+  "humans": {
+    "h_523b24c2ba7179": {
+      "author": "Ray <1187074543@qq.com>"
+    }
+  }
+}
