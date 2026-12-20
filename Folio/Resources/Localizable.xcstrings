@@ -1,25 +1,6 @@
 {
   "sourceLanguage" : "zh-Hans",
   "strings" : {
-    "·" : {
-
-    },
-    "%@ · 到达纪念章" : {
-
-    },
-    "%@ · 剩余 %lld 天" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · %lld days left"
-          }
-        }
-      }
-    },
-    "%@ · 纪念收藏" : {
-
-    },
     "%@ %@" : {
       "localizations" : {
         "zh-Hans" : {
@@ -40,22 +21,28 @@
         }
       }
     },
+    "%@ · 到达纪念章" : {
+
+    },
+    "%@ · 剩余 %lld 天" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld days left"
+          }
+        }
+      }
+    },
+    "%@ · 纪念收藏" : {
+
+    },
     "%@ → %@" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ → %2$@"
-          }
-        }
-      }
-    },
-    "%@，%@，%@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@，%2$@，%3$@"
           }
         }
       }
@@ -72,6 +59,16 @@
     },
     "%@次" : {
 
+    },
+    "%@，%@，%@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@，%2$@，%3$@"
+          }
+        }
+      }
     },
     "%lld" : {
 
@@ -123,6 +120,16 @@
         }
       }
     },
+    "%lld 张藏品 · %lld 个票夹" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld items · %lld folders"
+          }
+        }
+      }
+    },
     "%lld 枚" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -164,17 +171,15 @@
         }
       }
     },
-    "• 端侧 OCR：图片识别完全在设备本地通过 Apple Vision 框架完成。\n• iCloud 同步：开启后仅同步至您个人 Apple 账户的私有 CloudKit 数据库。\n• 生物识别：面容 ID / 触控 ID 仅用于本机解锁查看敏感兑换码。\n• 相册权限：仅在您主动点击「保存到相册」时写入生成的收藏海报。" : {
-
-    },
-    "×%lld" : {
-
-    },
-    "¥500" : {
-
-    },
-    "1:1 打印预览" : {
-
+    "%lld 站足迹 · 邮戳墙" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld stations · Postmarks"
+          }
+        }
+      }
     },
     "04车 06F号 · ¥553" : {
 
@@ -182,10 +187,13 @@
     "09:00 开 · 二等座" : {
 
     },
-    "86 × 54 mm · 1:1 实景打印" : {
+    "1:1 打印预览" : {
 
     },
     "500" : {
+
+    },
+    "86 × 54 mm · 1:1 实景打印" : {
 
     },
     "A4 拼版 (最多8张/页)" : {
@@ -235,15 +243,6 @@
     "Foliot" : {
 
     },
-    "Foliot · 电子票卡与数字藏品夹" : {
-
-    },
-    "FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT" : {
-
-    },
-    "FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT" : {
-
-    },
     "FOLIOT ARCHIVE" : {
 
     },
@@ -276,6 +275,15 @@
         }
       }
     },
+    "Foliot · 电子票卡与数字藏品夹" : {
+
+    },
+    "FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT" : {
+
+    },
+    "FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT" : {
+
+    },
     "Foliot 中生成的火车票卡面、邮戳与打印版 PDF 仅作个人旅行纪念收藏使用，不具备官方乘车、检票或财务报销凭证效力。" : {
 
     },
@@ -291,12 +299,12 @@
     "Gift Card" : {
 
     },
-    "iCloud 私有同步（CloudKit）" : {
+    "Gift Card · %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Private iCloud Sync (CloudKit)"
+            "value" : "Gift Card · %@"
           }
         }
       }
@@ -307,6 +315,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Private iCloud Sync Active"
+          }
+        }
+      }
+    },
+    "iCloud 私有同步（CloudKit）" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private iCloud Sync (CloudKit)"
           }
         }
       }
@@ -337,6 +355,28 @@
     "ShangHaiHongQiao" : {
 
     },
+    "¥500" : {
+
+    },
+    "·" : {
+
+    },
+    "×%lld" : {
+
+    },
+    "• 端侧 OCR：图片识别完全在设备本地通过 Apple Vision 框架完成。\n• iCloud 同步：开启后仅同步至您个人 Apple 账户的私有 CloudKit 数据库。\n• 生物识别：面容 ID / 触控 ID 仅用于本机解锁查看敏感兑换码。\n• 相册权限：仅在您主动点击「保存到相册」时写入生成的收藏海报。" : {
+
+    },
+    "「%@」票夹还是空的" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your %@ folder is empty"
+          }
+        }
+      }
+    },
     "一次买断 · 永久有效" : {
       "localizations" : {
         "en" : {
@@ -346,6 +386,19 @@
           }
         }
       }
+    },
+    "一次买断解锁 Pro · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Pro Forever · %@"
+          }
+        }
+      }
+    },
+    "一次买断非消耗型内购，无自动续费，支持同一 Apple ID 与家人共享免费恢复。免费版核心卡片管理、离线 OCR 与单张 1:1 打印永久免费。" : {
+
     },
     "一次买断，永久珍藏" : {
       "extractionState" : "stale",
@@ -368,19 +421,6 @@
           }
         }
       }
-    },
-    "一次买断解锁 Pro · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock Pro Forever · %@"
-          }
-        }
-      }
-    },
-    "一次买断非消耗型内购，无自动续费，支持同一 Apple ID 与家人共享免费恢复。免费版核心卡片管理、离线 OCR 与单张 1:1 打印永久免费。" : {
-
     },
     "一键补盖" : {
       "localizations" : {
@@ -549,6 +589,16 @@
         }
       }
     },
+    "关闭搜索" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close Search"
+          }
+        }
+      }
+    },
     "其他" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -556,16 +606,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Other"
-          }
-        }
-      }
-    },
-    "最近一次抵达" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Latest Arrival"
           }
         }
       }
@@ -585,6 +625,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Share"
+          }
+        }
+      }
+    },
+    "切换为安全叠放视图" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch to Compact Stack"
           }
         }
       }
@@ -838,6 +888,16 @@
         }
       }
     },
+    "在此票夹中添加新卡片" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add card to this folder"
+          }
+        }
+      }
+    },
     "在线文档与技术支持" : {
       "localizations" : {
         "en" : {
@@ -922,6 +982,16 @@
         }
       }
     },
+    "安全叠放" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compact"
+          }
+        }
+      }
+    },
     "完成" : {
       "localizations" : {
         "en" : {
@@ -965,8 +1035,28 @@
         }
       }
     },
+    "展开全部" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expand All"
+          }
+        }
+      }
+    },
     "展开全部卡片" : {
 
+    },
+    "展开视图" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expanded"
+          }
+        }
+      }
     },
     "展示最新 %lld 张" : {
 
@@ -1122,9 +1212,6 @@
         }
       }
     },
-    "废纸篓，%lld 张卡片" : {
-
-    },
     "废纸篓是空的" : {
       "localizations" : {
         "en" : {
@@ -1134,6 +1221,9 @@
           }
         }
       }
+    },
+    "废纸篓，%lld 张卡片" : {
+
     },
     "座位（如 08F号）" : {
 
@@ -1219,6 +1309,36 @@
         }
       }
     },
+    "待使用 · 即将到来" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active · Upcoming"
+          }
+        }
+      }
+    },
+    "待出行 %lld · 足迹馆" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld upcoming · Footprints"
+          }
+        }
+      }
+    },
+    "待出行 %lld 张 · 已点亮 %lld 座车站" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld upcoming · %lld stations visited"
+          }
+        }
+      }
+    },
     "待出行车票 · 足迹馆" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1226,6 +1346,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tickets · Footprint"
+          }
+        }
+      }
+    },
+    "待用 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Available %@"
           }
         }
       }
@@ -1263,6 +1393,16 @@
         }
       }
     },
+    "快速收纳新票卡 · 预留电影票 / 演出票等扩展票夹位" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quickly add cards · Ready for movies, concerts & more"
+          }
+        }
+      }
+    },
     "恢复" : {
       "localizations" : {
         "en" : {
@@ -1289,6 +1429,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restore Purchases"
+          }
+        }
+      }
+    },
+    "我的票夹" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Folders"
           }
         }
       }
@@ -1381,6 +1531,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tip: Select Actual Size / 100% Scale when printing for exact 86 × 54 mm dimensions."
+          }
+        }
+      }
+    },
+    "搜索品牌、车站、车次、地区或备注…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search brand, station, train no., region, or notes…"
+          }
+        }
+      }
+    },
+    "搜索票卡" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search Cards"
+          }
+        }
+      }
+    },
+    "搜索结果 · %lld 张" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results · %lld"
           }
         }
       }
@@ -1492,6 +1672,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dark Gallery posters are free forever. Upgrade to Pro for Vintage Paper, Railway Blue, and Ticket Strips."
+          }
+        }
+      }
+    },
+    "更多功能" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More Actions"
+          }
+        }
+      }
+    },
+    "最近一次抵达" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latest Arrival"
           }
         }
       }
@@ -1616,6 +1816,16 @@
         }
       }
     },
+    "没有找到匹配的票卡" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No matching cards"
+          }
+        }
+      }
+    },
     "海报版式" : {
       "localizations" : {
         "en" : {
@@ -1683,6 +1893,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Train Tickets"
+          }
+        }
+      }
+    },
+    "点击右上角 + 添加你的第一张%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap + in the top right to add your first %@"
           }
         }
       }
@@ -1802,6 +2022,16 @@
     "票价" : {
 
     },
+    "票夹" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folders"
+          }
+        }
+      }
+    },
     "票根收藏长图" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1868,6 +2098,17 @@
     "精选票根" : {
 
     },
+    "累计票面" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total Fare"
+          }
+        }
+      }
+    },
     "纪念票据免责声明" : {
       "localizations" : {
         "en" : {
@@ -1885,17 +2126,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Postmarks"
-          }
-        }
-      }
-    },
-    "累计票面" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Total Fare"
           }
         }
       }
@@ -2057,6 +2287,16 @@
     "识别中…" : {
 
     },
+    "试试搜索品牌名、车站名、车次号或卡片备注" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try searching by brand, station, train number, or notes"
+          }
+        }
+      }
+    },
     "语言" : {
       "localizations" : {
         "en" : {
@@ -2099,6 +2339,16 @@
     "足迹城市" : {
 
     },
+    "足迹馆" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Footprints"
+          }
+        }
+      }
+    },
     "跟随系统" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2116,9 +2366,6 @@
     "车厢（如 05车）" : {
 
     },
-    "车次（如 G12）" : {
-
-    },
     "车次与站点" : {
       "localizations" : {
         "en" : {
@@ -2129,6 +2376,9 @@
         }
       }
     },
+    "车次（如 G12）" : {
+
+    },
     "轻点卡片翻回正面 · 下拉收起" : {
 
     },
@@ -2137,6 +2387,16 @@
     },
     "轻点展开并查看卡片详情" : {
 
+    },
+    "轻点进入查看" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to open"
+          }
+        }
+      }
     },
     "轻触扫描" : {
 
