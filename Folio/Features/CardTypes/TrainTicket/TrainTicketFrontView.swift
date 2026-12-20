@@ -6,6 +6,7 @@ struct TrainTicketFrontView: View {
     var tiltX: Double = 0
     var tiltY: Double = 0
     var motion: MotionManager? = nil
+    var isCompact: Bool = false
 
     // Classic blue ticket thermal-print charcoal ink & crimson serial red
     private var inkColor: Color {
@@ -153,7 +154,7 @@ struct TrainTicketFrontView: View {
                     .frame(minWidth: 74)
                 }
 
-                Spacer(minLength: 6)
+                Spacer(minLength: isCompact ? 26 : 6)
 
                 // Row 3: Departure Date/Time & Carriage/Seat
                 HStack(alignment: .firstTextBaseline) {
@@ -228,7 +229,7 @@ struct TrainTicketFrontView: View {
                 }
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, 14)
+            .padding(.vertical, isCompact ? 12 : 14)
 
             // Station Postmark Stamp
             if payload.hasPostmark {
@@ -237,7 +238,7 @@ struct TrainTicketFrontView: View {
                     date: payload.formattedPostmarkDate
                 )
                 .rotationEffect(.degrees(-12))
-                .offset(x: 92, y: -14)
+                .offset(x: 92, y: isCompact ? 8 : -14)
             }
 
             // Subtle specular sheen for Wallet feel (isolated from ticket layout)

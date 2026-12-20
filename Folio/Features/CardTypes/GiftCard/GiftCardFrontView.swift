@@ -28,45 +28,89 @@ struct GiftCardFrontView: View {
             )
 
             VStack(alignment: .leading, spacing: 0) {
-                // Header
-                HStack(alignment: .center) {
-                    HStack(spacing: 8) {
-                        Image(systemName: "giftcard.fill")
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(.white.opacity(0.95))
-                        Text(payload.brandName)
-                            .font(.system(size: 17, weight: .semibold, design: .rounded))
+                if isCompact {
+                    // Compact Safe-Header Strip (fits cleanly inside top ~76pt when stacked)
+                    HStack(alignment: .center, spacing: 10) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "giftcard.fill")
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(.white.opacity(0.95))
+                                .frame(width: 28, height: 28)
+                                .background(.white.opacity(0.14), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                HStack(spacing: 6) {
+                                    Text(payload.brandName)
+                                        .font(.system(size: 15, weight: .semibold, design: .rounded))
+                                        .foregroundStyle(.white)
+                                        .lineLimit(1)
+                                    Text(payload.regionLabel)
+                                        .font(.system(size: 10, weight: .medium))
+                                        .foregroundStyle(.white.opacity(0.86))
+                                        .padding(.horizontal, 7)
+                                        .padding(.vertical, 2)
+                                        .background(.white.opacity(0.16), in: Capsule())
+                                        .lineLimit(1)
+                                }
+                                Text("Gift Card · \(card.status.displayName)")
+                                    .font(.system(size: 10.5, weight: .medium))
+                                    .foregroundStyle(.white.opacity(0.62))
+                                    .lineLimit(1)
+                            }
+                        }
+
+                        Spacer(minLength: 6)
+
+                        Text(card.status == .used ? payload.formattedAmount : payload.formattedRemaining)
+                            .font(.system(size: 22, weight: .bold, design: .rounded))
                             .foregroundStyle(.white)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+                            .contentTransition(.numericText())
                     }
 
-                    Spacer()
+                    Spacer(minLength: 24)
+                } else {
+                    // Full Header
+                    HStack(alignment: .center) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "giftcard.fill")
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundStyle(.white.opacity(0.95))
+                            Text(payload.brandName)
+                                .font(.system(size: 17, weight: .semibold, design: .rounded))
+                                .foregroundStyle(.white)
+                        }
 
-                    Text(payload.regionLabel)
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(.white.opacity(0.88))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(.white.opacity(0.18), in: Capsule())
-                        .overlay(Capsule().strokeBorder(.white.opacity(0.16), lineWidth: 0.6))
-                }
+                        Spacer()
 
-                Spacer(minLength: isCompact ? 12 : 28)
-
-                // Balance
-                HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Text(card.status == .used ? payload.formattedAmount : payload.formattedRemaining)
-                        .font(.system(size: 38, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
-                        .contentTransition(.numericText())
-
-                    if card.status == .active && payload.remainingAmount != payload.amount {
-                        Text("面值 \(payload.formattedAmount)")
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(.white.opacity(0.68))
+                        Text(payload.regionLabel)
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundStyle(.white.opacity(0.88))
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 4)
+                            .background(.white.opacity(0.18), in: Capsule())
+                            .overlay(Capsule().strokeBorder(.white.opacity(0.16), lineWidth: 0.6))
                     }
-                }
 
-                Spacer(minLength: isCompact ? 8 : 16)
+                    Spacer(minLength: 28)
+
+                    // Full Balance
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Text(card.status == .used ? payload.formattedAmount : payload.formattedRemaining)
+                            .font(.system(size: 38, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white)
+                            .contentTransition(.numericText())
+
+                        if card.status == .active && payload.remainingAmount != payload.amount {
+                            Text("面值 \(payload.formattedAmount)")
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundStyle(.white.opacity(0.68))
+                        }
+                    }
+
+                    Spacer(minLength: 16)
+                }
 
                 // Footer
                 HStack {
@@ -84,7 +128,8 @@ struct GiftCardFrontView: View {
                     StatusPillView(status: card.status, isLightSurface: false)
                 }
             }
-            .padding(22)
+            .padding(.horizontal, 20)
+            .padding(.vertical, isCompact ? 18 : 22)
 
             // Redeemed Stamp Overlay
             if card.status == .used {
