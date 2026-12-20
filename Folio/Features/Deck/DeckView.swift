@@ -24,7 +24,8 @@ struct CardFrontRouterView: View {
                 payload: payload,
                 tiltX: tiltX,
                 tiltY: tiltY,
-                motion: motion
+                motion: motion,
+                isCompact: isCompact
             )
         }
     }
@@ -47,6 +48,7 @@ struct DeckView: View {
     @State private var selectedCategory: CardCategory? = nil
     @State private var selectedCardID: UUID? = nil
     @State private var isExpandedDeck = false
+    @State private var deckCardWidth: CGFloat = 350
     @State private var showCreateSheet = false
     @State private var showFootprintSheet = false
     @State private var showTrashSheet = false
@@ -102,14 +104,22 @@ struct DeckView: View {
         cards.filter { $0.category == .trainTicket && $0.status == .active }.count
     }
 
+    private var railwayStationCount: Int {
+        RailwayFootprintStats.build(from: cards, selectedYear: nil).stationCount
+    }
+
     private var selectedCard: FolioCard? {
         guard let selectedCardID else { return nil }
         return cards.first(where: { $0.id == selectedCardID })
     }
 
+    private var compactStackSpacing: CGFloat {
+        let cardHeight = deckCardWidth / 1.586
+        return -max(108, cardHeight - 84)
+    }
+
     var body: some View {
         ZStack {
-            // Atmospheric Wallet background
             LinearGradient(
                 colors: [
                     Color(red: 0.07, green: 0.08, blue: 0.11),
@@ -121,13 +131,18 @@ struct DeckView: View {
             .ignoresSafeArea()
 
             ScrollView(.vertical, showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 16) {
                     headerView
-                    summaryStrip
-                    filterCapsules
+                        .padding(.horizontal, 20)
+
+                    scrollableFilterCapsules
+
+                    contextualSummaryBar
+                        .padding(.horizontal, 20)
+
                     cardStackArea
+                        .padding(.horizontal, 20)
                 }
-                .padding(.horizontal, 20)
                 .padding(.top, 14)
                 .padding(.bottom, 100)
             }
@@ -138,12 +153,8 @@ struct DeckView: View {
             // Hero Detail Overlay
             if let card = selectedCard {
                 let cardBinding = Binding<FolioCard>(
-                    get: {
-                        cards.first(where: { $0.id == card.id }) ?? card
-                    },
-                    set: { updated in
-                        onUpdateCard(updated)
-                    }
+                    get: { cards.first(where: { $0.id == card.id }) ?? card },
+                    set: { updated in onUpdateCard(updated) }
                 )
                 let allTickets: [PrintableTicketItem] = cards.compactMap { item in
                     guard case .trainTicket(let payload) = item.payload else { return nil }
@@ -209,11 +220,14 @@ struct DeckView: View {
             requestedCategory = nil
         }
         .sheet(isPresented: $showCreateSheet) {
-            CardEditorSheet(onSave: { newCard in
-                withAnimation(FolioMotion.deckSpring) {
-                    onCreateCard(newCard)
+            CardEditorSheet(
+                initialCategory: selectedCategory,
+                onSave: { newCard in
+                    withAnimation(FolioMotion.deckSpring) {
+                        onCreateCard(newCard)
+                    }
                 }
-            })
+            )
         }
         .sheet(item: $incomingSharedImport) { sharedItem in
             CardEditorSheet(
@@ -270,94 +284,91 @@ struct DeckView: View {
         }
     }
 
+    // MARK: - Plan B Slim 2-Button Header
+
     private var headerView: some View {
-        HStack(alignment: .bottom) {
+        HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Foliot")
-                    .font(.system(size: 36, weight: .bold, design: .rounded))
+                    .font(.system(size: 34, weight: .bold, design: .rounded))
                     .foregroundStyle(.white)
                 Text("电子票卡与数字藏品夹")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(.white.opacity(0.55))
+                    .lineLimit(1)
             }
 
             Spacer()
 
-            HStack(spacing: 8) {
-                Button {
-                    HapticManager.cardTap()
-                    showFootprintSheet = true
-                } label: {
-                    Image(systemName: "seal.fill")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(Color(red: 0.96, green: 0.78, blue: 0.45))
-                        .frame(width: 38, height: 38)
-                        .background(Color.white.opacity(0.09), in: Circle())
-                        .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
-                }
-                .accessibilityLabel("铁路足迹与纪念邮戳墙")
+            HStack(spacing: 10) {
+                Menu {
+                    Button {
+                        HapticManager.cardTap()
+                        withAnimation(FolioMotion.deckSpring) {
+                            isExpandedDeck.toggle()
+                        }
+                    } label: {
+                        Label(
+                            isExpandedDeck ? "切换为安全叠放视图" : "展开全部完整卡片",
+                            systemImage: isExpandedDeck ? "rectangle.stack.fill" : "square.grid.2x2"
+                        )
+                    }
 
-                Button {
-                    HapticManager.cardTap()
-                    showSettingsSheet = true
-                } label: {
-                    Image(systemName: isUsingCloudKit ? "icloud.fill" : "gearshape.fill")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.86))
-                        .frame(width: 38, height: 38)
-                        .background(Color.white.opacity(0.09), in: Circle())
-                        .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
-                }
-                .accessibilityLabel("同步与备份设置")
+                    Button {
+                        HapticManager.cardTap()
+                        showFootprintSheet = true
+                    } label: {
+                        Label("铁路足迹与纪念邮戳墙", systemImage: "seal.fill")
+                    }
 
-                Button {
-                    HapticManager.cardTap()
-                    showTrashSheet = true
+                    Button {
+                        HapticManager.cardTap()
+                        showTrashSheet = true
+                    } label: {
+                        let trashLabel = trashedCards.isEmpty
+                            ? "废纸篓"
+                            : "废纸篓（\(trashedCards.count)）"
+                        Label(trashLabel, systemImage: "trash")
+                    }
+
+                    Divider()
+
+                    Button {
+                        HapticManager.cardTap()
+                        showSettingsSheet = true
+                    } label: {
+                        Label(
+                            "同步与备份设置",
+                            systemImage: isUsingCloudKit ? "icloud.fill" : "gearshape.fill"
+                        )
+                    }
                 } label: {
                     ZStack(alignment: .topTrailing) {
-                        Image(systemName: "trash")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(.white.opacity(trashedCards.isEmpty ? 0.72 : 0.96))
-                            .frame(width: 38, height: 38)
+                        Image(systemName: "ellipsis")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(.white.opacity(0.92))
+                            .frame(width: 40, height: 40)
                             .background(.ultraThinMaterial, in: Circle())
                             .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
 
                         if !trashedCards.isEmpty {
-                            Text("\(trashedCards.count)")
-                                .font(.system(size: 9, weight: .bold, design: .rounded))
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 5)
-                                .padding(.vertical, 2)
-                                .background(Color.red.opacity(0.9), in: Capsule())
-                                .offset(x: 4, y: -3)
+                            Circle()
+                                .fill(Color.red.opacity(0.92))
+                                .frame(width: 8, height: 8)
+                                .offset(x: -1, y: 1)
                         }
                     }
                 }
-                .accessibilityLabel("废纸篓，\(trashedCards.count) 张卡片")
-
-                Button {
-                    HapticManager.cardTap()
-                    withAnimation(FolioMotion.deckSpring) {
-                        isExpandedDeck.toggle()
-                    }
-                } label: {
-                    Image(systemName: isExpandedDeck ? "rectangle.stack.fill" : "square.grid.2x2")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.92))
-                        .frame(width: 38, height: 38)
-                        .background(Color.white.opacity(0.09), in: Circle())
-                        .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
-                }
-                .accessibilityLabel(isExpandedDeck ? "切换为层叠视图" : "展开全部卡片")
+                .accessibilityLabel("更多功能")
 
                 Button {
                     HapticManager.cardTap()
                     showCreateSheet = true
                 } label: {
                     Image(systemName: "plus")
-                        .font(.system(size: 15, weight: .bold))
+                        .font(.system(size: 16, weight: .bold))
                         .foregroundStyle(.black)
-                        .frame(width: 38, height: 38)
+                        .frame(width: 40, height: 40)
                         .background(Color.white, in: Circle())
                 }
                 .accessibilityLabel("添加新卡片")
@@ -365,56 +376,177 @@ struct DeckView: View {
         }
     }
 
-    private var summaryStrip: some View {
-        HStack(spacing: 12) {
-            SummaryGlassCard(
-                title: activeGiftCardSummaryTitle,
-                value: activeGiftCardSummary,
-                icon: "giftcard.fill",
-                tint: Color(red: 0.45, green: 0.72, blue: 1.0)
+    // MARK: - Horizontally Scrollable Capsules (Unlimited Future Categories)
+
+    private var scrollableFilterCapsules: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 10) {
+                FilterCapsule(
+                    title: L10n.tr("全部"),
+                    count: cards.count,
+                    isSelected: selectedCategory == nil
+                ) {
+                    HapticManager.cardTap()
+                    withAnimation(FolioMotion.deckSpring) {
+                        selectedCategory = nil
+                    }
+                }
+
+                ForEach(CardCategory.allCases) { category in
+                    let count = cards.filter { $0.category == category }.count
+                    FilterCapsule(
+                        title: category.displayName,
+                        count: count,
+                        isSelected: selectedCategory == category
+                    ) {
+                        HapticManager.cardTap()
+                        withAnimation(FolioMotion.deckSpring) {
+                            selectedCategory = category
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+        }
+    }
+
+    // MARK: - Contextual Single-Row Summary Bar (Replaces Fixed 2-Col Strip)
+
+    @ViewBuilder
+    private var contextualSummaryBar: some View {
+        switch selectedCategory {
+        case nil:
+            HStack(spacing: 10) {
+                HStack(spacing: 6) {
+                    Image(systemName: "sparkles")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(Color(red: 0.56, green: 0.80, blue: 1.0))
+                    Text(L10n.fmt("待用 %@ · 待出行 %lld 张", activeGiftCardSummary, activeTicketCount))
+                        .font(.system(size: 12.5, weight: .medium))
+                        .foregroundStyle(.white.opacity(0.84))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.82)
+                }
+
+                Spacer(minLength: 6)
+
+                Button {
+                    HapticManager.cardTap()
+                    withAnimation(FolioMotion.deckSpring) {
+                        isExpandedDeck.toggle()
+                    }
+                } label: {
+                    Text(isExpandedDeck ? "收起叠放" : "展开全部")
+                        .font(.system(size: 11.5, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.92))
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 6)
+                        .background(.white.opacity(0.12), in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(.white.opacity(0.11), lineWidth: 0.8)
             )
+            .transition(.opacity.combined(with: .scale(scale: 0.98)))
+
+        case .giftCard:
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "giftcard.fill")
+                            .font(.system(size: 11.5, weight: .semibold))
+                            .foregroundStyle(Color(red: 0.45, green: 0.72, blue: 1.0))
+                        Text(activeGiftCardSummaryTitle)
+                            .font(.system(size: 11.5, weight: .medium))
+                            .foregroundStyle(.white.opacity(0.65))
+                    }
+                    Text(activeGiftCardSummary)
+                        .font(.system(size: 20, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .contentTransition(.numericText())
+                }
+
+                Spacer(minLength: 8)
+
+                Button {
+                    HapticManager.cardTap()
+                    withAnimation(FolioMotion.deckSpring) {
+                        isExpandedDeck.toggle()
+                    }
+                } label: {
+                    Text(isExpandedDeck ? "收起叠放" : "展开全部")
+                        .font(.system(size: 11.5, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.92))
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 6)
+                        .background(.white.opacity(0.12), in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 15)
+            .padding(.vertical, 12)
+            .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .strokeBorder(.white.opacity(0.12), lineWidth: 0.8)
+            )
+            .transition(.opacity.combined(with: .scale(scale: 0.98)))
+
+        case .trainTicket:
             Button {
                 HapticManager.cardTap()
                 showFootprintSheet = true
             } label: {
-                SummaryGlassCard(
-                    title: L10n.tr("待出行车票 · 足迹馆"),
-                    value: L10n.fmt("%lld 张", activeTicketCount),
-                    icon: "tram.fill",
-                    tint: Color(red: 0.48, green: 0.88, blue: 0.72),
-                    showsChevron: true
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "tram.fill")
+                                .font(.system(size: 11.5, weight: .semibold))
+                                .foregroundStyle(Color(red: 0.48, green: 0.88, blue: 0.72))
+                            Text(L10n.fmt("待出行 %lld 张 · 已点亮 %lld 座车站", activeTicketCount, railwayStationCount))
+                                .font(.system(size: 11.5, weight: .medium))
+                                .foregroundStyle(.white.opacity(0.65))
+                                .lineLimit(1)
+                        }
+                        Text("铁路足迹与纪念邮戳墙")
+                            .font(.system(size: 16.5, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white)
+                    }
+
+                    Spacer(minLength: 8)
+
+                    HStack(spacing: 4) {
+                        Text("足迹馆")
+                            .font(.system(size: 11.5, weight: .semibold))
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 10, weight: .bold))
+                    }
+                    .foregroundStyle(.white.opacity(0.92))
+                    .padding(.horizontal, 11)
+                    .padding(.vertical, 6)
+                    .background(.white.opacity(0.12), in: Capsule())
+                }
+                .padding(.horizontal, 15)
+                .padding(.vertical, 12)
+                .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(.white.opacity(0.12), lineWidth: 0.8)
                 )
             }
             .buttonStyle(.plain)
+            .transition(.opacity.combined(with: .scale(scale: 0.98)))
         }
     }
 
-    private var filterCapsules: some View {
-        HStack(spacing: 10) {
-            FilterCapsule(title: L10n.tr("全部"), count: cards.count, isSelected: selectedCategory == nil) {
-                HapticManager.cardTap()
-                withAnimation(FolioMotion.deckSpring) {
-                    selectedCategory = nil
-                }
-            }
-
-            ForEach(CardCategory.allCases) { category in
-                let count = cards.filter { $0.category == category }.count
-                FilterCapsule(
-                    title: category.displayName,
-                    count: count,
-                    isSelected: selectedCategory == category
-                ) {
-                    HapticManager.cardTap()
-                    withAnimation(FolioMotion.deckSpring) {
-                        selectedCategory = category
-                    }
-                }
-            }
-
-            Spacer()
-        }
-    }
+    // MARK: - Safe-Header Stacked Deck (Zero Clipped Text)
 
     private var cardStackArea: some View {
         let items = filteredCards
@@ -434,9 +566,10 @@ struct DeckView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 64)
             } else {
-                LazyVStack(spacing: isExpandedDeck ? 18 : -118) {
+                VStack(spacing: isExpandedDeck ? 16 : compactStackSpacing) {
                     ForEach(Array(items.enumerated()), id: \.element.id) { idx, card in
                         let isSelected = selectedCardID == card.id
+                        let isLastCard = idx == items.count - 1
 
                         ZStack {
                             Color.clear
@@ -447,7 +580,7 @@ struct DeckView: View {
                             if !isSelected {
                                 CardFrontRouterView(
                                     card: card,
-                                    isCompact: !isExpandedDeck
+                                    isCompact: !isExpandedDeck && !isLastCard
                                 )
                                 .matchedGeometryEffect(id: card.id, in: cardNamespace)
                                 .onTapGesture {
@@ -503,8 +636,15 @@ struct DeckView: View {
                         .zIndex(Double(idx))
                     }
                 }
-                .padding(.top, 6)
-                .padding(.bottom, isExpandedDeck ? 20 : 130)
+                .onGeometryChange(for: CGFloat.self) { proxy in
+                    proxy.size.width
+                } action: { newWidth in
+                    if newWidth > 0 {
+                        deckCardWidth = newWidth
+                    }
+                }
+                .padding(.top, 4)
+                .padding(.bottom, isExpandedDeck ? 20 : 120)
             }
         }
     }
@@ -533,47 +673,6 @@ struct DeckView: View {
             onRestoreCard(card)
             lastDeletedCard = nil
         }
-    }
-}
-
-private struct SummaryGlassCard: View {
-    let title: String
-    let value: String
-    let icon: String
-    let tint: Color
-    var showsChevron: Bool = false
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 6) {
-                Image(systemName: icon)
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(tint)
-                Text(title)
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.62))
-                    .lineLimit(1)
-                if showsChevron {
-                    Spacer(minLength: 2)
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 9.5, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.4))
-                }
-            }
-            Text(value)
-                .font(.system(size: 22, weight: .bold, design: .rounded))
-                .foregroundStyle(.white)
-                .lineLimit(1)
-                .minimumScaleFactor(0.65)
-                .contentTransition(.numericText())
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .strokeBorder(.white.opacity(0.11), lineWidth: 0.8)
-        )
     }
 }
 
