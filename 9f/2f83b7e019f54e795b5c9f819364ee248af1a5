@@ -1,0 +1,20 @@
+Folio/Features/CardTypes/GiftCard/GiftCardFrontView.swift
+  h_523b24c2ba7179 31-65,67-69,72-83,85,87-94,96,98-109,112-113,131-132
+Folio/Features/CardTypes/TrainTicket/TrainTicketFrontView.swift
+  h_523b24c2ba7179 9,157,232,241
+Folio/Features/Deck/DeckView.swift
+  h_523b24c2ba7179 27-28,51,107-110,116-120,134,136-142,144,156-157,223-228,230,287-288,290,293,298,303-315,317-322,324-344,347-350,355-358,362,369,371,379-407,409,413-428,430-446,448-474,476-478,481,483-489,491,493-500,502-545,549-550,569,572,583,639-647
+Folio/Features/Editor/CardEditorSheet.swift
+  h_523b24c2ba7179 74,84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9f2f83b7e019f54e795b5c9f819364ee248af1a5",
+  "prompts": {},
+  "humans": {
+    "h_523b24c2ba7179": {
+      "author": "Ray <1187074543@qq.com>"
+    }
+  }
+}
