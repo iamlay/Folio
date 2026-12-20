@@ -1,0 +1,18 @@
+Folio/Features/Pro/FolioProPaywallSheet.swift
+  h_523b24c2ba7179 291-307
+Folio/Features/Settings/SettingsSheet.swift
+  h_523b24c2ba7179 349-360
+Folio/Resources/Localizable.xcstrings
+  h_523b24c2ba7179 266-268,481-489,731-736,1096-1098
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "302abcbeaa688612f19970739ebf50fd2a211172",
+  "prompts": {},
+  "humans": {
+    "h_523b24c2ba7179": {
+      "author": "Ray <1187074543@qq.com>"
+    }
+  }
+}
