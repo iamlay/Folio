@@ -47,6 +47,9 @@ struct DeckView: View {
 
     @State private var activeFolder: CardCategory? = nil
     @State private var activeUpcomingID: UUID? = nil
+    @State private var isSearchVisible = false
+    @State private var searchText = ""
+    @FocusState private var isSearchFocused: Bool
     @State private var selectedCardID: UUID? = nil
     @State private var selectedCardHeroID: String? = nil
     @State private var isExpandedDeck = false
@@ -72,6 +75,38 @@ struct DeckView: View {
     }
 
     // MARK: - Derived Data
+
+    private var trimmedSearchQuery: String {
+        searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    }
+
+    private var isShowingSearchResults: Bool {
+        isSearchVisible && !trimmedSearchQuery.isEmpty
+    }
+
+    private var searchResultCards: [FolioCard] {
+        let query = trimmedSearchQuery
+        guard !query.isEmpty else { return [] }
+        return cards.filter { card in
+            if card.title.lowercased().contains(query)
+                || card.subtitle.lowercased().contains(query)
+                || card.notes.lowercased().contains(query)
+                || card.category.displayName.lowercased().contains(query) {
+                return true
+            }
+            switch card.payload {
+            case .giftCard(let p):
+                return p.brandName.lowercased().contains(query)
+                    || p.regionLabel.lowercased().contains(query)
+                    || p.currencyCode.lowercased().contains(query)
+            case .trainTicket(let p):
+                return p.trainNumber.lowercased().contains(query)
+                    || p.departureStation.lowercased().contains(query)
+                    || p.arrivalStation.lowercased().contains(query)
+                    || p.passengerName.lowercased().contains(query)
+            }
+        }
+    }
 
     private var upcomingHighlightCards: [FolioCard] {
         let activeTickets = cards
@@ -299,7 +334,10 @@ struct DeckView: View {
         .preferredColorScheme(.dark)
         .onChange(of: requestedCategory) { _, newCategory in
             guard let newCategory else { return }
+            isSearchFocused = false
             withAnimation(folderNavSpring) {
+                isSearchVisible = false
+                searchText = ""
                 activeFolder = newCategory
                 folderDragOffset = 0
             }
@@ -374,10 +412,17 @@ struct DeckView: View {
 
     private var homeFolderOverview: some View {
         ScrollView(.vertical, showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 22) {
                 slimHomeHeader
 
-                if cards.isEmpty {
+                if isSearchVisible {
+                    inlineSearchBar
+                        .transition(.opacity.combined(with: .move(edge: .top)))
+                }
+
+                if isShowingSearchResults {
+                    searchResultsSection
+                } else if cards.isEmpty {
                     emptyCollectionView
                 } else {
                     if !upcomingHighlightCards.isEmpty {
@@ -390,6 +435,7 @@ struct DeckView: View {
             .padding(.top, 14)
             .padding(.bottom, 96)
         }
+        .scrollDismissesKeyboard(.interactively)
     }
 
     private var slimHomeHeader: some View {
@@ -406,10 +452,32 @@ struct DeckView: View {
 
             Spacer()
 
-            HStack(spacing: 10) {
+            HStack(spacing: 8) {
+                Button {
+                    HapticManager.cardTap()
+                    withAnimation(FolioMotion.deckSpring) {
+                        isSearchVisible.toggle()
+                        if isSearchVisible {
+                            isSearchFocused = true
+                        } else {
+                            searchText = ""
+                            isSearchFocused = false
+                        }
+                    }
+                } label: {
+                    Image(systemName: isSearchVisible ? "xmark" : "magnifyingglass")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.92))
+                        .frame(width: 38, height: 38)
+                        .background(.ultraThinMaterial, in: Circle())
+                        .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
+                }
+                .accessibilityLabel(isSearchVisible ? "关闭搜索" : "搜索票卡")
+
                 Menu {
                     Button {
                         HapticManager.cardTap()
+                        isSearchFocused = false
                         showFootprintSheet = true
                     } label: {
                         Label("铁路足迹与纪念邮戳墙", systemImage: "seal.fill")
@@ -417,6 +485,7 @@ struct DeckView: View {
 
                     Button {
                         HapticManager.cardTap()
+                        isSearchFocused = false
                         showTrashSheet = true
                     } label: {
                         let trashLabel = trashedCards.isEmpty
@@ -429,6 +498,7 @@ struct DeckView: View {
 
                     Button {
                         HapticManager.cardTap()
+                        isSearchFocused = false
                         showSettingsSheet = true
                     } label: {
                         Label(
@@ -439,9 +509,9 @@ struct DeckView: View {
                 } label: {
                     ZStack(alignment: .topTrailing) {
                         Image(systemName: "ellipsis")
-                            .font(.system(size: 15, weight: .semibold))
+                            .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(.white.opacity(0.92))
-                            .frame(width: 40, height: 40)
+                            .frame(width: 38, height: 38)
                             .background(.ultraThinMaterial, in: Circle())
                             .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
 
@@ -457,16 +527,96 @@ struct DeckView: View {
 
                 Button {
                     HapticManager.cardTap()
+                    isSearchFocused = false
                     createInitialCategory = nil
                     showCreateSheet = true
                 } label: {
                     Image(systemName: "plus")
-                        .font(.system(size: 16, weight: .bold))
+                        .font(.system(size: 15, weight: .bold))
                         .foregroundStyle(.black)
-                        .frame(width: 40, height: 40)
+                        .frame(width: 38, height: 38)
                         .background(Color.white, in: Circle())
                 }
                 .accessibilityLabel("添加新卡片")
+            }
+        }
+    }
+
+    private var inlineSearchBar: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(.white.opacity(0.5))
+            TextField("搜索品牌、车站、车次、地区或备注…", text: $searchText)
+                .font(.system(size: 14))
+                .foregroundStyle(.white)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+                .focused($isSearchFocused)
+            if !searchText.isEmpty {
+                Button {
+                    searchText = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 14))
+                        .foregroundStyle(.white.opacity(0.45))
+                }
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(.white.opacity(0.12), lineWidth: 0.8)
+        )
+    }
+
+    private var searchResultsSection: some View {
+        let items = searchResultCards
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text(L10n.fmt("搜索结果 · %lld 张", items.count))
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.68))
+
+                Spacer()
+
+                if items.count > 1 {
+                    Button {
+                        HapticManager.cardTap()
+                        withAnimation(FolioMotion.deckSpring) {
+                            isExpandedDeck.toggle()
+                        }
+                    } label: {
+                        Text(isExpandedDeck ? "安全叠放" : "展开全部")
+                            .font(.system(size: 11.5, weight: .semibold))
+                            .foregroundStyle(.white.opacity(0.84))
+                            .padding(.horizontal, 11)
+                            .padding(.vertical, 5)
+                            .background(.white.opacity(0.09), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+
+            if items.isEmpty {
+                VStack(spacing: 12) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.system(size: 32, weight: .light))
+                        .foregroundStyle(.white.opacity(0.42))
+                    Text("没有找到匹配的票卡")
+                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.88))
+                    Text("试试搜索品牌名、车站名、车次号或卡片备注")
+                        .font(.system(size: 12.5))
+                        .foregroundStyle(.white.opacity(0.5))
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 56)
+            } else {
+                cardStackList(items: items, heroPrefix: "search")
             }
         }
     }
@@ -561,6 +711,7 @@ struct DeckView: View {
                     let folderCards = cards(in: category)
                     Button {
                         HapticManager.cardTap()
+                        isSearchFocused = false
                         withAnimation(folderNavSpring) {
                             activeFolder = category
                             folderDragOffset = 0
@@ -703,7 +854,7 @@ struct DeckView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 60)
                 } else {
-                    cardStackList(items: items, folder: folder)
+                    cardStackList(items: items, heroPrefix: "folder-\(folder.rawValue)")
                 }
             }
             .padding(.horizontal, 20)
@@ -793,10 +944,10 @@ struct DeckView: View {
         }
     }
 
-    private func cardStackList(items: [FolioCard], folder: CardCategory) -> some View {
+    private func cardStackList(items: [FolioCard], heroPrefix: String) -> some View {
         VStack(spacing: isExpandedDeck ? 16 : compactStackSpacing) {
             ForEach(Array(items.enumerated()), id: \.element.id) { idx, card in
-                let heroID = "folder-\(folder.rawValue)-\(card.id.uuidString)"
+                let heroID = "\(heroPrefix)-\(card.id.uuidString)"
                 let isSelected = selectedCardID == card.id && selectedCardHeroID == heroID
                 let isLastCard = idx == items.count - 1
 
@@ -814,6 +965,7 @@ struct DeckView: View {
                         .matchedGeometryEffect(id: heroID, in: cardNamespace)
                         .onTapGesture {
                             HapticManager.cardTap()
+                            isSearchFocused = false
                             selectedCardHeroID = heroID
                             withAnimation(FolioMotion.heroSpring) {
                                 selectedCardID = card.id
