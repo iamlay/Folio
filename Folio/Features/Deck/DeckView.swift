@@ -1,11 +1,19 @@
 import SwiftUI
 
-struct CardFrontRouterView: View {
+struct CardFrontRouterView: View, Equatable {
     let card: FolioCard
     var tiltX: Double = 0
     var tiltY: Double = 0
     var motion: MotionManager? = nil
     var isCompact: Bool = false
+
+    static func == (lhs: CardFrontRouterView, rhs: CardFrontRouterView) -> Bool {
+        lhs.card == rhs.card
+            && lhs.tiltX == rhs.tiltX
+            && lhs.tiltY == rhs.tiltY
+            && lhs.isCompact == rhs.isCompact
+            && lhs.motion === rhs.motion
+    }
 
     var body: some View {
         switch card.payload {
@@ -49,12 +57,12 @@ struct DeckView: View {
     @State private var appearanceManager = FolioAppearanceManager.shared
 
     @State private var activeFolder: CardCategory? = nil
-    @State private var activeUpcomingID: UUID? = nil
     @State private var isSearchVisible = false
     @State private var searchText = ""
     @FocusState private var isSearchFocused: Bool
     @State private var selectedCardID: UUID? = nil
     @State private var selectedCardHeroID: String? = nil
+    @State private var cardPresentationID = UUID()
     @State private var isExpandedDeck = false
     @State private var containerWidth: CGFloat = 390
     @State private var deckCardWidth: CGFloat = 350
@@ -122,7 +130,7 @@ struct DeckView: View {
         let activeGifts = cards
             .filter { $0.category == .giftCard && $0.status == .active }
             .sorted { $0.isFavorite && !$1.isFavorite }
-        return Array((activeTickets + activeGifts).prefix(4))
+        return activeTickets + activeGifts
     }
 
     private func cards(in category: CardCategory) -> [FolioCard] {
@@ -171,7 +179,15 @@ struct DeckView: View {
     }
 
     private var railwayStationCount: Int {
-        RailwayFootprintStats.build(from: cards, selectedYear: nil).stationCount
+        var stations = Set<String>()
+        for card in cards {
+            guard case .trainTicket(let payload) = card.payload else { continue }
+            let dep = payload.departureStation.trimmingCharacters(in: .whitespacesAndNewlines)
+            let arr = payload.arrivalStation.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !dep.isEmpty { stations.insert(dep) }
+            if !arr.isEmpty { stations.insert(arr) }
+        }
+        return stations.count
     }
 
     private var selectedCard: FolioCard? {
@@ -285,8 +301,23 @@ struct DeckView: View {
                                 }
                         )
                 }
+                .overlay(alignment: .leading) {
+                    if folderDragOffset > 0 {
+                        LinearGradient(
+                            colors: [
+                                .clear,
+                                palette.isLight ? Color.black.opacity(0.12) : Color.black.opacity(0.42)
+                            ],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                        .frame(width: 22)
+                        .offset(x: -22)
+                        .ignoresSafeArea()
+                        .allowsHitTesting(false)
+                    }
+                }
                 .offset(x: folderDragOffset)
-                .shadow(color: palette.isLight ? Color.black.opacity(0.14) : Color.black.opacity(0.45), radius: 18, x: -6, y: 0)
                 .allowsHitTesting(selectedCardID == nil)
                 .transition(.move(edge: .trailing))
                 .zIndex(2)
@@ -320,6 +351,7 @@ struct DeckView: View {
                         selectedCardHeroID = nil
                     }
                 )
+                .id(cardPresentationID)
                 .zIndex(10)
             }
 
@@ -487,18 +519,7 @@ struct DeckView: View {
                         isSearchFocused = false
                         showFootprintSheet = true
                     } label: {
-                        Label("铁路足迹与纪念邮戳墙", systemImage: "seal.fill")
-                    }
-
-                    Button {
-                        HapticManager.cardTap()
-                        isSearchFocused = false
-                        showTrashSheet = true
-                    } label: {
-                        let trashLabel = trashedCards.isEmpty
-                            ? "废纸篓"
-                            : "废纸篓（\(trashedCards.count)）"
-                        Label(trashLabel, systemImage: "trash")
+                        Label("铁路足迹", systemImage: "seal.fill")
                     }
 
                     Menu {
@@ -527,10 +548,18 @@ struct DeckView: View {
                         isSearchFocused = false
                         showSettingsSheet = true
                     } label: {
-                        Label(
-                            "同步与备份设置",
-                            systemImage: isUsingCloudKit ? "icloud.fill" : "gearshape.fill"
-                        )
+                        Label("设置", systemImage: "gearshape")
+                    }
+
+                    Button {
+                        HapticManager.cardTap()
+                        isSearchFocused = false
+                        showTrashSheet = true
+                    } label: {
+                        let trashLabel = trashedCards.isEmpty
+                            ? L10n.tr("废纸篓")
+                            : L10n.fmt("废纸篓（%lld）", trashedCards.count)
+                        Label(trashLabel, systemImage: "trash")
                     }
                 } label: {
                     ZStack(alignment: .topTrailing) {
@@ -648,71 +677,19 @@ struct DeckView: View {
     }
 
     private var upcomingHighlightSection: some View {
-        let items = upcomingHighlightCards
-        let currentID = activeUpcomingID ?? items.first?.id
-
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("待使用 · 即将到来")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(palette.secondaryText)
-
-                Spacer()
-
-                if items.count > 1 {
-                    HStack(spacing: 6) {
-                        ForEach(items) { item in
-                            let isCurrent = item.id == currentID
-                            Capsule()
-                                .fill(isCurrent ? palette.primaryText : palette.tertiaryText.opacity(0.65))
-                                .frame(width: isCurrent ? 16 : 6, height: 6)
-                                .onTapGesture {
-                                    HapticManager.cardTap()
-                                    withAnimation(FolioMotion.deckSpring) {
-                                        activeUpcomingID = item.id
-                                    }
-                                }
-                        }
-                    }
-                }
+        UpcomingCarouselSection(
+            items: upcomingHighlightCards,
+            palette: palette,
+            selectedCardID: selectedCardID,
+            selectedCardHeroID: selectedCardHeroID,
+            cardNamespace: cardNamespace,
+            onSelectCard: { card, heroID in
+                presentCard(card, heroID: heroID)
+            },
+            contextMenuBuilder: { card, heroID in
+                AnyView(cardContextMenu(for: card, heroID: heroID))
             }
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 14) {
-                    ForEach(items) { card in
-                        let heroID = "home-\(card.id.uuidString)"
-                        let isSelected = selectedCardID == card.id && selectedCardHeroID == heroID
-                        ZStack {
-                            Color.clear
-                                .aspectRatio(1.586, contentMode: .fit)
-                                .allowsHitTesting(false)
-                                .accessibilityHidden(true)
-
-                            if !isSelected {
-                                CardFrontRouterView(card: card, isCompact: false)
-                                    .matchedGeometryEffect(id: heroID, in: cardNamespace)
-                                    .onTapGesture {
-                                        HapticManager.cardTap()
-                                        selectedCardHeroID = heroID
-                                        withAnimation(FolioMotion.heroSpring) {
-                                            selectedCardID = card.id
-                                        }
-                                    }
-                                    .contextMenu {
-                                        cardContextMenu(for: card, heroID: heroID)
-                                    }
-                            }
-                        }
-                        .containerRelativeFrame(.horizontal)
-                        .id(card.id)
-                    }
-                }
-                .scrollTargetLayout()
-            }
-            .scrollTargetBehavior(.viewAligned)
-            .scrollPosition(id: $activeUpcomingID)
-            .scrollClipDisabled()
-        }
+        )
     }
 
     private var folderGridSection: some View {
@@ -792,76 +769,7 @@ struct DeckView: View {
 
         return ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 18) {
-                // Folder Navigation Header
-                HStack(spacing: 10) {
-                    Button {
-                        HapticManager.cardTap()
-                        withAnimation(folderNavSpring) {
-                            activeFolder = nil
-                            folderDragOffset = 0
-                        }
-                    } label: {
-                        HStack(spacing: 5) {
-                            Image(systemName: "chevron.left")
-                                .font(.system(size: 13, weight: .bold))
-                            Text("票夹")
-                                .font(.system(size: 14, weight: .semibold))
-                        }
-                        .foregroundStyle(palette.primaryText)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(palette.surface, in: Capsule())
-                        .overlay(Capsule().strokeBorder(palette.border, lineWidth: 0.8))
-                    }
-
-                    Spacer()
-
-                    HStack(spacing: 6) {
-                        Image(systemName: folder.systemImage)
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(palette.secondaryText)
-                        Text(folder.displayName)
-                            .font(.system(size: 17, weight: .bold, design: .rounded))
-                            .foregroundStyle(palette.primaryText)
-                        Text("\(items.count)")
-                            .font(.system(size: 13, weight: .semibold, design: .rounded))
-                            .foregroundStyle(palette.secondaryText)
-                    }
-
-                    Spacer()
-
-                    HStack(spacing: 8) {
-                        Button {
-                            HapticManager.cardTap()
-                            withAnimation(FolioMotion.deckSpring) {
-                                isExpandedDeck.toggle()
-                            }
-                        } label: {
-                            Image(systemName: isExpandedDeck ? "rectangle.stack.fill" : "square.grid.2x2")
-                                .font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(palette.primaryText.opacity(0.90))
-                                .frame(width: 36, height: 36)
-                                .background(palette.surface, in: Circle())
-                                .overlay(Circle().strokeBorder(palette.border, lineWidth: 0.8))
-                        }
-                        .accessibilityLabel(isExpandedDeck ? "切换为安全叠放视图" : "展开全部卡片")
-
-                        Button {
-                            HapticManager.cardTap()
-                            createInitialCategory = folder
-                            showCreateSheet = true
-                        } label: {
-                            Image(systemName: "plus")
-                                .font(.system(size: 14, weight: .bold))
-                                .foregroundStyle(palette.primaryButtonFg)
-                                .frame(width: 36, height: 36)
-                                .background(palette.primaryButtonBg, in: Circle())
-                        }
-                        .accessibilityLabel("在此票夹中添加新卡片")
-                    }
-                }
-
-                // Category-Specific Header Banner (Lives INSIDE its folder!)
+                // Category-Specific Header Banner (scrolls naturally with cards)
                 folderSpecificBanner(for: folder, itemCount: items.count)
 
                 // Folder Card Stack
@@ -884,8 +792,90 @@ struct DeckView: View {
                 }
             }
             .padding(.horizontal, 20)
-            .padding(.top, 14)
+            .padding(.top, 12)
             .padding(.bottom, 100)
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            // Pinned Folder Navigation Header
+            HStack(spacing: 10) {
+                Button {
+                    HapticManager.cardTap()
+                    withAnimation(folderNavSpring) {
+                        activeFolder = nil
+                        folderDragOffset = 0
+                    }
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "chevron.left")
+                            .font(.system(size: 13, weight: .bold))
+                        Text("票夹")
+                            .font(.system(size: 14, weight: .semibold))
+                    }
+                    .foregroundStyle(palette.primaryText)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(palette.surface, in: Capsule())
+                    .overlay(Capsule().strokeBorder(palette.border, lineWidth: 0.8))
+                }
+
+                Spacer()
+
+                HStack(spacing: 6) {
+                    Image(systemName: folder.systemImage)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(palette.secondaryText)
+                    Text(folder.displayName)
+                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .foregroundStyle(palette.primaryText)
+                    Text("\(items.count)")
+                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .foregroundStyle(palette.secondaryText)
+                }
+
+                Spacer()
+
+                HStack(spacing: 8) {
+                    Button {
+                        HapticManager.cardTap()
+                        withAnimation(FolioMotion.deckSpring) {
+                            isExpandedDeck.toggle()
+                        }
+                    } label: {
+                        Image(systemName: isExpandedDeck ? "rectangle.stack.fill" : "square.grid.2x2")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(palette.primaryText.opacity(0.90))
+                            .frame(width: 36, height: 36)
+                            .background(palette.surface, in: Circle())
+                            .overlay(Circle().strokeBorder(palette.border, lineWidth: 0.8))
+                    }
+                    .accessibilityLabel(isExpandedDeck ? "切换为安全叠放视图" : "展开全部卡片")
+
+                    Button {
+                        HapticManager.cardTap()
+                        createInitialCategory = folder
+                        showCreateSheet = true
+                    } label: {
+                        Image(systemName: "plus")
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(palette.primaryButtonFg)
+                            .frame(width: 36, height: 36)
+                            .background(palette.primaryButtonBg, in: Circle())
+                    }
+                    .accessibilityLabel("在此票夹中添加新卡片")
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 10)
+            .padding(.bottom, 12)
+            .background(
+                palette.canvasTop.opacity(0.94)
+                    .ignoresSafeArea(edges: .top)
+            )
+            .overlay(alignment: .bottom) {
+                Rectangle()
+                    .fill(palette.border.opacity(0.45))
+                    .frame(height: 0.5)
+            }
         }
     }
 
@@ -971,7 +961,7 @@ struct DeckView: View {
     }
 
     private func cardStackList(items: [FolioCard], heroPrefix: String) -> some View {
-        VStack(spacing: isExpandedDeck ? 16 : compactStackSpacing) {
+        LazyVStack(spacing: isExpandedDeck ? 16 : compactStackSpacing) {
             ForEach(Array(items.enumerated()), id: \.element.id) { idx, card in
                 let heroID = "\(heroPrefix)-\(card.id.uuidString)"
                 let isSelected = selectedCardID == card.id && selectedCardHeroID == heroID
@@ -988,14 +978,10 @@ struct DeckView: View {
                             card: card,
                             isCompact: !isExpandedDeck && !isLastCard
                         )
+                        .equatable()
                         .matchedGeometryEffect(id: heroID, in: cardNamespace)
                         .onTapGesture {
-                            HapticManager.cardTap()
-                            isSearchFocused = false
-                            selectedCardHeroID = heroID
-                            withAnimation(FolioMotion.heroSpring) {
-                                selectedCardID = card.id
-                            }
+                            presentCard(card, heroID: heroID)
                         }
                         .contextMenu {
                             cardContextMenu(for: card, heroID: heroID)
@@ -1030,14 +1016,20 @@ struct DeckView: View {
 
     // MARK: - Shared Helpers
 
+    private func presentCard(_ card: FolioCard, heroID: String) {
+        HapticManager.cardTap()
+        isSearchFocused = false
+        cardPresentationID = UUID()
+        selectedCardHeroID = heroID
+        withAnimation(FolioMotion.heroSpring) {
+            selectedCardID = card.id
+        }
+    }
+
     @ViewBuilder
     private func cardContextMenu(for card: FolioCard, heroID: String) -> some View {
         Button {
-            HapticManager.cardTap()
-            selectedCardHeroID = heroID
-            withAnimation(FolioMotion.heroSpring) {
-                selectedCardID = card.id
-            }
+            presentCard(card, heroID: heroID)
         } label: {
             Label("查看详情", systemImage: "rectangle.portrait")
         }
@@ -1225,7 +1217,11 @@ private struct FolioFolderPocketCard: View {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .strokeBorder(palette.pocketBorder, lineWidth: 0.8)
         )
-        .shadow(color: palette.pocketShadow, radius: 12, y: 6)
+        .background {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(palette.pocketShellBottom)
+                .shadow(color: palette.pocketShadow, radius: 12, y: 6)
+        }
     }
 
     private func peekRotation(for depthFromFront: Int) -> Double {
@@ -1285,5 +1281,97 @@ private struct MiniFolderPeekCard: View {
             .padding(.top, 7)
         }
         .shadow(color: .black.opacity(0.25), radius: 5, y: 2)
+    }
+}
+
+/// Isolated horizontal carousel so scrollPosition updates never re-evaluate DeckView or folder stats.
+private struct UpcomingCarouselSection: View {
+    let items: [FolioCard]
+    let palette: FolioThemePalette
+    let selectedCardID: UUID?
+    let selectedCardHeroID: String?
+    let cardNamespace: Namespace.ID
+    let onSelectCard: (FolioCard, String) -> Void
+    let contextMenuBuilder: (FolioCard, String) -> AnyView
+
+    @State private var activeUpcomingID: UUID? = nil
+
+    var body: some View {
+        let currentID = activeUpcomingID ?? items.first?.id
+
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("待使用 · 即将到来")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(palette.secondaryText)
+
+                Spacer()
+
+                if items.count > 1 {
+                    if items.count <= 6 {
+                        HStack(spacing: 6) {
+                            ForEach(items) { item in
+                                let isCurrent = item.id == currentID
+                                Capsule()
+                                    .fill(isCurrent ? palette.primaryText : palette.tertiaryText.opacity(0.65))
+                                    .frame(width: isCurrent ? 16 : 6, height: 6)
+                                    .onTapGesture {
+                                        HapticManager.cardTap()
+                                        withAnimation(FolioMotion.deckSpring) {
+                                            activeUpcomingID = item.id
+                                        }
+                                    }
+                            }
+                        }
+                    } else {
+                        let currentIndex = (items.firstIndex(where: { $0.id == currentID }) ?? 0) + 1
+                        Text("\(currentIndex) / \(items.count)")
+                            .font(.system(size: 12, weight: .semibold, design: .rounded).monospacedDigit())
+                            .foregroundStyle(palette.secondaryText)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(palette.surface, in: Capsule())
+                    }
+                }
+            }
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(spacing: 0) {
+                    ForEach(items) { card in
+                        let heroID = "home-\(card.id.uuidString)"
+                        let isSelected = selectedCardID == card.id && selectedCardHeroID == heroID
+                        ZStack {
+                            Color.clear
+                                .aspectRatio(1.586, contentMode: .fit)
+                                .allowsHitTesting(false)
+                                .accessibilityHidden(true)
+
+                            if !isSelected {
+                                CardFrontRouterView(card: card, isCompact: false)
+                                    .equatable()
+                                    .matchedGeometryEffect(id: heroID, in: cardNamespace)
+                                    .onTapGesture {
+                                        onSelectCard(card, heroID)
+                                    }
+                                    .contextMenu {
+                                        contextMenuBuilder(card, heroID)
+                                    }
+                            }
+                        }
+                        .padding(.horizontal, 20)
+                        .padding(.top, 10)
+                        .padding(.bottom, 22)
+                        .containerRelativeFrame(.horizontal)
+                        .id(card.id)
+                    }
+                }
+                .scrollTargetLayout()
+            }
+            .scrollTargetBehavior(.paging)
+            .scrollPosition(id: $activeUpcomingID)
+            .padding(.horizontal, -20)
+            .padding(.top, -10)
+            .padding(.bottom, -22)
+        }
     }
 }

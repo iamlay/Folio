@@ -50,6 +50,7 @@ final class FolioStoreManager {
     private(set) var isLoadingProduct = false
     private(set) var isPurchasing = false
     private(set) var isRestoring = false
+    private(set) var isRedeemingCode = false
     var statusMessage: String? = nil
     var errorMessage: String? = nil
 
@@ -176,13 +177,48 @@ final class FolioStoreManager {
         }
     }
 
+    @discardableResult
+    func handleOfferCodeRedemptionResult(_ result: Result<Void, any Error>) async -> Bool {
+        errorMessage = nil
+        statusMessage = nil
+        isRedeemingCode = true
+        defer { isRedeemingCode = false }
+
+        switch result {
+        case .success:
+            await refreshEntitlements()
+            if isProUnlocked {
+                statusMessage = L10n.tr("兑换成功！已永久解锁 Foliot Pro。")
+                HapticManager.success()
+                return true
+            }
+            return false
+        case .failure(let error):
+            errorMessage = String(
+                format: L10n.tr("无法打开兑换码页面：%@"),
+                error.localizedDescription
+            )
+            return false
+        }
+    }
+
     private func startListeningForTransactions() {
         updatesTask?.cancel()
         updatesTask = Task.detached(priority: .background) { [weak self] in
             for await verificationResult in Transaction.updates {
                 if case .verified(let transaction) = verificationResult {
                     await transaction.finish()
-                    await self?.refreshEntitlements()
+                    await MainActor.run {
+                        guard let self else { return }
+                        let wasUnlocked = self.isProUnlocked
+                        Task {
+                            await self.refreshEntitlements()
+                            if !wasUnlocked && self.isProUnlocked {
+                                self.statusMessage = L10n.tr("兑换成功！已永久解锁 Foliot Pro。")
+                                HapticManager.success()
+                            }
+                        }
+                    }
                 }
             }
         }

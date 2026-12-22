@@ -1,8 +1,8 @@
 import SwiftUI
 
 enum FolioMotion {
-    static let deckSpring = Animation.spring(response: 0.44, dampingFraction: 0.82, blendDuration: 0.12)
-    static let heroSpring = Animation.spring(response: 0.48, dampingFraction: 0.84, blendDuration: 0.15)
+    static let deckSpring = Animation.spring(response: 0.38, dampingFraction: 0.86, blendDuration: 0.08)
+    static let heroSpring = Animation.spring(response: 0.36, dampingFraction: 0.88, blendDuration: 0.08)
     static let flipSpring = Animation.spring(response: 0.52, dampingFraction: 0.78)
     static let stampSpring = Animation.spring(response: 0.28, dampingFraction: 0.58)
 }

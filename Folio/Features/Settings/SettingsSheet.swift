@@ -1,4 +1,5 @@
 import CloudKit
+import StoreKit
 import SwiftData
 import SwiftUI
 import UniformTypeIdentifiers
@@ -17,6 +18,9 @@ struct SettingsSheet: View {
     @State private var languageManager = FolioLanguageManager.shared
     @State private var appearanceManager = FolioAppearanceManager.shared
     @State private var paywallTrigger: ProFeatureTrigger? = nil
+    @State private var showOfferCodeSheet = false
+    @State private var proRedeemFeedback: String? = nil
+    @State private var proRedeemIsError = false
 
     @State private var iCloudSyncEnabled = FolioSyncPreference.isICloudEnabled
     @State private var showRestartHint = false
@@ -79,6 +83,26 @@ struct SettingsSheet: View {
                             }
                         }
                         .padding(.vertical, 4)
+                    }
+
+                    if !store.isProUnlocked {
+                        Button {
+                            HapticManager.cardTap()
+                            proRedeemFeedback = nil
+                            showOfferCodeSheet = true
+                        } label: {
+                            Label("兑换优惠码", systemImage: "ticket")
+                        }
+                        .disabled(store.isRedeemingCode)
+                    }
+
+                    if let proRedeemFeedback {
+                        Label(
+                            proRedeemFeedback,
+                            systemImage: proRedeemIsError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
+                        )
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(proRedeemIsError ? Color.orange : Color.green)
                     }
 
                     #if DEBUG
@@ -256,7 +280,7 @@ struct SettingsSheet: View {
                     }
                 }
             }
-            .navigationTitle("同步与备份")
+            .navigationTitle("设置")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -321,6 +345,18 @@ struct SettingsSheet: View {
             .sheet(isPresented: $showPrivacySheet) {
                 PrivacyAndTermsSheet()
             }
+            .offerCodeRedemption(isPresented: $showOfferCodeSheet) { result in
+                Task {
+                    let unlocked = await store.handleOfferCodeRedemptionResult(result)
+                    if unlocked {
+                        proRedeemIsError = false
+                        proRedeemFeedback = L10n.tr("兑换成功！已永久解锁 Foliot Pro。")
+                    } else if let errorMessage = store.errorMessage {
+                        proRedeemIsError = true
+                        proRedeemFeedback = errorMessage
+                    }
+                }
+            }
         }
         .preferredColorScheme(appearanceManager.effectiveColorScheme)
     }
@@ -377,7 +413,7 @@ private struct PrivacyAndTermsSheet: View {
                 }
 
                 Section("购买与权益说明") {
-                    Text("Foliot Pro 为一次买断非消耗型 App 内购买，无自动续费。您可随时在「同步与备份 → Foliot Pro」中通过同一 Apple ID 免费恢复购买。")
+                    Text("Foliot Pro 为一次买断非消耗型 App 内购买，无自动续费。您可随时在「设置 → Foliot Pro」中通过同一 Apple ID 免费恢复购买。")
                         .font(.system(size: 13.5))
                         .foregroundStyle(.secondary)
                 }

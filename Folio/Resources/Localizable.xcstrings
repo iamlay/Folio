@@ -86,6 +86,16 @@
     "%lld" : {
 
     },
+    "%lld / %lld" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld / %2$lld"
+          }
+        }
+      }
+    },
     "%lld TRIPS" : {
 
     },
@@ -294,8 +304,15 @@
     "FOLIOT PRO" : {
 
     },
-    "Foliot Pro 为一次买断非消耗型 App 内购买，无自动续费。您可随时在「同步与备份 → Foliot Pro」中通过同一 Apple ID 免费恢复购买。" : {
-
+    "Foliot Pro 为一次买断非消耗型 App 内购买，无自动续费。您可随时在「设置 → Foliot Pro」中通过同一 Apple ID 免费恢复购买。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foliot Pro is a one-time non-consumable purchase with no recurring subscription. You can restore your purchase anytime under Settings → Foliot Pro with the same Apple ID."
+          }
+        }
+      }
     },
     "Foliot Pro 已永久解锁" : {
       "localizations" : {
@@ -518,6 +535,27 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save to Photos"
+          }
+        }
+      }
+    },
+    "兑换优惠码" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redeem Code"
+          }
+        }
+      }
+    },
+    "兑换成功！已永久解锁 Foliot Pro。" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code redeemed! Foliot Pro is now permanently unlocked."
           }
         }
       }
@@ -859,6 +897,7 @@
 
     },
     "同步与备份" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -867,9 +906,6 @@
           }
         }
       }
-    },
-    "同步与备份设置" : {
-
     },
     "同步仅使用您个人 Apple 账户的私有 CloudKit 数据库，开发者无法访问任何卡片或兑换码数据。在 Xcode 的 Signing & Capabilities 中开启 iCloud (CloudKit) 后即可自动跨设备同步。" : {
 
@@ -1262,6 +1298,17 @@
         }
       }
     },
+    "废纸篓（%lld）" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trash (%lld)"
+          }
+        }
+      }
+    },
     "废纸篓是空的" : {
       "localizations" : {
         "en" : {
@@ -1276,6 +1323,7 @@
 
     },
     "开发调试：模拟已解锁 Pro" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1701,6 +1749,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unable to Save Poster"
+          }
+        }
+      }
+    },
+    "无法打开兑换码页面：%@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to open code redemption: %@"
           }
         }
       }
@@ -2445,6 +2504,16 @@
     "订单号（选填）" : {
 
     },
+    "设置" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
     "识别中…" : {
 
     },
@@ -2563,6 +2632,16 @@
     "轻触扫描" : {
 
     },
+    "输入兑换码" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redeem Code"
+          }
+        }
+      }
+    },
     "还有 %lld 张车票未加盖到达邮戳" : {
       "localizations" : {
         "en" : {
@@ -2599,6 +2678,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Replay Onboarding"
+          }
+        }
+      }
+    },
+    "铁路足迹" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Railway Footprint"
           }
         }
       }

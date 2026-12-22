@@ -134,8 +134,8 @@
 		F20000000000000000001001 /* Folio/Resources/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = Folio/Resources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F20000000000000000001002 /* Folio/Resources/Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Folio/Resources/Localizable.xcstrings; sourceTree = "<group>"; };
 		F30000000000000000001001 /* Folio/Core/Localization/FolioLanguageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Localization/FolioLanguageManager.swift; sourceTree = "<group>"; };
-		F40000000000000000001001 /* Folio/Core/Theme/FolioAppearanceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Theme/FolioAppearanceManager.swift; sourceTree = "<group>"; };
 		F3A31549E40842E69168F856 /* Folio/Core/Motion/FolioMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Motion/FolioMotion.swift; sourceTree = "<group>"; };
+		F40000000000000000001001 /* Folio/Core/Theme/FolioAppearanceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Theme/FolioAppearanceManager.swift; sourceTree = "<group>"; };
 		F537911AB3FFB9728CF7E3AF /* Folio/Features/CardTypes/GiftCard/GiftCardBackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/CardTypes/GiftCard/GiftCardBackView.swift; sourceTree = "<group>"; };
 		F7212686322FD3CDF59F76E6 /* Folio/Core/OCR/CardTextParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/OCR/CardTextParser.swift; sourceTree = "<group>"; };
 		F99BD3F6C1EA301FE99F1965 /* Folio/Core/Models/SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Models/SampleData.swift; sourceTree = "<group>"; };
@@ -451,7 +451,7 @@
 				CODE_SIGN_ENTITLEMENTS = Folio/Extensions/ShareExtension/FolioShareExtension.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 202612201400;
+				CURRENT_PROJECT_VERSION = 202612222000;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -462,7 +462,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.iamlay.folio.ShareExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -483,7 +483,7 @@
 				CODE_SIGN_ENTITLEMENTS = Folio/FolioRelease.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 202612201400;
+				CURRENT_PROJECT_VERSION = 202612222000;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -493,7 +493,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.iamlay.folio;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -513,7 +513,7 @@
 				CODE_SIGN_ENTITLEMENTS = Folio/Extensions/ShareExtension/FolioShareExtension.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 202612201400;
+				CURRENT_PROJECT_VERSION = 202612222000;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -524,7 +524,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.iamlay.folio.ShareExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -559,7 +559,7 @@
 				CODE_SIGN_ENTITLEMENTS = Folio/FolioDebug.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 202612201400;
+				CURRENT_PROJECT_VERSION = 202612222000;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -569,7 +569,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.iamlay.folio;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -607,7 +607,7 @@
 				CODE_SIGN_ENTITLEMENTS = Folio/Extensions/Widgets/FolioWidgets.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 202612201400;
+				CURRENT_PROJECT_VERSION = 202612222000;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -618,7 +618,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.iamlay.folio.Widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -639,7 +639,7 @@
 				CODE_SIGN_ENTITLEMENTS = Folio/Extensions/Widgets/FolioWidgets.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 202612201400;
+				CURRENT_PROJECT_VERSION = 202612222000;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 356DMCBGE9;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -650,7 +650,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.iamlay.folio.Widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

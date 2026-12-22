@@ -24,9 +24,9 @@ struct GiftCardFrontView: View {
                     )
                 )
 
-            // Soft ambient glass orb (isolated so tilt updates don't re-render the card)
+            // Soft ambient glass orb (static inside drawingGroup so gyro never re-rasterizes the card)
             MotionAmbientOrbView(
-                motion: motion,
+                motion: nil,
                 fallbackTiltX: tiltX,
                 fallbackTiltY: tiltY
             )
@@ -141,8 +141,12 @@ struct GiftCardFrontView: View {
                     .rotationEffect(.degrees(-14))
                     .offset(x: 68, y: 10)
             }
-
-            // Specular metallic sheen (isolated from card layout)
+        }
+        .aspectRatio(1.586, contentMode: .fit)
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .drawingGroup(opaque: false)
+        .overlay {
+            // Specular metallic sheen kept outside drawingGroup so gyro updates never re-rasterize the card
             MotionSpecularSheenView(
                 motion: motion,
                 fallbackTiltX: tiltX,
@@ -151,10 +155,6 @@ struct GiftCardFrontView: View {
                 intensity: 0.28
             )
         }
-        .aspectRatio(1.586, contentMode: .fit)
-        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .compositingGroup()
-        .drawingGroup(opaque: false)
         .background {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .fill(card.theme.gradientColors.last ?? Color.black)

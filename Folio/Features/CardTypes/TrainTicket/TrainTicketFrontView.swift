@@ -240,15 +240,6 @@ struct TrainTicketFrontView: View {
                 .rotationEffect(.degrees(-12))
                 .offset(x: 92, y: isCompact ? 8 : -14)
             }
-
-            // Subtle specular sheen for Wallet feel (isolated from ticket layout)
-            MotionSpecularSheenView(
-                motion: motion,
-                fallbackTiltX: tiltX,
-                fallbackTiltY: tiltY,
-                cornerRadius: 16,
-                intensity: 0.16
-            )
         }
         .aspectRatio(1.586, contentMode: .fit)
         .clipShape(TicketCardShape(cornerRadius: 16, notchRadius: 6))
@@ -256,12 +247,24 @@ struct TrainTicketFrontView: View {
             TicketCardShape(cornerRadius: 16, notchRadius: 6)
                 .stroke(Color.black.opacity(0.08), lineWidth: 0.7)
         )
-        .compositingGroup()
         .drawingGroup(opaque: false)
+        .overlay {
+            // Subtle specular sheen kept outside drawingGroup so gyro updates never re-rasterize the ticket
+            MotionSpecularSheenView(
+                motion: motion,
+                fallbackTiltX: tiltX,
+                fallbackTiltY: tiltY,
+                cornerRadius: 16,
+                intensity: 0.16
+            )
+            .clipShape(TicketCardShape(cornerRadius: 16, notchRadius: 6))
+        }
         .background {
-            TicketCardShape(cornerRadius: 16, notchRadius: 6)
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .fill(card.theme.gradientColors.last ?? Color.white)
-                .shadow(color: .black.opacity(0.22), radius: 12, x: 0, y: 7)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .shadow(color: .black.opacity(0.24), radius: 12, x: 0, y: 8)
         }
     }
 }

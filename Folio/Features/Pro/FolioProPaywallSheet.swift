@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 struct FolioProPaywallSheet: View {
@@ -8,6 +9,7 @@ struct FolioProPaywallSheet: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var appearanceManager = FolioAppearanceManager.shared
     @State private var store = FolioStoreManager.shared
+    @State private var showOfferCodeSheet = false
 
     private var palette: FolioThemePalette {
         FolioThemePalette.resolve(for: colorScheme)
@@ -90,6 +92,21 @@ struct FolioProPaywallSheet: View {
                 }
             }
             .preferredColorScheme(appearanceManager.effectiveColorScheme)
+            .offerCodeRedemption(isPresented: $showOfferCodeSheet) { result in
+                Task {
+                    let unlocked = await store.handleOfferCodeRedemptionResult(result)
+                    if unlocked {
+                        onUnlocked?()
+                        dismiss()
+                    }
+                }
+            }
+            .onChange(of: store.isProUnlocked) { oldValue, newValue in
+                if !oldValue && newValue && !store.isPurchasing && !store.isRedeemingCode {
+                    onUnlocked?()
+                    dismiss()
+                }
+            }
             .task {
                 if store.proProduct == nil {
                     await store.loadProducts()
@@ -257,7 +274,7 @@ struct FolioProPaywallSheet: View {
                     )
                     .shadow(color: Color(red: 0.96, green: 0.78, blue: 0.45).opacity(0.32), radius: 14, y: 6)
                 }
-                .disabled(store.isPurchasing || store.isRestoring)
+                .disabled(store.isPurchasing || store.isRestoring || store.isRedeemingCode)
             }
 
             if let statusMessage = store.statusMessage {
@@ -274,22 +291,50 @@ struct FolioProPaywallSheet: View {
                     .multilineTextAlignment(.center)
             }
 
-            Button {
-                Task { await store.restorePurchases() }
-            } label: {
-                HStack(spacing: 6) {
-                    if store.isRestoring {
-                        ProgressView()
-                            .scaleEffect(0.8)
-                            .tint(palette.secondaryText)
+            HStack(spacing: 14) {
+                Button {
+                    Task { await store.restorePurchases() }
+                } label: {
+                    HStack(spacing: 6) {
+                        if store.isRestoring {
+                            ProgressView()
+                                .scaleEffect(0.8)
+                                .tint(palette.secondaryText)
+                        }
+                        Text("恢复购买")
+                            .font(.system(size: 13.5, weight: .semibold))
+                            .foregroundStyle(palette.primaryText.opacity(0.80))
                     }
-                    Text("恢复购买")
-                        .font(.system(size: 13.5, weight: .semibold))
-                        .foregroundStyle(palette.primaryText.opacity(0.80))
+                    .padding(.vertical, 6)
                 }
-                .padding(.vertical, 6)
+                .disabled(store.isPurchasing || store.isRestoring || store.isRedeemingCode)
+
+                if !store.isProUnlocked {
+                    Text("·")
+                        .foregroundStyle(palette.tertiaryText)
+
+                    Button {
+                        HapticManager.cardTap()
+                        showOfferCodeSheet = true
+                    } label: {
+                        HStack(spacing: 5) {
+                            if store.isRedeemingCode {
+                                ProgressView()
+                                    .scaleEffect(0.8)
+                                    .tint(palette.secondaryText)
+                            } else {
+                                Image(systemName: "ticket")
+                                    .font(.system(size: 12.5, weight: .semibold))
+                            }
+                            Text("输入兑换码")
+                                .font(.system(size: 13.5, weight: .semibold))
+                        }
+                        .foregroundStyle(palette.primaryText.opacity(0.80))
+                        .padding(.vertical, 6)
+                    }
+                    .disabled(store.isPurchasing || store.isRestoring || store.isRedeemingCode)
+                }
             }
-            .disabled(store.isPurchasing || store.isRestoring)
         }
     }
 
