@@ -1,0 +1,32 @@
+Folio.xcodeproj/project.pbxproj
+  h_523b24c2ba7179 138,454,465,486,496,516,527,562,572,610,621,642,653
+Folio/Core/Motion/FolioMotion.swift
+  h_523b24c2ba7179 4-5
+Folio/Core/Store/FolioStoreManager.swift
+  h_523b24c2ba7179 53,180-204,211-221
+Folio/Features/CardTypes/GiftCard/GiftCardFrontView.swift
+  h_523b24c2ba7179 27,29,144-149
+Folio/Features/CardTypes/TrainTicket/TrainTicketFrontView.swift
+  h_523b24c2ba7179 251-261,263,265-267
+Folio/Features/Deck/CardDetailOverlay.swift
+  h_523b24c2ba7179 14-15,17,39-45,55,57,65-74,79,83,89,197,219-220,236-247,249,259-261,321,323-325
+Folio/Features/Deck/DeckView.swift
+  h_523b24c2ba7179 3,10-17,65,133,182-190,304-319,354,522,551-562,680-690,692,772,795,798-879,964,981,984,1019-1028,1032,1220-1224,1286-1377
+Folio/Features/Pro/FolioProPaywallSheet.swift
+  h_523b24c2ba7179 1,12,95-109,277,294-306,308-331,333-335
+Folio/Features/Settings/SettingsSheet.swift
+  h_523b24c2ba7179 2,21-23,88-107,283,348-359,416
+Folio/Resources/Localizable.xcstrings
+  h_523b24c2ba7179 88-97,307-315,542-562,900,1301-1311,1326,1756-1766,2506-2515,2634-2643,2685-2694
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ca5faf29bac87c646a792f0c177bc204f9fad6fc",
+  "prompts": {},
+  "humans": {
+    "h_523b24c2ba7179": {
+      "author": "Ray <1187074543@qq.com>"
+    }
+  }
+}
