@@ -7,6 +7,9 @@ enum FootprintPosterTheme: String, CaseIterable, Identifiable {
     case darkGallery
     case vintagePaper
     case railwayBlue
+    case bordeauxArchive
+    case titianCraft
+    case ebonySage
 
     var id: String { rawValue }
 
@@ -15,6 +18,9 @@ enum FootprintPosterTheme: String, CaseIterable, Identifiable {
         case .darkGallery: return L10n.tr("暗夜美术馆")
         case .vintagePaper: return L10n.tr("复古手账纸")
         case .railwayBlue: return L10n.tr("经典铁路蓝")
+        case .bordeauxArchive: return L10n.tr("波尔多典藏")
+        case .titianCraft: return L10n.tr("提香手账")
+        case .ebonySage: return L10n.tr("黑橡艾青")
         }
     }
 
@@ -32,37 +38,81 @@ enum FootprintPosterTheme: String, CaseIterable, Identifiable {
             ]
         case .railwayBlue:
             return [
-                Color(red: 0.10, green: 0.24, blue: 0.39),
-                Color(red: 0.06, green: 0.13, blue: 0.24)
+                Color(red: 0.004, green: 0.337, blue: 0.592),
+                Color(red: 0.035, green: 0.165, blue: 0.305)
+            ]
+        case .bordeauxArchive:
+            return [
+                Color(red: 0.290, green: 0.004, blue: 0.039),
+                Color(red: 0.145, green: 0.012, blue: 0.027)
+            ]
+        case .titianCraft:
+            return [
+                Color(red: 0.949, green: 0.925, blue: 0.871),
+                Color(red: 0.910, green: 0.871, blue: 0.796)
+            ]
+        case .ebonySage:
+            return [
+                Color(red: 0.125, green: 0.184, blue: 0.224),
+                Color(red: 0.071, green: 0.106, blue: 0.133)
             ]
         }
     }
 
     var isLight: Bool {
-        self == .vintagePaper
+        self == .vintagePaper || self == .titianCraft
     }
 
     var primaryText: Color {
-        isLight ? Color(red: 0.15, green: 0.16, blue: 0.20) : .white
+        switch self {
+        case .vintagePaper:
+            return Color(red: 0.15, green: 0.16, blue: 0.20)
+        case .titianCraft:
+            return Color(red: 0.125, green: 0.184, blue: 0.224)
+        case .bordeauxArchive:
+            return Color(red: 0.988, green: 0.937, blue: 0.910)
+        case .railwayBlue:
+            return Color(red: 0.976, green: 0.945, blue: 0.894)
+        case .ebonySage:
+            return Color(red: 0.949, green: 0.969, blue: 0.945)
+        case .darkGallery:
+            return .white
+        }
     }
 
     var secondaryText: Color {
-        isLight ? Color(red: 0.38, green: 0.40, blue: 0.45) : .white.opacity(0.62)
+        switch self {
+        case .vintagePaper:
+            return Color(red: 0.38, green: 0.40, blue: 0.45)
+        case .titianCraft:
+            return Color(red: 0.125, green: 0.184, blue: 0.224).opacity(0.64)
+        case .bordeauxArchive:
+            return Color(red: 0.988, green: 0.937, blue: 0.910).opacity(0.68)
+        case .railwayBlue:
+            return Color(red: 0.965, green: 0.894, blue: 0.784).opacity(0.76)
+        case .ebonySage:
+            return Color(red: 0.855, green: 0.914, blue: 0.824).opacity(0.68)
+        case .darkGallery:
+            return .white.opacity(0.62)
+        }
     }
 
     var cardSurface: Color {
-        isLight ? Color.white.opacity(0.72) : Color.white.opacity(0.08)
+        isLight ? Color.white.opacity(0.70) : Color.white.opacity(0.08)
     }
 
     var cardBorder: Color {
-        isLight ? Color.black.opacity(0.08) : Color.white.opacity(0.14)
+        isLight ? Color(red: 0.125, green: 0.184, blue: 0.224).opacity(0.10) : Color.white.opacity(0.14)
     }
 
     var accentColor: Color {
         switch self {
         case .darkGallery: return Color(red: 0.48, green: 0.78, blue: 1.0)
         case .vintagePaper: return Color(red: 0.74, green: 0.25, blue: 0.26)
-        case .railwayBlue: return Color(red: 0.62, green: 0.86, blue: 1.0)
+        case .railwayBlue: return Color(red: 0.965, green: 0.894, blue: 0.784)
+        case .bordeauxArchive: return Color(red: 0.988, green: 0.937, blue: 0.910)
+        case .titianCraft: return Color(red: 0.690, green: 0.357, blue: 0.141)
+        case .ebonySage: return Color(red: 0.855, green: 0.914, blue: 0.824)
         }
     }
 }

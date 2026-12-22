@@ -9,6 +9,7 @@ struct CardEditorSheet: View {
     var onDelete: ((FolioCard) -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
+    @State private var appearanceManager = FolioAppearanceManager.shared
 
     @State private var category: CardCategory
     @State private var status: CardStatus
@@ -62,7 +63,16 @@ struct CardEditorSheet: View {
     ]
 
     private var giftThemes: [CardTheme] {
-        [.auroraMist, .solarRose, .graphiteGlass, .midnightTitanium]
+        [
+            .auroraMist,
+            .solarRose,
+            .graphiteGlass,
+            .midnightTitanium,
+            .bordeauxVelvet,
+            .titianLeather,
+            .capriRailway,
+            .ebonySage
+        ]
     }
 
     private var ticketThemes: [CardTheme] {
@@ -208,8 +218,8 @@ struct CardEditorSheet: View {
                             }
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 10)
-                            .background(Color.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            .foregroundStyle(.white.opacity(0.92))
+                            .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            .foregroundStyle(.primary)
                         }
                         .buttonStyle(.plain)
                         .disabled(isRecognizing)
@@ -263,33 +273,58 @@ struct CardEditorSheet: View {
                     }
 
                     // Theme Swatches
-                    HStack(spacing: 12) {
-                        Text("卡面主题")
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                        ForEach(category == .giftCard ? giftThemes : ticketThemes, id: \.rawValue) { item in
-                            Button {
-                                HapticManager.cardTap()
-                                withAnimation(FolioMotion.deckSpring) {
-                                    theme = item
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack {
+                            Text("卡面主题")
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Text(theme.displayName)
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(.primary)
+                        }
+
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 12) {
+                                ForEach(category == .giftCard ? giftThemes : ticketThemes, id: \.rawValue) { item in
+                                    let isSelected = theme == item
+                                    Button {
+                                        HapticManager.cardTap()
+                                        withAnimation(FolioMotion.deckSpring) {
+                                            theme = item
+                                        }
+                                    } label: {
+                                        ZStack {
+                                            Circle()
+                                                .fill(
+                                                    LinearGradient(
+                                                        colors: item.gradientColors,
+                                                        startPoint: .topLeading,
+                                                        endPoint: .bottomTrailing
+                                                    )
+                                                )
+                                                .frame(width: 30, height: 30)
+                                                .overlay(
+                                                    Circle()
+                                                        .strokeBorder(
+                                                            isSelected ? Color.primary : Color.primary.opacity(0.18),
+                                                            lineWidth: isSelected ? 2.4 : 0.9
+                                                        )
+                                                )
+
+                                            if !item.isLightSurface && item.foregroundTint != .white {
+                                                Circle()
+                                                    .fill(item.foregroundTint)
+                                                    .frame(width: 7, height: 7)
+                                            }
+                                        }
+                                        .scaleEffect(isSelected ? 1.10 : 1.0)
+                                        .padding(.vertical, 3)
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel(item.displayName)
                                 }
-                            } label: {
-                                Circle()
-                                    .fill(
-                                        LinearGradient(
-                                            colors: item.gradientColors,
-                                            startPoint: .topLeading,
-                                            endPoint: .bottomTrailing
-                                        )
-                                    )
-                                    .frame(width: 28, height: 28)
-                                    .overlay(
-                                        Circle()
-                                            .strokeBorder(theme == item ? Color.white : Color.white.opacity(0.2), lineWidth: theme == item ? 2.5 : 1)
-                                    )
-                                    .scaleEffect(theme == item ? 1.12 : 1.0)
                             }
-                            .buttonStyle(.plain)
+                            .padding(.horizontal, 2)
                         }
                     }
 
@@ -373,7 +408,7 @@ struct CardEditorSheet: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(appearanceManager.effectiveColorScheme)
     }
 
     @ViewBuilder

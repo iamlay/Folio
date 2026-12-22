@@ -8,6 +8,10 @@ struct GiftCardFrontView: View {
     var motion: MotionManager? = nil
     var isCompact: Bool = false
 
+    private var ink: Color {
+        card.theme.foregroundTint
+    }
+
     var body: some View {
         ZStack {
             // Rich Wallet-style metallic gradient background
@@ -34,27 +38,27 @@ struct GiftCardFrontView: View {
                         HStack(spacing: 8) {
                             Image(systemName: "giftcard.fill")
                                 .font(.system(size: 14, weight: .semibold))
-                                .foregroundStyle(.white.opacity(0.95))
+                                .foregroundStyle(ink.opacity(0.95))
                                 .frame(width: 28, height: 28)
-                                .background(.white.opacity(0.14), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                                .background(ink.opacity(0.14), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
 
                             VStack(alignment: .leading, spacing: 2) {
                                 HStack(spacing: 6) {
                                     Text(payload.brandName)
                                         .font(.system(size: 15, weight: .semibold, design: .rounded))
-                                        .foregroundStyle(.white)
+                                        .foregroundStyle(ink)
                                         .lineLimit(1)
                                     Text(payload.regionLabel)
                                         .font(.system(size: 10, weight: .medium))
-                                        .foregroundStyle(.white.opacity(0.86))
+                                        .foregroundStyle(ink.opacity(0.88))
                                         .padding(.horizontal, 7)
                                         .padding(.vertical, 2)
-                                        .background(.white.opacity(0.16), in: Capsule())
+                                        .background(ink.opacity(0.16), in: Capsule())
                                         .lineLimit(1)
                                 }
                                 Text("Gift Card · \(card.status.displayName)")
                                     .font(.system(size: 10.5, weight: .medium))
-                                    .foregroundStyle(.white.opacity(0.62))
+                                    .foregroundStyle(ink.opacity(0.66))
                                     .lineLimit(1)
                             }
                         }
@@ -63,7 +67,7 @@ struct GiftCardFrontView: View {
 
                         Text(card.status == .used ? payload.formattedAmount : payload.formattedRemaining)
                             .font(.system(size: 22, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ink)
                             .lineLimit(1)
                             .minimumScaleFactor(0.75)
                             .contentTransition(.numericText())
@@ -76,21 +80,21 @@ struct GiftCardFrontView: View {
                         HStack(spacing: 8) {
                             Image(systemName: "giftcard.fill")
                                 .font(.system(size: 16, weight: .semibold))
-                                .foregroundStyle(.white.opacity(0.95))
+                                .foregroundStyle(ink.opacity(0.95))
                             Text(payload.brandName)
                                 .font(.system(size: 17, weight: .semibold, design: .rounded))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(ink)
                         }
 
                         Spacer()
 
                         Text(payload.regionLabel)
                             .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(.white.opacity(0.88))
+                            .foregroundStyle(ink.opacity(0.90))
                             .padding(.horizontal, 10)
                             .padding(.vertical, 4)
-                            .background(.white.opacity(0.18), in: Capsule())
-                            .overlay(Capsule().strokeBorder(.white.opacity(0.16), lineWidth: 0.6))
+                            .background(ink.opacity(0.16), in: Capsule())
+                            .overlay(Capsule().strokeBorder(ink.opacity(0.18), lineWidth: 0.6))
                     }
 
                     Spacer(minLength: 28)
@@ -99,13 +103,13 @@ struct GiftCardFrontView: View {
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Text(card.status == .used ? payload.formattedAmount : payload.formattedRemaining)
                             .font(.system(size: 38, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ink)
                             .contentTransition(.numericText())
 
                         if card.status == .active && payload.remainingAmount != payload.amount {
                             Text("面值 \(payload.formattedAmount)")
                                 .font(.system(size: 12, weight: .medium))
-                                .foregroundStyle(.white.opacity(0.68))
+                                .foregroundStyle(ink.opacity(0.72))
                         }
                     }
 
@@ -117,10 +121,10 @@ struct GiftCardFrontView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Gift Card")
                             .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(.white.opacity(0.70))
+                            .foregroundStyle(ink.opacity(0.72))
                         Text(payload.maskedCode)
                             .font(.system(size: 12, weight: .semibold, design: .monospaced))
-                            .foregroundStyle(.white.opacity(0.90))
+                            .foregroundStyle(ink.opacity(0.92))
                     }
 
                     Spacer()

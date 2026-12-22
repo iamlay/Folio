@@ -5,6 +5,8 @@ struct RailwayFootprintSheet: View {
     var onUpdateCard: (FolioCard) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var appearanceManager = FolioAppearanceManager.shared
     @State private var selectedYear: Int? = nil
     @State private var activeTab: FootprintTab = .postmarks
     @State private var inspectedStamp: PostmarkStampItem? = nil
@@ -20,6 +22,10 @@ struct RailwayFootprintSheet: View {
         var title: String { L10n.tr(rawValue) }
     }
 
+    private var palette: FolioThemePalette {
+        FolioThemePalette.resolve(for: colorScheme)
+    }
+
     private var stats: RailwayFootprintStats {
         RailwayFootprintStats.build(from: cards, selectedYear: selectedYear)
     }
@@ -29,8 +35,8 @@ struct RailwayFootprintSheet: View {
             ZStack {
                 LinearGradient(
                     colors: [
-                        Color(red: 0.07, green: 0.08, blue: 0.12),
-                        Color(red: 0.04, green: 0.04, blue: 0.06)
+                        palette.canvasTop,
+                        palette.canvasBottom
                     ],
                     startPoint: .top,
                     endPoint: .bottom
@@ -73,21 +79,26 @@ struct RailwayFootprintSheet: View {
                                 Text("生成足迹收藏海报")
                                     .font(.system(size: 15, weight: .bold, design: .rounded))
                             }
-                            .foregroundStyle(.black)
+                            .foregroundStyle(palette.primaryButtonFg)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
                             .background(
                                 LinearGradient(
-                                    colors: [
-                                        Color(red: 0.72, green: 0.88, blue: 1.0),
-                                        Color.white
-                                    ],
+                                    colors: palette.isLight
+                                        ? [
+                                            Color(red: 0.125, green: 0.184, blue: 0.224),
+                                            Color(red: 0.180, green: 0.255, blue: 0.310)
+                                        ]
+                                        : [
+                                            Color(red: 0.72, green: 0.88, blue: 1.0),
+                                            Color.white
+                                        ],
                                     startPoint: .leading,
                                     endPoint: .trailing
                                 ),
                                 in: Capsule()
                             )
-                            .shadow(color: .black.opacity(0.35), radius: 14, y: 8)
+                            .shadow(color: palette.pocketShadow, radius: 14, y: 8)
                         }
                         .padding(.horizontal, 24)
                         .padding(.bottom, 18)
@@ -104,7 +115,7 @@ struct RailwayFootprintSheet: View {
                     .fontWeight(.semibold)
                 }
             }
-            .preferredColorScheme(.dark)
+            .preferredColorScheme(appearanceManager.effectiveColorScheme)
             .sheet(isPresented: $showPosterSheet) {
                 FootprintPosterPreviewSheet(stats: stats)
             }
@@ -132,13 +143,13 @@ struct RailwayFootprintSheet: View {
         VStack(spacing: 14) {
             Image(systemName: "tram.fill")
                 .font(.system(size: 40, weight: .light))
-                .foregroundStyle(.white.opacity(0.45))
+                .foregroundStyle(palette.tertiaryText)
             Text("还没有火车票足迹")
                 .font(.system(size: 18, weight: .semibold, design: .rounded))
-                .foregroundStyle(.white)
+                .foregroundStyle(palette.primaryText)
             Text("添加一张电子火车票后，这里会自动生成你的年度时间轴、城市统计与到达纪念邮戳墙。")
                 .font(.system(size: 13))
-                .foregroundStyle(.white.opacity(0.58))
+                .foregroundStyle(palette.secondaryText)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 36)
         }
@@ -168,10 +179,10 @@ struct RailwayFootprintSheet: View {
         } label: {
             Text(title)
                 .font(.system(size: 13, weight: isSelected ? .semibold : .medium, design: .rounded))
-                .foregroundStyle(isSelected ? .black : .white.opacity(0.84))
+                .foregroundStyle(isSelected ? palette.selectedPillFg : palette.primaryText.opacity(0.82))
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
-                .background(isSelected ? Color.white : Color.white.opacity(0.09), in: Capsule())
+                .background(isSelected ? palette.selectedPillBg : palette.surfaceStrong, in: Capsule())
         }
     }
 
@@ -181,25 +192,25 @@ struct RailwayFootprintSheet: View {
                 title: L10n.tr("收藏车票"),
                 value: L10n.fmt("%lld 张", stats.tripCount),
                 icon: "ticket.fill",
-                tint: Color(red: 0.48, green: 0.78, blue: 1.0)
+                tint: palette.accentBlue
             )
             metricCard(
                 title: L10n.tr("打卡城市"),
                 value: L10n.fmt("%lld 座", stats.cityCount),
                 icon: "mappin.and.ellipse",
-                tint: Color(red: 0.48, green: 0.88, blue: 0.72)
+                tint: palette.accentMint
             )
             metricCard(
                 title: L10n.tr("已集邮戳"),
                 value: L10n.fmt("%lld 枚", stats.postmarkCount),
                 icon: "seal.fill",
-                tint: Color(red: 0.94, green: 0.48, blue: 0.48)
+                tint: palette.accentCrimson
             )
             metricCard(
                 title: L10n.tr("累计票面"),
                 value: stats.formattedTotalSpend,
                 icon: "yensign.circle.fill",
-                tint: Color(red: 0.96, green: 0.76, blue: 0.42)
+                tint: palette.accentGold
             )
         }
     }
@@ -212,21 +223,21 @@ struct RailwayFootprintSheet: View {
                     .foregroundStyle(tint)
                 Text(title)
                     .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.62))
+                    .foregroundStyle(palette.secondaryText)
             }
             Text(value)
                 .font(.system(size: 21, weight: .bold, design: .rounded))
-                .foregroundStyle(.white)
+                .foregroundStyle(palette.primaryText)
                 .contentTransition(.numericText())
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(.white.opacity(0.11), lineWidth: 0.8)
+                .strokeBorder(palette.border, lineWidth: 0.8)
         )
     }
 
@@ -242,21 +253,23 @@ struct RailwayFootprintSheet: View {
                 } label: {
                     Text(tab.title)
                         .font(.system(size: 13, weight: isSelected ? .semibold : .medium))
-                        .foregroundStyle(isSelected ? .white : .white.opacity(0.6))
+                        .foregroundStyle(isSelected ? palette.primaryText : palette.secondaryText)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 9)
                         .background(
-                            isSelected ? Color.white.opacity(0.14) : Color.clear,
+                            isSelected
+                                ? (palette.isLight ? Color.white.opacity(0.92) : palette.surfaceStrong)
+                                : Color.clear,
                             in: RoundedRectangle(cornerRadius: 11, style: .continuous)
                         )
                 }
             }
         }
         .padding(4)
-        .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(palette.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(.white.opacity(0.09), lineWidth: 0.8)
+                .strokeBorder(palette.border, lineWidth: 0.8)
         )
     }
 
@@ -267,26 +280,26 @@ struct RailwayFootprintSheet: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("还有 \(stats.unstampedTrips.count) 张车票未加盖到达邮戳")
                             .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(palette.primaryText)
                         Text("补盖后将在票面与邮戳墙同步点亮")
                             .font(.system(size: 11))
-                            .foregroundStyle(.white.opacity(0.58))
+                            .foregroundStyle(palette.secondaryText)
                     }
                     Spacer()
                     Button("一键补盖") {
                         stampAllUnstamped()
                     }
                     .font(.system(size: 12, weight: .bold))
-                    .foregroundStyle(.black)
+                    .foregroundStyle(palette.isLight ? Color.white : Color.black)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 7)
-                    .background(Color(red: 0.96, green: 0.78, blue: 0.45), in: Capsule())
+                    .background(palette.accentGold, in: Capsule())
                 }
                 .padding(14)
-                .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .strokeBorder(.white.opacity(0.12), lineWidth: 0.8)
+                        .strokeBorder(palette.border, lineWidth: 0.8)
                 )
             }
 
@@ -294,18 +307,18 @@ struct RailwayFootprintSheet: View {
                 VStack(spacing: 10) {
                     Image(systemName: "seal")
                         .font(.system(size: 32, weight: .light))
-                        .foregroundStyle(.white.opacity(0.42))
+                        .foregroundStyle(palette.tertiaryText)
                     Text("邮戳册等待你的第一枚印章")
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.84))
+                        .foregroundStyle(palette.primaryText.opacity(0.86))
                     Text("在车票详情或上方点击「一键补盖」，即可点亮到达车站纪念邮戳。")
                         .font(.system(size: 12))
-                        .foregroundStyle(.white.opacity(0.52))
+                        .foregroundStyle(palette.secondaryText)
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 42)
-                .background(.white.opacity(0.04), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .background(palette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             } else {
                 LazyVGrid(
                     columns: [
@@ -322,7 +335,7 @@ struct RailwayFootprintSheet: View {
                         } label: {
                             VStack(spacing: 8) {
                                 ZStack(alignment: .topTrailing) {
-                                    PostmarkBadgeView(stamp: stamp, diameter: 86)
+                                    PostmarkBadgeView(stamp: stamp, diameter: 86, isLightCanvas: palette.isLight)
                                         .rotationEffect(.degrees(stamp.tiltDegrees))
 
                                     if stamp.visitCount > 1 {
@@ -337,15 +350,15 @@ struct RailwayFootprintSheet: View {
                                 }
                                 Text(stamp.city)
                                     .font(.system(size: 12, weight: .medium))
-                                    .foregroundStyle(.white.opacity(0.82))
+                                    .foregroundStyle(palette.primaryText.opacity(0.84))
                                     .lineLimit(1)
                             }
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
-                            .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .background(palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                    .strokeBorder(.white.opacity(0.09), lineWidth: 0.7)
+                                    .strokeBorder(palette.border, lineWidth: 0.7)
                             )
                         }
                         .buttonStyle(.plain)
@@ -362,11 +375,11 @@ struct RailwayFootprintSheet: View {
                     HStack {
                         Text(group.title)
                             .font(.system(size: 14, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white.opacity(0.9))
+                            .foregroundStyle(palette.primaryText.opacity(0.9))
                         Spacer()
                         Text("\(group.trips.count) 次行程")
                             .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(.white.opacity(0.5))
+                            .foregroundStyle(palette.secondaryText)
                     }
 
                     VStack(spacing: 10) {
@@ -379,13 +392,13 @@ struct RailwayFootprintSheet: View {
                                     // Track indicator
                                     VStack(spacing: 3) {
                                         Circle()
-                                            .fill(Color(red: 0.48, green: 0.78, blue: 1.0))
+                                            .fill(palette.accentBlue)
                                             .frame(width: 8, height: 8)
                                         Rectangle()
-                                            .fill(.white.opacity(0.2))
+                                            .fill(palette.border)
                                             .frame(width: 1.5, height: 24)
                                         Circle()
-                                            .strokeBorder(Color(red: 0.48, green: 0.88, blue: 0.72), lineWidth: 2)
+                                            .strokeBorder(palette.accentMint, lineWidth: 2)
                                             .frame(width: 8, height: 8)
                                     }
 
@@ -393,13 +406,13 @@ struct RailwayFootprintSheet: View {
                                         HStack(spacing: 6) {
                                             Text("\(trip.payload.departureStation) → \(trip.payload.arrivalStation)")
                                                 .font(.system(size: 15, weight: .semibold))
-                                                .foregroundStyle(.white)
+                                                .foregroundStyle(palette.primaryText)
                                             Text(trip.payload.trainNumber)
                                                 .font(.system(size: 11, weight: .bold, design: .monospaced))
-                                                .foregroundStyle(Color(red: 0.62, green: 0.86, blue: 1.0))
+                                                .foregroundStyle(palette.accentBlue)
                                                 .padding(.horizontal, 7)
                                                 .padding(.vertical, 2)
-                                                .background(Color(red: 0.48, green: 0.78, blue: 1.0).opacity(0.16), in: Capsule())
+                                                .background(palette.accentBlue.opacity(0.14), in: Capsule())
                                         }
 
                                         HStack(spacing: 8) {
@@ -409,24 +422,24 @@ struct RailwayFootprintSheet: View {
                                             if trip.payload.hasPostmark {
                                                 Image(systemName: "seal.fill")
                                                     .font(.system(size: 10))
-                                                    .foregroundStyle(Color(red: 0.94, green: 0.48, blue: 0.48))
+                                                    .foregroundStyle(palette.accentCrimson)
                                             }
                                         }
                                         .font(.system(size: 11.5))
-                                        .foregroundStyle(.white.opacity(0.58))
+                                        .foregroundStyle(palette.secondaryText)
                                     }
 
                                     Spacer()
 
                                     Text(trip.payload.formattedPrice)
                                         .font(.system(size: 14, weight: .bold, design: .monospaced))
-                                        .foregroundStyle(.white.opacity(0.9))
+                                        .foregroundStyle(palette.primaryText.opacity(0.9))
                                 }
                                 .padding(14)
-                                .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                .background(palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                        .strokeBorder(.white.opacity(0.1), lineWidth: 0.8)
+                                        .strokeBorder(palette.border, lineWidth: 0.8)
                                 )
                             }
                             .buttonStyle(.plain)
@@ -444,7 +457,7 @@ struct RailwayFootprintSheet: View {
                 HStack {
                     Text("打卡城市排行（共 \(stats.cityCount) 座城市 · \(stats.stationCount) 个车站）")
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(palette.primaryText.opacity(0.85))
                     Spacer()
                 }
 
@@ -453,16 +466,16 @@ struct RailwayFootprintSheet: View {
                         HStack(spacing: 12) {
                             Text(String(format: "%02d", index + 1))
                                 .font(.system(size: 12, weight: .bold, design: .monospaced))
-                                .foregroundStyle(index < 3 ? Color(red: 0.96, green: 0.78, blue: 0.45) : .white.opacity(0.45))
+                                .foregroundStyle(index < 3 ? palette.accentGold : palette.tertiaryText)
                                 .frame(width: 24)
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(city.city)
                                     .font(.system(size: 14, weight: .semibold))
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(palette.primaryText)
                                 Text(city.stations.joined(separator: " · "))
                                     .font(.system(size: 11))
-                                    .foregroundStyle(.white.opacity(0.55))
+                                    .foregroundStyle(palette.secondaryText)
                                     .lineLimit(1)
                             }
 
@@ -470,14 +483,14 @@ struct RailwayFootprintSheet: View {
 
                             Text("\(city.visitCount) 次停靠")
                                 .font(.system(size: 12, weight: .semibold, design: .rounded))
-                                .foregroundStyle(Color(red: 0.48, green: 0.88, blue: 0.72))
+                                .foregroundStyle(palette.accentMint)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
-                                .background(Color(red: 0.48, green: 0.88, blue: 0.72).opacity(0.14), in: Capsule())
+                                .background(palette.accentMint.opacity(0.14), in: Capsule())
                         }
                         .padding(.horizontal, 14)
                         .padding(.vertical, 11)
-                        .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .background(palette.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
                 }
             }
@@ -487,7 +500,7 @@ struct RailwayFootprintSheet: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("列车类型分布")
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(palette.primaryText.opacity(0.85))
 
                     VStack(spacing: 10) {
                         ForEach(stats.trainTypeSummaries) { item in
@@ -495,23 +508,23 @@ struct RailwayFootprintSheet: View {
                                 HStack {
                                     Text(item.label)
                                         .font(.system(size: 12.5, weight: .medium))
-                                        .foregroundStyle(.white.opacity(0.88))
+                                        .foregroundStyle(palette.primaryText.opacity(0.88))
                                     Spacer()
                                     Text("\(item.count) 次 (\(Int(round(item.ratio * 100)))%)")
                                         .font(.system(size: 11.5, weight: .semibold, design: .monospaced))
-                                        .foregroundStyle(.white.opacity(0.62))
+                                        .foregroundStyle(palette.secondaryText)
                                 }
 
                                 GeometryReader { proxy in
                                     ZStack(alignment: .leading) {
                                         Capsule()
-                                            .fill(.white.opacity(0.1))
+                                            .fill(palette.surfaceStrong)
                                         Capsule()
                                             .fill(
                                                 LinearGradient(
                                                     colors: [
-                                                        Color(red: 0.48, green: 0.78, blue: 1.0),
-                                                        Color(red: 0.48, green: 0.88, blue: 0.72)
+                                                        palette.accentBlue,
+                                                        palette.accentMint
                                                     ],
                                                     startPoint: .leading,
                                                     endPoint: .trailing
@@ -525,7 +538,7 @@ struct RailwayFootprintSheet: View {
                         }
                     }
                     .padding(14)
-                    .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .background(palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
             }
         }
@@ -562,41 +575,51 @@ struct RailwayFootprintSheet: View {
 private struct PostmarkDetailSheet: View {
     let stamp: PostmarkStampItem
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var appearanceManager = FolioAppearanceManager.shared
+
+    private var palette: FolioThemePalette {
+        FolioThemePalette.resolve(for: colorScheme)
+    }
 
     var body: some View {
         VStack(spacing: 18) {
-            PostmarkBadgeView(stamp: stamp, diameter: 124)
+            PostmarkBadgeView(stamp: stamp, diameter: 124, isLightCanvas: palette.isLight)
                 .rotationEffect(.degrees(stamp.tiltDegrees))
                 .padding(.top, 12)
 
             VStack(spacing: 6) {
                 Text("\(stamp.station) · 到达纪念章")
                     .font(.system(size: 19, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(palette.primaryText)
                 Text("所属城市：\(stamp.city) · 累计打卡 \(stamp.visitCount) 次")
                     .font(.system(size: 13))
-                    .foregroundStyle(.white.opacity(0.65))
+                    .foregroundStyle(palette.secondaryText)
             }
 
             VStack(alignment: .leading, spacing: 6) {
                 Text("最近一次抵达")
                     .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.55))
+                    .foregroundStyle(palette.secondaryText)
                 HStack {
                     Text("\(stamp.latestTrip.payload.departureStation) → \(stamp.latestTrip.payload.arrivalStation)")
                         .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(palette.primaryText)
                     Spacer()
                     Text("\(stamp.latestTrip.payload.trainNumber)次")
                         .font(.system(size: 13, weight: .bold, design: .monospaced))
-                        .foregroundStyle(Color(red: 0.62, green: 0.86, blue: 1.0))
+                        .foregroundStyle(palette.accentBlue)
                 }
                 Text("\(stamp.latestTrip.payload.formattedDate) \(stamp.latestTrip.payload.formattedTime) · \(stamp.latestTrip.payload.seatClass)")
                     .font(.system(size: 12))
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(palette.secondaryText)
             }
             .padding(14)
-            .background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(palette.border, lineWidth: 0.8)
+            )
             .padding(.horizontal, 20)
 
             Spacer()
@@ -605,12 +628,12 @@ private struct PostmarkDetailSheet: View {
                 dismiss()
             }
             .font(.system(size: 14, weight: .semibold))
-            .foregroundStyle(.white.opacity(0.85))
+            .foregroundStyle(palette.primaryText.opacity(0.85))
             .padding(.bottom, 12)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(red: 0.06, green: 0.07, blue: 0.10).ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .background(palette.sheetBackground.ignoresSafeArea())
+        .preferredColorScheme(appearanceManager.effectiveColorScheme)
     }
 }
 
@@ -618,6 +641,12 @@ private struct TripQuickPreviewSheet: View {
     let trip: TrainTripRecord
     let onTogglePostmark: () -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var appearanceManager = FolioAppearanceManager.shared
+
+    private var palette: FolioThemePalette {
+        FolioThemePalette.resolve(for: colorScheme)
+    }
 
     var body: some View {
         VStack(spacing: 18) {
@@ -633,10 +662,14 @@ private struct TripQuickPreviewSheet: View {
                     systemImage: trip.payload.hasPostmark ? "seal" : "seal.fill"
                 )
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(palette.primaryText)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
-                .background(.white.opacity(0.11), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .background(palette.surfaceStrong, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(palette.border, lineWidth: 0.8)
+                )
             }
             .padding(.horizontal, 20)
 
@@ -646,12 +679,12 @@ private struct TripQuickPreviewSheet: View {
                 dismiss()
             }
             .font(.system(size: 14, weight: .semibold))
-            .foregroundStyle(.white.opacity(0.75))
+            .foregroundStyle(palette.secondaryText)
             .padding(.bottom, 12)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(red: 0.06, green: 0.07, blue: 0.10).ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .background(palette.sheetBackground.ignoresSafeArea())
+        .preferredColorScheme(appearanceManager.effectiveColorScheme)
     }
 }
 
@@ -659,6 +692,8 @@ struct FootprintPosterPreviewSheet: View {
     let stats: RailwayFootprintStats
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var appearanceManager = FolioAppearanceManager.shared
     @State private var store = FolioStoreManager.shared
     @State private var showPaywall = false
     @State private var selectedTheme: FootprintPosterTheme = .darkGallery
@@ -669,6 +704,10 @@ struct FootprintPosterPreviewSheet: View {
     @State private var saveSuccess = false
     @State private var saveErrorMessage: String? = nil
 
+    private var palette: FolioThemePalette {
+        FolioThemePalette.resolve(for: colorScheme)
+    }
+
     private var requiresProForCurrentPoster: Bool {
         !store.isProUnlocked && (selectedTheme != .darkGallery || selectedLayout == .ticketStrip)
     }
@@ -676,7 +715,7 @@ struct FootprintPosterPreviewSheet: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color(red: 0.05, green: 0.06, blue: 0.09)
+                palette.sheetBackground
                     .ignoresSafeArea()
 
                 ScrollView(.vertical, showsIndicators: false) {
@@ -689,34 +728,55 @@ struct FootprintPosterPreviewSheet: View {
                                 }
                             }
                             .pickerStyle(.segmented)
+                            .padding(.horizontal, 20)
 
-                            HStack(spacing: 8) {
-                                ForEach(FootprintPosterTheme.allCases) { theme in
-                                    let isSelected = selectedTheme == theme
-                                    Button {
-                                        HapticManager.cardTap()
-                                        withAnimation(.easeInOut(duration: 0.2)) {
-                                            selectedTheme = theme
-                                        }
-                                    } label: {
-                                        HStack(spacing: 4) {
-                                            Text(theme.displayName)
-                                                .font(.system(size: 12, weight: isSelected ? .bold : .medium))
-                                            if theme != .darkGallery && !store.isProUnlocked {
-                                                Image(systemName: "crown.fill")
-                                                    .font(.system(size: 9))
-                                                    .foregroundStyle(isSelected ? .orange : Color(red: 0.96, green: 0.78, blue: 0.45))
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 8) {
+                                    ForEach(FootprintPosterTheme.allCases) { theme in
+                                        let isSelected = selectedTheme == theme
+                                        Button {
+                                            HapticManager.cardTap()
+                                            withAnimation(.easeInOut(duration: 0.2)) {
+                                                selectedTheme = theme
                                             }
+                                        } label: {
+                                            HStack(spacing: 5) {
+                                                Circle()
+                                                    .fill(
+                                                        LinearGradient(
+                                                            colors: theme.backgroundColors,
+                                                            startPoint: .topLeading,
+                                                            endPoint: .bottomTrailing
+                                                        )
+                                                    )
+                                                    .frame(width: 11, height: 11)
+                                                    .overlay(
+                                                        Circle()
+                                                            .strokeBorder(
+                                                                isSelected
+                                                                    ? palette.selectedPillFg.opacity(0.35)
+                                                                    : palette.border,
+                                                                lineWidth: 0.7
+                                                            )
+                                                    )
+                                                Text(theme.displayName)
+                                                    .font(.system(size: 12, weight: isSelected ? .bold : .medium))
+                                                if theme != .darkGallery && !store.isProUnlocked {
+                                                    Image(systemName: "crown.fill")
+                                                        .font(.system(size: 9))
+                                                        .foregroundStyle(isSelected ? .orange : palette.accentGold)
+                                                }
+                                            }
+                                            .foregroundStyle(isSelected ? palette.selectedPillFg : palette.primaryText.opacity(0.84))
+                                            .padding(.horizontal, 12)
+                                            .padding(.vertical, 8)
+                                            .background(isSelected ? palette.selectedPillBg : palette.surfaceStrong, in: Capsule())
                                         }
-                                        .foregroundStyle(isSelected ? .black : .white.opacity(0.82))
-                                        .frame(maxWidth: .infinity)
-                                        .padding(.vertical, 8)
-                                        .background(isSelected ? Color.white : Color.white.opacity(0.09), in: Capsule())
                                     }
                                 }
+                                .padding(.horizontal, 20)
                             }
                         }
-                        .padding(.horizontal, 20)
 
                         // Live Poster Preview
                         FootprintPosterCanvasView(
@@ -727,9 +787,9 @@ struct FootprintPosterPreviewSheet: View {
                         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                         .overlay(
                             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                                .strokeBorder(.white.opacity(0.14), lineWidth: 1)
+                                .strokeBorder(palette.border, lineWidth: 1)
                         )
-                        .shadow(color: .black.opacity(0.45), radius: 22, y: 12)
+                        .shadow(color: palette.isLight ? Color.black.opacity(0.14) : Color.black.opacity(0.45), radius: 22, y: 12)
                         .scaleEffect(0.88)
                         .padding(.vertical, -20)
 
@@ -770,7 +830,7 @@ struct FootprintPosterPreviewSheet: View {
                                         HStack(spacing: 7) {
                                             if isSavingToPhotos {
                                                 ProgressView()
-                                                    .tint(.black)
+                                                    .tint(palette.primaryButtonFg)
                                                     .scaleEffect(0.85)
                                             } else {
                                                 Image(systemName: saveSuccess ? "checkmark.circle.fill" : "square.and.arrow.down")
@@ -779,11 +839,11 @@ struct FootprintPosterPreviewSheet: View {
                                             Text(saveSuccess ? "已保存到相册" : "保存到相册")
                                                 .font(.system(size: 15, weight: .bold, design: .rounded))
                                         }
-                                        .foregroundStyle(.black)
+                                        .foregroundStyle(saveSuccess ? Color.white : palette.primaryButtonFg)
                                         .frame(maxWidth: .infinity)
                                         .padding(.vertical, 14)
                                         .background(
-                                            saveSuccess ? Color(red: 0.48, green: 0.88, blue: 0.72) : Color.white,
+                                            saveSuccess ? palette.accentMint : palette.primaryButtonBg,
                                             in: Capsule()
                                         )
                                     }
@@ -802,18 +862,18 @@ struct FootprintPosterPreviewSheet: View {
                                             Text("分享")
                                                 .font(.system(size: 15, weight: .bold, design: .rounded))
                                         }
-                                        .foregroundStyle(.white)
+                                        .foregroundStyle(palette.primaryText)
                                         .padding(.horizontal, 20)
                                         .padding(.vertical, 14)
-                                        .background(.white.opacity(0.14), in: Capsule())
-                                        .overlay(Capsule().strokeBorder(.white.opacity(0.2), lineWidth: 0.8))
+                                        .background(palette.surfaceStrong, in: Capsule())
+                                        .overlay(Capsule().strokeBorder(palette.border, lineWidth: 0.8))
                                     }
                                 }
                                 .padding(.horizontal, 24)
                             }
                         } else {
                             ProgressView("正在生成高清海报…")
-                                .tint(.white)
+                                .tint(palette.primaryText)
                                 .padding(.vertical, 14)
                         }
                     }
@@ -827,7 +887,7 @@ struct FootprintPosterPreviewSheet: View {
                     Button("关闭") { dismiss() }
                 }
             }
-            .preferredColorScheme(.dark)
+            .preferredColorScheme(appearanceManager.effectiveColorScheme)
             .alert("无法保存海报", isPresented: Binding(
                 get: { saveErrorMessage != nil },
                 set: { if !$0 { saveErrorMessage = nil } }

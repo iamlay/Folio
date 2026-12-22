@@ -45,6 +45,9 @@ struct DeckView: View {
     var onEmptyTrash: () -> Void
     var onReplayOnboarding: () -> Void = {}
 
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var appearanceManager = FolioAppearanceManager.shared
+
     @State private var activeFolder: CardCategory? = nil
     @State private var activeUpcomingID: UUID? = nil
     @State private var isSearchVisible = false
@@ -193,12 +196,16 @@ struct DeckView: View {
         }
     }
 
+    private var palette: FolioThemePalette {
+        FolioThemePalette.resolve(for: colorScheme)
+    }
+
     private func folderAccentColor(for category: CardCategory) -> Color {
         switch category {
         case .giftCard:
-            return Color(red: 0.45, green: 0.72, blue: 1.0)
+            return palette.accentBlue
         case .trainTicket:
-            return Color(red: 0.48, green: 0.88, blue: 0.72)
+            return palette.accentMint
         }
     }
 
@@ -207,8 +214,8 @@ struct DeckView: View {
     private var walletBackground: some View {
         LinearGradient(
             colors: [
-                Color(red: 0.07, green: 0.08, blue: 0.11),
-                Color(red: 0.04, green: 0.04, blue: 0.06)
+                palette.canvasTop,
+                palette.canvasBottom
             ],
             startPoint: .top,
             endPoint: .bottom
@@ -230,8 +237,8 @@ struct DeckView: View {
                 .scaleEffect(homeScale)
                 .offset(x: homeOffsetX)
                 .overlay {
-                    Color.black
-                        .opacity(homeDimOpacity)
+                    (palette.isLight ? Color(red: 0.125, green: 0.184, blue: 0.224) : Color.black)
+                        .opacity(palette.isLight ? homeDimOpacity * 0.35 : homeDimOpacity)
                         .ignoresSafeArea()
                         .allowsHitTesting(false)
                 }
@@ -279,7 +286,7 @@ struct DeckView: View {
                         )
                 }
                 .offset(x: folderDragOffset)
-                .shadow(color: .black.opacity(0.45), radius: 18, x: -6, y: 0)
+                .shadow(color: palette.isLight ? Color.black.opacity(0.14) : Color.black.opacity(0.45), radius: 18, x: -6, y: 0)
                 .allowsHitTesting(selectedCardID == nil)
                 .transition(.move(edge: .trailing))
                 .zIndex(2)
@@ -331,7 +338,7 @@ struct DeckView: View {
                 deckCardWidth = max(240, newWidth - 40)
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(appearanceManager.effectiveColorScheme)
         .onChange(of: requestedCategory) { _, newCategory in
             guard let newCategory else { return }
             isSearchFocused = false
@@ -443,10 +450,10 @@ struct DeckView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Foliot")
                     .font(.system(size: 34, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(palette.primaryText)
                 Text(L10n.fmt("%lld 张藏品 · %lld 个票夹", cards.count, CardCategory.allCases.count))
                     .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.56))
+                    .foregroundStyle(palette.secondaryText)
                     .lineLimit(1)
             }
 
@@ -467,10 +474,10 @@ struct DeckView: View {
                 } label: {
                     Image(systemName: isSearchVisible ? "xmark" : "magnifyingglass")
                         .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.92))
+                        .foregroundStyle(palette.primaryText.opacity(0.90))
                         .frame(width: 38, height: 38)
-                        .background(.ultraThinMaterial, in: Circle())
-                        .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
+                        .background(palette.surface, in: Circle())
+                        .overlay(Circle().strokeBorder(palette.border, lineWidth: 0.8))
                 }
                 .accessibilityLabel(isSearchVisible ? "关闭搜索" : "搜索票卡")
 
@@ -494,6 +501,25 @@ struct DeckView: View {
                         Label(trashLabel, systemImage: "trash")
                     }
 
+                    Menu {
+                        ForEach(AppAppearance.allCases) { mode in
+                            Button {
+                                HapticManager.cardTap()
+                                withAnimation(.easeInOut(duration: 0.24)) {
+                                    appearanceManager.selectedAppearance = mode
+                                }
+                            } label: {
+                                if appearanceManager.selectedAppearance == mode {
+                                    Label(mode.displayName, systemImage: "checkmark")
+                                } else {
+                                    Label(mode.displayName, systemImage: mode.systemImage)
+                                }
+                            }
+                        }
+                    } label: {
+                        Label("外观主题", systemImage: appearanceManager.selectedAppearance.systemImage)
+                    }
+
                     Divider()
 
                     Button {
@@ -510,10 +536,10 @@ struct DeckView: View {
                     ZStack(alignment: .topTrailing) {
                         Image(systemName: "ellipsis")
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(.white.opacity(0.92))
+                            .foregroundStyle(palette.primaryText.opacity(0.90))
                             .frame(width: 38, height: 38)
-                            .background(.ultraThinMaterial, in: Circle())
-                            .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
+                            .background(palette.surface, in: Circle())
+                            .overlay(Circle().strokeBorder(palette.border, lineWidth: 0.8))
 
                         if !trashedCards.isEmpty {
                             Circle()
@@ -533,9 +559,9 @@ struct DeckView: View {
                 } label: {
                     Image(systemName: "plus")
                         .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(.black)
+                        .foregroundStyle(palette.primaryButtonFg)
                         .frame(width: 38, height: 38)
-                        .background(Color.white, in: Circle())
+                        .background(palette.primaryButtonBg, in: Circle())
                 }
                 .accessibilityLabel("添加新卡片")
             }
@@ -546,10 +572,10 @@ struct DeckView: View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(.white.opacity(0.5))
+                .foregroundStyle(palette.secondaryText)
             TextField("搜索品牌、车站、车次、地区或备注…", text: $searchText)
                 .font(.system(size: 14))
-                .foregroundStyle(.white)
+                .foregroundStyle(palette.primaryText)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
@@ -560,16 +586,16 @@ struct DeckView: View {
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 14))
-                        .foregroundStyle(.white.opacity(0.45))
+                        .foregroundStyle(palette.tertiaryText)
                 }
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(palette.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(.white.opacity(0.12), lineWidth: 0.8)
+                .strokeBorder(palette.border, lineWidth: 0.8)
         )
     }
 
@@ -579,7 +605,7 @@ struct DeckView: View {
             HStack {
                 Text(L10n.fmt("搜索结果 · %lld 张", items.count))
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.68))
+                    .foregroundStyle(palette.secondaryText)
 
                 Spacer()
 
@@ -592,10 +618,10 @@ struct DeckView: View {
                     } label: {
                         Text(isExpandedDeck ? "安全叠放" : "展开全部")
                             .font(.system(size: 11.5, weight: .semibold))
-                            .foregroundStyle(.white.opacity(0.84))
+                            .foregroundStyle(palette.primaryText.opacity(0.86))
                             .padding(.horizontal, 11)
                             .padding(.vertical, 5)
-                            .background(.white.opacity(0.09), in: Capsule())
+                            .background(palette.surfaceStrong, in: Capsule())
                     }
                     .buttonStyle(.plain)
                 }
@@ -605,13 +631,13 @@ struct DeckView: View {
                 VStack(spacing: 12) {
                     Image(systemName: "magnifyingglass")
                         .font(.system(size: 32, weight: .light))
-                        .foregroundStyle(.white.opacity(0.42))
+                        .foregroundStyle(palette.tertiaryText)
                     Text("没有找到匹配的票卡")
                         .font(.system(size: 16, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.88))
+                        .foregroundStyle(palette.primaryText.opacity(0.88))
                     Text("试试搜索品牌名、车站名、车次号或卡片备注")
                         .font(.system(size: 12.5))
-                        .foregroundStyle(.white.opacity(0.5))
+                        .foregroundStyle(palette.secondaryText)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 56)
@@ -629,7 +655,7 @@ struct DeckView: View {
             HStack {
                 Text("待使用 · 即将到来")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.68))
+                    .foregroundStyle(palette.secondaryText)
 
                 Spacer()
 
@@ -638,7 +664,7 @@ struct DeckView: View {
                         ForEach(items) { item in
                             let isCurrent = item.id == currentID
                             Capsule()
-                                .fill(isCurrent ? Color.white : Color.white.opacity(0.28))
+                                .fill(isCurrent ? palette.primaryText : palette.tertiaryText.opacity(0.65))
                                 .frame(width: isCurrent ? 16 : 6, height: 6)
                                 .onTapGesture {
                                     HapticManager.cardTap()
@@ -699,11 +725,11 @@ struct DeckView: View {
             HStack {
                 Text("我的票夹")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.68))
+                    .foregroundStyle(palette.secondaryText)
                 Spacer()
                 Text("轻点进入查看")
                     .font(.system(size: 11.5, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.4))
+                    .foregroundStyle(palette.tertiaryText)
             }
 
             LazyVGrid(columns: columns, spacing: 14) {
@@ -720,7 +746,7 @@ struct DeckView: View {
                         FolioFolderPocketCard(
                             category: category,
                             cards: folderCards,
-                            accent: folderAccentColor(for: category),
+                            palette: palette,
                             summaryText: folderSummaryLine(for: category)
                         )
                     }
@@ -742,14 +768,14 @@ struct DeckView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
                 }
-                .foregroundStyle(.white.opacity(0.55))
+                .foregroundStyle(palette.secondaryText)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
                 .padding(.horizontal, 14)
                 .background(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
                         .strokeBorder(
-                            .white.opacity(0.16),
+                            palette.dashedBorder,
                             style: StrokeStyle(lineWidth: 1, dash: [5, 4])
                         )
                 )
@@ -781,25 +807,25 @@ struct DeckView: View {
                             Text("票夹")
                                 .font(.system(size: 14, weight: .semibold))
                         }
-                        .foregroundStyle(.white)
+                        .foregroundStyle(palette.primaryText)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
-                        .background(.ultraThinMaterial, in: Capsule())
-                        .overlay(Capsule().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
+                        .background(palette.surface, in: Capsule())
+                        .overlay(Capsule().strokeBorder(palette.border, lineWidth: 0.8))
                     }
 
                     Spacer()
 
                     HStack(spacing: 6) {
-                        Circle()
-                            .fill(folderAccentColor(for: folder))
-                            .frame(width: 8, height: 8)
+                        Image(systemName: folder.systemImage)
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(palette.secondaryText)
                         Text(folder.displayName)
                             .font(.system(size: 17, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(palette.primaryText)
                         Text("\(items.count)")
                             .font(.system(size: 13, weight: .semibold, design: .rounded))
-                            .foregroundStyle(.white.opacity(0.55))
+                            .foregroundStyle(palette.secondaryText)
                     }
 
                     Spacer()
@@ -813,10 +839,10 @@ struct DeckView: View {
                         } label: {
                             Image(systemName: isExpandedDeck ? "rectangle.stack.fill" : "square.grid.2x2")
                                 .font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(.white.opacity(0.92))
+                                .foregroundStyle(palette.primaryText.opacity(0.90))
                                 .frame(width: 36, height: 36)
-                                .background(.ultraThinMaterial, in: Circle())
-                                .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
+                                .background(palette.surface, in: Circle())
+                                .overlay(Circle().strokeBorder(palette.border, lineWidth: 0.8))
                         }
                         .accessibilityLabel(isExpandedDeck ? "切换为安全叠放视图" : "展开全部卡片")
 
@@ -827,9 +853,9 @@ struct DeckView: View {
                         } label: {
                             Image(systemName: "plus")
                                 .font(.system(size: 14, weight: .bold))
-                                .foregroundStyle(.black)
+                                .foregroundStyle(palette.primaryButtonFg)
                                 .frame(width: 36, height: 36)
-                                .background(Color.white, in: Circle())
+                                .background(palette.primaryButtonBg, in: Circle())
                         }
                         .accessibilityLabel("在此票夹中添加新卡片")
                     }
@@ -843,13 +869,13 @@ struct DeckView: View {
                     VStack(spacing: 14) {
                         Image(systemName: folder.systemImage)
                             .font(.system(size: 36, weight: .light))
-                            .foregroundStyle(folderAccentColor(for: folder).opacity(0.65))
+                            .foregroundStyle(palette.tertiaryText)
                         Text("「\(folder.displayName)」票夹还是空的")
                             .font(.system(size: 16, weight: .semibold, design: .rounded))
-                            .foregroundStyle(.white.opacity(0.88))
+                            .foregroundStyle(palette.primaryText.opacity(0.88))
                         Text("点击右上角 + 添加你的第一张\(folder.displayName)")
                             .font(.system(size: 13))
-                            .foregroundStyle(.white.opacity(0.52))
+                            .foregroundStyle(palette.secondaryText)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 60)
@@ -875,11 +901,11 @@ struct DeckView: View {
                             .foregroundStyle(folderAccentColor(for: .giftCard))
                         Text(activeGiftCardSummaryTitle)
                             .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(.white.opacity(0.65))
+                            .foregroundStyle(palette.secondaryText)
                     }
                     Text(activeGiftCardSummary)
                         .font(.system(size: 24, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(palette.primaryText)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                         .contentTransition(.numericText())
@@ -888,17 +914,17 @@ struct DeckView: View {
                 VStack(alignment: .trailing, spacing: 3) {
                     Text("\(itemCount) 张")
                         .font(.system(size: 13, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.88))
+                        .foregroundStyle(palette.primaryText.opacity(0.88))
                     Text(isExpandedDeck ? "展开视图" : "安全叠放")
                         .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(.white.opacity(0.48))
+                        .foregroundStyle(palette.tertiaryText)
                 }
             }
             .padding(16)
-            .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .background(palette.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .strokeBorder(.white.opacity(0.12), lineWidth: 0.8)
+                    .strokeBorder(palette.border, lineWidth: 0.8)
             )
 
         case .trainTicket:
@@ -911,15 +937,15 @@ struct DeckView: View {
                         HStack(spacing: 6) {
                             Image(systemName: "seal.fill")
                                 .font(.system(size: 12, weight: .semibold))
-                                .foregroundStyle(Color(red: 0.96, green: 0.78, blue: 0.45))
+                                .foregroundStyle(palette.accentGold)
                             Text(L10n.fmt("待出行 %lld 张 · 已点亮 %lld 座车站", activeTicketCount, railwayStationCount))
                                 .font(.system(size: 12, weight: .medium))
-                                .foregroundStyle(.white.opacity(0.65))
+                                .foregroundStyle(palette.secondaryText)
                                 .lineLimit(1)
                         }
                         Text("铁路足迹与纪念邮戳墙")
                             .font(.system(size: 18, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(palette.primaryText)
                     }
                     Spacer()
                     HStack(spacing: 4) {
@@ -928,16 +954,16 @@ struct DeckView: View {
                         Image(systemName: "chevron.right")
                             .font(.system(size: 10.5, weight: .bold))
                     }
-                    .foregroundStyle(.white.opacity(0.9))
+                    .foregroundStyle(palette.primaryText.opacity(0.90))
                     .padding(.horizontal, 12)
                     .padding(.vertical, 7)
-                    .background(.white.opacity(0.11), in: Capsule())
+                    .background(palette.surfaceStrong, in: Capsule())
                 }
                 .padding(16)
-                .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .background(palette.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .strokeBorder(.white.opacity(0.12), lineWidth: 0.8)
+                        .strokeBorder(palette.border, lineWidth: 0.8)
                 )
             }
             .buttonStyle(.plain)
@@ -990,13 +1016,13 @@ struct DeckView: View {
         VStack(spacing: 14) {
             Image(systemName: "rectangle.stack.badge.plus")
                 .font(.system(size: 38, weight: .light))
-                .foregroundStyle(.white.opacity(0.45))
+                .foregroundStyle(palette.tertiaryText)
             Text("卡册还是空的")
                 .font(.system(size: 17, weight: .semibold, design: .rounded))
-                .foregroundStyle(.white.opacity(0.88))
+                .foregroundStyle(palette.primaryText.opacity(0.88))
             Text("点击右上角 + 添加你的第一张礼品卡或火车票")
                 .font(.system(size: 13))
-                .foregroundStyle(.white.opacity(0.52))
+                .foregroundStyle(palette.secondaryText)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 72)
@@ -1052,23 +1078,23 @@ struct DeckView: View {
             HStack(spacing: 12) {
                 Image(systemName: "trash")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.8))
+                    .foregroundStyle(palette.secondaryText)
                 Text("已移入废纸篓（\(card.title)）")
                     .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(palette.primaryText)
                     .lineLimit(1)
                 Spacer(minLength: 8)
                 Button("撤销") {
                     undoLastDelete()
                 }
                 .font(.system(size: 13, weight: .bold))
-                .foregroundStyle(Color(red: 0.48, green: 0.78, blue: 1.0))
+                .foregroundStyle(palette.accentBlue)
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
-            .background(.ultraThinMaterial, in: Capsule())
-            .overlay(Capsule().strokeBorder(.white.opacity(0.18), lineWidth: 0.8))
-            .shadow(color: .black.opacity(0.35), radius: 14, y: 8)
+            .background(palette.chromePillFill, in: Capsule())
+            .overlay(Capsule().strokeBorder(palette.chromePillBorder, lineWidth: 0.8))
+            .shadow(color: palette.pocketShadow, radius: 14, y: 8)
             .padding(.horizontal, 20)
             .padding(.bottom, 26)
         }
@@ -1101,12 +1127,12 @@ struct DeckView: View {
     }
 }
 
-// MARK: - Plan A Tactile Folder Pocket Card
+// MARK: - Plan A Tactile Folder Pocket Card (Unified Neutral Ebony / Silk Paper)
 
 private struct FolioFolderPocketCard: View {
     let category: CardCategory
     let cards: [FolioCard]
-    let accent: Color
+    let palette: FolioThemePalette
     let summaryText: String
 
     private var previewCards: [FolioCard] {
@@ -1119,12 +1145,12 @@ private struct FolioFolderPocketCard: View {
             ZStack(alignment: .bottom) {
                 if previewCards.isEmpty {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .strokeBorder(.white.opacity(0.14), style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
+                        .strokeBorder(palette.dashedBorder, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
                         .frame(height: 52)
                         .overlay {
                             Image(systemName: category.systemImage)
                                 .font(.system(size: 18, weight: .light))
-                                .foregroundStyle(accent.opacity(0.45))
+                                .foregroundStyle(palette.tertiaryText)
                         }
                         .padding(.horizontal, 12)
                         .padding(.top, 14)
@@ -1143,25 +1169,25 @@ private struct FolioFolderPocketCard: View {
             .frame(height: 76, alignment: .bottom)
             .clipped()
 
-            // Frosted Pocket Lip
+            // Unified Neutral Pocket Lip (Ebony Dark / Warm Silk Stationery)
             VStack(alignment: .leading, spacing: 5) {
                 HStack(spacing: 6) {
-                    Circle()
-                        .fill(accent)
-                        .frame(width: 7, height: 7)
+                    Image(systemName: category.systemImage)
+                        .font(.system(size: 11.5, weight: .semibold))
+                        .foregroundStyle(palette.secondaryText)
                     Text(category.displayName)
                         .font(.system(size: 14.5, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(palette.primaryText)
                         .lineLimit(1)
                     Spacer(minLength: 4)
                     Text("\(cards.count)")
                         .font(.system(size: 12, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.55))
+                        .foregroundStyle(palette.secondaryText)
                 }
 
                 Text(summaryText)
                     .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.58))
+                    .foregroundStyle(palette.secondaryText)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
             }
@@ -1171,8 +1197,8 @@ private struct FolioFolderPocketCard: View {
             .background(
                 LinearGradient(
                     colors: [
-                        Color(red: 0.13, green: 0.15, blue: 0.20).opacity(0.95),
-                        Color(red: 0.08, green: 0.09, blue: 0.13).opacity(0.98)
+                        palette.pocketLipTop,
+                        palette.pocketLipBottom
                     ],
                     startPoint: .top,
                     endPoint: .bottom
@@ -1180,15 +1206,15 @@ private struct FolioFolderPocketCard: View {
             )
             .overlay(alignment: .top) {
                 Rectangle()
-                    .fill(.white.opacity(0.16))
+                    .fill(palette.pocketLipHairline)
                     .frame(height: 0.8)
             }
         }
         .background(
             LinearGradient(
                 colors: [
-                    Color.white.opacity(0.08),
-                    Color.white.opacity(0.035)
+                    palette.pocketShellTop,
+                    palette.pocketShellBottom
                 ],
                 startPoint: .top,
                 endPoint: .bottom
@@ -1197,9 +1223,9 @@ private struct FolioFolderPocketCard: View {
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .strokeBorder(.white.opacity(0.12), lineWidth: 0.8)
+                .strokeBorder(palette.pocketBorder, lineWidth: 0.8)
         )
-        .shadow(color: .black.opacity(0.28), radius: 12, y: 6)
+        .shadow(color: palette.pocketShadow, radius: 12, y: 6)
     }
 
     private func peekRotation(for depthFromFront: Int) -> Double {
@@ -1216,7 +1242,7 @@ private struct MiniFolderPeekCard: View {
 
     var body: some View {
         let isLight = card.theme.isLightSurface
-        let primaryColor: Color = isLight ? Color(red: 0.13, green: 0.16, blue: 0.20) : .white
+        let primaryColor: Color = isLight ? Color(red: 0.13, green: 0.16, blue: 0.20) : card.theme.foregroundTint
 
         ZStack(alignment: .topLeading) {
             RoundedRectangle(cornerRadius: 11, style: .continuous)

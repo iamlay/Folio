@@ -7,6 +7,7 @@ struct TrashSheet: View {
     var onEmptyTrash: () -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @State private var appearanceManager = FolioAppearanceManager.shared
     @State private var showEmptyConfirm = false
     @State private var pendingPermanentDelete: FolioCard? = nil
 
@@ -149,6 +150,6 @@ struct TrashSheet: View {
                 Text("清空后所有已删除卡片将无法恢复。")
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(appearanceManager.effectiveColorScheme)
     }
 }

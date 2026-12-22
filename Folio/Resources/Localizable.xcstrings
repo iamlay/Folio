@@ -1,22 +1,15 @@
 {
   "sourceLanguage" : "zh-Hans",
   "strings" : {
-    "%@ %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$@"
-          }
-        }
-      }
+    "·" : {
+
     },
-    "%@ %@ · %@" : {
+    "「%@」票夹还是空的" : {
       "localizations" : {
-        "zh-Hans" : {
+        "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$@ · %3$@"
+            "state" : "translated",
+            "value" : "Your %@ folder is empty"
           }
         }
       }
@@ -37,12 +30,42 @@
     "%@ · 纪念收藏" : {
 
     },
+    "%@ %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ %@ · %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ · %3$@"
+          }
+        }
+      }
+    },
     "%@ → %@" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ → %2$@"
+          }
+        }
+      }
+    },
+    "%@，%@，%@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@，%2$@，%3$@"
           }
         }
       }
@@ -59,16 +82,6 @@
     },
     "%@次" : {
 
-    },
-    "%@，%@，%@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@，%2$@，%3$@"
-          }
-        }
-      }
     },
     "%lld" : {
 
@@ -110,7 +123,6 @@
       }
     },
     "%lld 张" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -121,6 +133,7 @@
       }
     },
     "%lld 张藏品 · %lld 个票夹" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -172,6 +185,7 @@
       }
     },
     "%lld 站足迹 · 邮戳墙" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -181,19 +195,28 @@
         }
       }
     },
+    "• 端侧 OCR：图片识别完全在设备本地通过 Apple Vision 框架完成。\n• iCloud 同步：开启后仅同步至您个人 Apple 账户的私有 CloudKit 数据库。\n• 生物识别：面容 ID / 触控 ID 仅用于本机解锁查看敏感兑换码。\n• 相册权限：仅在您主动点击「保存到相册」时写入生成的收藏海报。" : {
+
+    },
+    "×%lld" : {
+
+    },
+    "¥500" : {
+
+    },
+    "1:1 打印预览" : {
+
+    },
     "04车 06F号 · ¥553" : {
 
     },
     "09:00 开 · 二等座" : {
 
     },
-    "1:1 打印预览" : {
+    "86 × 54 mm · 1:1 实景打印" : {
 
     },
     "500" : {
-
-    },
-    "86 × 54 mm · 1:1 实景打印" : {
 
     },
     "A4 拼版 (最多8张/页)" : {
@@ -243,6 +266,15 @@
     "Foliot" : {
 
     },
+    "Foliot · 电子票卡与数字藏品夹" : {
+
+    },
+    "FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT" : {
+
+    },
+    "FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT" : {
+
+    },
     "FOLIOT ARCHIVE" : {
 
     },
@@ -275,15 +307,6 @@
         }
       }
     },
-    "Foliot · 电子票卡与数字藏品夹" : {
-
-    },
-    "FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT" : {
-
-    },
-    "FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT" : {
-
-    },
     "Foliot 中生成的火车票卡面、邮戳与打印版 PDF 仅作个人旅行纪念收藏使用，不具备官方乘车、检票或财务报销凭证效力。" : {
 
     },
@@ -309,22 +332,22 @@
         }
       }
     },
-    "iCloud 私有同步已连接" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private iCloud Sync Active"
-          }
-        }
-      }
-    },
     "iCloud 私有同步（CloudKit）" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Private iCloud Sync (CloudKit)"
+          }
+        }
+      }
+    },
+    "iCloud 私有同步已连接" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private iCloud Sync Active"
           }
         }
       }
@@ -355,28 +378,6 @@
     "ShangHaiHongQiao" : {
 
     },
-    "¥500" : {
-
-    },
-    "·" : {
-
-    },
-    "×%lld" : {
-
-    },
-    "• 端侧 OCR：图片识别完全在设备本地通过 Apple Vision 框架完成。\n• iCloud 同步：开启后仅同步至您个人 Apple 账户的私有 CloudKit 数据库。\n• 生物识别：面容 ID / 触控 ID 仅用于本机解锁查看敏感兑换码。\n• 相册权限：仅在您主动点击「保存到相册」时写入生成的收藏海报。" : {
-
-    },
-    "「%@」票夹还是空的" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your %@ folder is empty"
-          }
-        }
-      }
-    },
     "一次买断 · 永久有效" : {
       "localizations" : {
         "en" : {
@@ -386,19 +387,6 @@
           }
         }
       }
-    },
-    "一次买断解锁 Pro · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock Pro Forever · %@"
-          }
-        }
-      }
-    },
-    "一次买断非消耗型内购，无自动续费，支持同一 Apple ID 与家人共享免费恢复。免费版核心卡片管理、离线 OCR 与单张 1:1 打印永久免费。" : {
-
     },
     "一次买断，永久珍藏" : {
       "extractionState" : "stale",
@@ -421,6 +409,19 @@
           }
         }
       }
+    },
+    "一次买断解锁 Pro · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Pro Forever · %@"
+          }
+        }
+      }
+    },
+    "一次买断非消耗型内购，无自动续费，支持同一 Apple ID 与家人共享免费恢复。免费版核心卡片管理、离线 OCR 与单张 1:1 打印永久免费。" : {
+
     },
     "一键补盖" : {
       "localizations" : {
@@ -610,6 +611,16 @@
         }
       }
     },
+    "最近一次抵达" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latest Arrival"
+          }
+        }
+      }
+    },
     "出发地" : {
 
     },
@@ -638,9 +649,6 @@
           }
         }
       }
-    },
-    "切换为层叠视图" : {
-
     },
     "列车类型分布" : {
       "localizations" : {
@@ -727,6 +735,17 @@
         }
       }
     },
+    "午夜钛灰" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midnight Titanium"
+          }
+        }
+      }
+    },
     "单张 1:1" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -761,6 +780,17 @@
     },
     "卡号 / 兑换码（必填）" : {
 
+    },
+    "卡布里深蓝" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capri Blue"
+          }
+        }
+      }
     },
     "卡片凭证与兑换码" : {
 
@@ -968,6 +998,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vintage Paper"
+          }
+        }
+      }
+    },
+    "外观与语言" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance & Language"
+          }
+        }
+      }
+    },
+    "外观主题" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance"
           }
         }
       }
@@ -1222,14 +1272,10 @@
         }
       }
     },
-    "废纸篓，%lld 张卡片" : {
-
-    },
     "座位（如 08F号）" : {
 
     },
     "开发调试：模拟已解锁 Pro" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1320,6 +1366,7 @@
       }
     },
     "待出行 %lld · 足迹馆" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1330,6 +1377,7 @@
       }
     },
     "待出行 %lld 张 · 已点亮 %lld 座车站" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1351,6 +1399,7 @@
       }
     },
     "待用 %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1535,6 +1584,28 @@
         }
       }
     },
+    "提香手账" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titian Craft"
+          }
+        }
+      }
+    },
+    "提香植鞣革" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titian Leather"
+          }
+        }
+      }
+    },
     "搜索品牌、车站、车次、地区或备注…" : {
       "localizations" : {
         "en" : {
@@ -1556,6 +1627,7 @@
       }
     },
     "搜索结果 · %lld 张" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1571,6 +1643,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Undo"
+          }
+        }
+      }
+    },
+    "支持随时手动切换「黑橡暗夜」与「缟白手账」，也可跟随系统外观自动切换。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch manually between Ebony Dark and Warm Silk anytime, or follow your system appearance."
           }
         }
       }
@@ -1643,6 +1725,17 @@
         }
       }
     },
+    "晚霞粉票" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunset Pink"
+          }
+        }
+      }
+    },
     "普速/其他" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1686,16 +1779,6 @@
         }
       }
     },
-    "最近一次抵达" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Latest Arrival"
-          }
-        }
-      }
-    },
     "有效 %lld 张 · 废纸篓 %lld 张" : {
       "localizations" : {
         "en" : {
@@ -1723,6 +1806,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Local storage and JSON backups are free forever. Upgrade to Pro for private iCloud sync across devices."
+          }
+        }
+      }
+    },
+    "极光雾蓝" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aurora Mist"
           }
         }
       }
@@ -1822,6 +1916,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No matching cards"
+          }
+        }
+      }
+    },
+    "波尔多丝绒" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bordeaux Velvet"
+          }
+        }
+      }
+    },
+    "波尔多典藏" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bordeaux Archive"
           }
         }
       }
@@ -1951,6 +2067,17 @@
         }
       }
     },
+    "玫瑰暗金" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solar Rose"
+          }
+        }
+      }
+    },
     "生成足迹收藏海报" : {
       "localizations" : {
         "en" : {
@@ -1962,6 +2089,7 @@
       }
     },
     "电子票卡与数字藏品夹" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1994,6 +2122,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Photo OCR"
+          }
+        }
+      }
+    },
+    "石墨暗影" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graphite Glass"
           }
         }
       }
@@ -2098,17 +2237,6 @@
     "精选票根" : {
 
     },
-    "累计票面" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Total Fare"
-          }
-        }
-      }
-    },
     "纪念票据免责声明" : {
       "localizations" : {
         "en" : {
@@ -2126,6 +2254,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Postmarks"
+          }
+        }
+      }
+    },
+    "累计票面" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total Fare"
+          }
+        }
+      }
+    },
+    "经典蓝票" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classic Blue"
           }
         }
       }
@@ -2157,6 +2307,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Edit Card"
+          }
+        }
+      }
+    },
+    "缟白手账" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warm Silk"
           }
         }
       }
@@ -2298,6 +2459,7 @@
       }
     },
     "语言" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2366,6 +2528,9 @@
     "车厢（如 05车）" : {
 
     },
+    "车次（如 G12）" : {
+
+    },
     "车次与站点" : {
       "localizations" : {
         "en" : {
@@ -2375,9 +2540,6 @@
           }
         }
       }
-    },
-    "车次（如 G12）" : {
-
     },
     "轻点卡片翻回正面 · 下拉收起" : {
 
@@ -2524,6 +2686,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "High-Speed (G)"
+          }
+        }
+      }
+    },
+    "黑橡暗夜" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ebony Dark"
+          }
+        }
+      }
+    },
+    "黑橡艾青" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ebony & Sage"
           }
         }
       }

@@ -5,7 +5,13 @@ struct FolioProPaywallSheet: View {
     var onUnlocked: (() -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var appearanceManager = FolioAppearanceManager.shared
     @State private var store = FolioStoreManager.shared
+
+    private var palette: FolioThemePalette {
+        FolioThemePalette.resolve(for: colorScheme)
+    }
 
     private struct ProPerk: Identifiable {
         let id: ProFeatureTrigger
@@ -51,8 +57,8 @@ struct FolioProPaywallSheet: View {
             ZStack {
                 LinearGradient(
                     colors: [
-                        Color(red: 0.08, green: 0.09, blue: 0.14),
-                        Color(red: 0.04, green: 0.04, blue: 0.07)
+                        palette.canvasTop,
+                        palette.canvasBottom
                     ],
                     startPoint: .top,
                     endPoint: .bottom
@@ -79,11 +85,11 @@ struct FolioProPaywallSheet: View {
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                             .font(.system(size: 20))
-                            .foregroundStyle(.white.opacity(0.5))
+                            .foregroundStyle(palette.tertiaryText)
                     }
                 }
             }
-            .preferredColorScheme(.dark)
+            .preferredColorScheme(appearanceManager.effectiveColorScheme)
             .task {
                 if store.proProduct == nil {
                     await store.loadProducts()
@@ -133,22 +139,22 @@ struct FolioProPaywallSheet: View {
                 Text("FOLIOT PRO")
                     .font(.system(size: 11, weight: .bold, design: .monospaced))
                     .tracking(2.0)
-                    .foregroundStyle(Color(red: 0.96, green: 0.80, blue: 0.48))
+                    .foregroundStyle(palette.accentGold)
                 Text("·")
-                    .foregroundStyle(.white.opacity(0.4))
+                    .foregroundStyle(palette.tertiaryText)
                 Text("一次买断 · 永久有效")
                     .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.75))
+                    .foregroundStyle(palette.secondaryText)
             }
 
             Text(trigger.headline)
                 .font(.system(size: 25, weight: .bold, design: .rounded))
-                .foregroundStyle(.white)
+                .foregroundStyle(palette.primaryText)
                 .multilineTextAlignment(.center)
 
             Text(trigger.subtitle)
                 .font(.system(size: 13.5))
-                .foregroundStyle(.white.opacity(0.65))
+                .foregroundStyle(palette.secondaryText)
                 .multilineTextAlignment(.center)
                 .lineSpacing(3)
         }
@@ -169,7 +175,7 @@ struct FolioProPaywallSheet: View {
                         HStack(spacing: 6) {
                             Text(L10n.tr(perk.title))
                                 .font(.system(size: 14.5, weight: .semibold))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(palette.primaryText)
                             if isHighlighted {
                                 Text("当前功能")
                                     .font(.system(size: 9.5, weight: .bold))
@@ -181,20 +187,20 @@ struct FolioProPaywallSheet: View {
                         }
                         Text(L10n.tr(perk.detail))
                             .font(.system(size: 12))
-                            .foregroundStyle(.white.opacity(0.58))
+                            .foregroundStyle(palette.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: 0)
                 }
                 .padding(14)
                 .background(
-                    isHighlighted ? Color.white.opacity(0.10) : Color.white.opacity(0.05),
+                    isHighlighted ? palette.surfaceStrong : palette.surface,
                     in: RoundedRectangle(cornerRadius: 16, style: .continuous)
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .strokeBorder(
-                            isHighlighted ? perk.tint.opacity(0.55) : Color.white.opacity(0.09),
+                            isHighlighted ? perk.tint.opacity(0.55) : palette.border,
                             lineWidth: isHighlighted ? 1.1 : 0.8
                         )
                 )
@@ -208,14 +214,14 @@ struct FolioProPaywallSheet: View {
                 HStack(spacing: 8) {
                     Image(systemName: "checkmark.seal.fill")
                         .font(.system(size: 18))
-                        .foregroundStyle(Color(red: 0.48, green: 0.88, blue: 0.72))
+                        .foregroundStyle(palette.accentMint)
                     Text("已永久解锁 Foliot Pro")
                         .font(.system(size: 16, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(palette.primaryText)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
-                .background(Color(red: 0.48, green: 0.88, blue: 0.72).opacity(0.16), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(palette.accentMint.opacity(0.16), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             } else {
                 Button {
                     Task {
@@ -257,7 +263,7 @@ struct FolioProPaywallSheet: View {
             if let statusMessage = store.statusMessage {
                 Text(statusMessage)
                     .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(Color(red: 0.48, green: 0.88, blue: 0.72))
+                    .foregroundStyle(palette.accentMint)
                     .multilineTextAlignment(.center)
             }
 
@@ -275,11 +281,11 @@ struct FolioProPaywallSheet: View {
                     if store.isRestoring {
                         ProgressView()
                             .scaleEffect(0.8)
-                            .tint(.white.opacity(0.7))
+                            .tint(palette.secondaryText)
                     }
                     Text("恢复购买")
                         .font(.system(size: 13.5, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.78))
+                        .foregroundStyle(palette.primaryText.opacity(0.80))
                 }
                 .padding(.vertical, 6)
             }
@@ -291,19 +297,19 @@ struct FolioProPaywallSheet: View {
         VStack(spacing: 10) {
             Text("一次买断非消耗型内购，无自动续费，支持同一 Apple ID 与家人共享免费恢复。免费版核心卡片管理、离线 OCR 与单张 1:1 打印永久免费。")
                 .font(.system(size: 11))
-                .foregroundStyle(.white.opacity(0.42))
+                .foregroundStyle(palette.tertiaryText)
                 .multilineTextAlignment(.center)
                 .lineSpacing(3)
 
             HStack(spacing: 14) {
                 Link("隐私政策", destination: URL(string: "https://folio.iamlay.com/privacy")!)
-                Text("·").foregroundStyle(.white.opacity(0.3))
+                Text("·").foregroundStyle(palette.tertiaryText)
                 Link("使用条款", destination: URL(string: "https://folio.iamlay.com/terms")!)
-                Text("·").foregroundStyle(.white.opacity(0.3))
+                Text("·").foregroundStyle(palette.tertiaryText)
                 Link("技术支持", destination: URL(string: "https://folio.iamlay.com/support")!)
             }
             .font(.system(size: 11.5, weight: .medium))
-            .foregroundStyle(.white.opacity(0.62))
+            .foregroundStyle(palette.secondaryText)
         }
     }
 }

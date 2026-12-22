@@ -22,6 +22,11 @@ struct CardDetailOverlay: View {
     @State private var showDeleteConfirm = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var palette: FolioThemePalette {
+        FolioThemePalette.resolve(for: colorScheme)
+    }
 
     var body: some View {
         let dragFade = max(0.0, 1.0 - min(0.75, abs(dragOffset) / 450.0))
@@ -32,7 +37,7 @@ struct CardDetailOverlay: View {
             ZStack {
                 Rectangle()
                     .fill(.ultraThinMaterial)
-                Color.black.opacity(0.45)
+                palette.overlayScrim
             }
             .opacity(backdropOpacity)
             .ignoresSafeArea()
@@ -98,11 +103,11 @@ struct CardDetailOverlay: View {
                     } label: {
                         Label(isFlipped ? "查看正面" : "翻转背面", systemImage: "arrow.triangle.2.circlepath")
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(palette.primaryText)
                             .padding(.horizontal, 18)
                             .padding(.vertical, 12)
-                            .background(.ultraThinMaterial, in: Capsule())
-                            .overlay(Capsule().strokeBorder(.white.opacity(0.22), lineWidth: 0.8))
+                            .background(palette.chromePillFill, in: Capsule())
+                            .overlay(Capsule().strokeBorder(palette.chromePillBorder, lineWidth: 0.8))
                     }
 
                     Button {
@@ -111,11 +116,11 @@ struct CardDetailOverlay: View {
                     } label: {
                         Label("编辑", systemImage: "pencil")
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(palette.primaryText)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 12)
-                            .background(.ultraThinMaterial, in: Capsule())
-                            .overlay(Capsule().strokeBorder(.white.opacity(0.22), lineWidth: 0.8))
+                            .background(palette.chromePillFill, in: Capsule())
+                            .overlay(Capsule().strokeBorder(palette.chromePillBorder, lineWidth: 0.8))
                     }
                     .accessibilityLabel("编辑卡片")
 
@@ -125,10 +130,10 @@ struct CardDetailOverlay: View {
                     } label: {
                         Image(systemName: "trash")
                             .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(Color(red: 1.0, green: 0.42, blue: 0.40))
+                            .foregroundStyle(palette.accentDestructive)
                             .frame(width: 44, height: 44)
-                            .background(.ultraThinMaterial, in: Circle())
-                            .overlay(Circle().strokeBorder(.white.opacity(0.22), lineWidth: 0.8))
+                            .background(palette.chromePillFill, in: Circle())
+                            .overlay(Circle().strokeBorder(palette.chromePillBorder, lineWidth: 0.8))
                     }
                     .accessibilityLabel("删除卡片")
                     .confirmationDialog(
@@ -150,10 +155,10 @@ struct CardDetailOverlay: View {
                     } label: {
                         Image(systemName: "xmark")
                             .font(.system(size: 15, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(palette.primaryText)
                             .frame(width: 44, height: 44)
-                            .background(.ultraThinMaterial, in: Circle())
-                            .overlay(Circle().strokeBorder(.white.opacity(0.22), lineWidth: 0.8))
+                            .background(palette.chromePillFill, in: Circle())
+                            .overlay(Circle().strokeBorder(palette.chromePillBorder, lineWidth: 0.8))
                     }
                     .accessibilityLabel("关闭")
                 }
@@ -163,7 +168,7 @@ struct CardDetailOverlay: View {
                 // Subtle hint
                 Text(isFlipped ? "轻点卡片翻回正面 · 下拉收起" : "轻点卡片翻转查看敏感信息 / 印章与打印")
                     .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.55))
+                    .foregroundStyle(palette.secondaryText)
                     .opacity(chromeVisible ? 1 : 0)
 
                 Spacer()
@@ -175,11 +180,11 @@ struct CardDetailOverlay: View {
                     Spacer()
                     Label("兑换码已复制", systemImage: "checkmark.circle.fill")
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(palette.primaryText)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
-                        .background(.ultraThinMaterial, in: Capsule())
-                        .overlay(Capsule().strokeBorder(.white.opacity(0.2), lineWidth: 0.8))
+                        .background(palette.chromePillFill, in: Capsule())
+                        .overlay(Capsule().strokeBorder(palette.chromePillBorder, lineWidth: 0.8))
                         .padding(.bottom, 50)
                 }
                 .transition(.move(edge: .bottom).combined(with: .opacity))

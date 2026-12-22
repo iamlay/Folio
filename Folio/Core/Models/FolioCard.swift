@@ -54,8 +54,27 @@ enum CardTheme: String, CaseIterable, Codable {
     case auroraMist
     case solarRose
     case midnightTitanium
+    case bordeauxVelvet
+    case titianLeather
+    case capriRailway
+    case ebonySage
     case railwayBlue
     case railwaySunset
+
+    var displayName: String {
+        switch self {
+        case .graphiteGlass: return L10n.tr("石墨暗影")
+        case .auroraMist: return L10n.tr("极光雾蓝")
+        case .solarRose: return L10n.tr("玫瑰暗金")
+        case .midnightTitanium: return L10n.tr("午夜钛灰")
+        case .bordeauxVelvet: return L10n.tr("波尔多丝绒")
+        case .titianLeather: return L10n.tr("提香植鞣革")
+        case .capriRailway: return L10n.tr("卡布里深蓝")
+        case .ebonySage: return L10n.tr("黑橡艾青")
+        case .railwayBlue: return L10n.tr("经典蓝票")
+        case .railwaySunset: return L10n.tr("晚霞粉票")
+        }
+    }
 
     var gradientColors: [Color] {
         switch self {
@@ -82,6 +101,30 @@ enum CardTheme: String, CaseIterable, Codable {
                 Color(red: 0.12, green: 0.13, blue: 0.16),
                 Color(red: 0.06, green: 0.07, blue: 0.09)
             ]
+        case .bordeauxVelvet:
+            return [
+                Color(red: 0.420, green: 0.055, blue: 0.114),
+                Color(red: 0.290, green: 0.004, blue: 0.039),
+                Color(red: 0.141, green: 0.012, blue: 0.027)
+            ]
+        case .titianLeather:
+            return [
+                Color(red: 0.690, green: 0.357, blue: 0.141),
+                Color(red: 0.486, green: 0.239, blue: 0.086),
+                Color(red: 0.235, green: 0.114, blue: 0.043)
+            ]
+        case .capriRailway:
+            return [
+                Color(red: 0.051, green: 0.404, blue: 0.675),
+                Color(red: 0.004, green: 0.337, blue: 0.592),
+                Color(red: 0.027, green: 0.161, blue: 0.278)
+            ]
+        case .ebonySage:
+            return [
+                Color(red: 0.196, green: 0.286, blue: 0.341),
+                Color(red: 0.125, green: 0.184, blue: 0.224),
+                Color(red: 0.075, green: 0.110, blue: 0.133)
+            ]
         case .railwayBlue:
             return [
                 Color(red: 0.66, green: 0.82, blue: 0.94),
@@ -94,6 +137,22 @@ enum CardTheme: String, CaseIterable, Codable {
                 Color(red: 0.96, green: 0.88, blue: 0.84),
                 Color(red: 0.89, green: 0.72, blue: 0.68)
             ]
+        }
+    }
+
+    /// Paired foreground ink color for Gift Card typography (harmonizes vintage palettes).
+    var foregroundTint: Color {
+        switch self {
+        case .bordeauxVelvet:
+            return Color(red: 0.988, green: 0.937, blue: 0.910)
+        case .titianLeather:
+            return Color(red: 0.949, green: 0.925, blue: 0.871)
+        case .capriRailway:
+            return Color(red: 0.965, green: 0.894, blue: 0.784)
+        case .ebonySage:
+            return Color(red: 0.855, green: 0.914, blue: 0.824)
+        default:
+            return .white
         }
     }
 

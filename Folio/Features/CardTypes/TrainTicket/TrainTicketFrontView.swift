@@ -252,6 +252,10 @@ struct TrainTicketFrontView: View {
         }
         .aspectRatio(1.586, contentMode: .fit)
         .clipShape(TicketCardShape(cornerRadius: 16, notchRadius: 6))
+        .overlay(
+            TicketCardShape(cornerRadius: 16, notchRadius: 6)
+                .stroke(Color.black.opacity(0.08), lineWidth: 0.7)
+        )
         .compositingGroup()
         .drawingGroup(opaque: false)
         .background {

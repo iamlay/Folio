@@ -15,6 +15,7 @@ struct SettingsSheet: View {
 
     @State private var store = FolioStoreManager.shared
     @State private var languageManager = FolioLanguageManager.shared
+    @State private var appearanceManager = FolioAppearanceManager.shared
     @State private var paywallTrigger: ProFeatureTrigger? = nil
 
     @State private var iCloudSyncEnabled = FolioSyncPreference.isICloudEnabled
@@ -198,7 +199,18 @@ struct SettingsSheet: View {
                 }
 
                 // Appearance & Language
-                Section("语言") {
+                Section {
+                    Picker(selection: $appearanceManager.selectedAppearance) {
+                        ForEach(AppAppearance.allCases) { mode in
+                            Label(mode.displayName, systemImage: mode.systemImage).tag(mode)
+                        }
+                    } label: {
+                        Label("外观主题", systemImage: appearanceManager.selectedAppearance.systemImage)
+                    }
+                    .onChange(of: appearanceManager.selectedAppearance) { _, _ in
+                        HapticManager.cardTap()
+                    }
+
                     Picker(selection: $languageManager.selectedLanguage) {
                         ForEach(AppLanguage.allCases) { lang in
                             Text(lang.displayName).tag(lang)
@@ -206,6 +218,10 @@ struct SettingsSheet: View {
                     } label: {
                         Label("应用语言", systemImage: "globe")
                     }
+                } header: {
+                    Text("外观与语言")
+                } footer: {
+                    Text("支持随时手动切换「黑橡暗夜」与「缟白手账」，也可跟随系统外观自动切换。")
                 }
 
                 // Privacy & About
@@ -306,7 +322,7 @@ struct SettingsSheet: View {
                 PrivacyAndTermsSheet()
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(appearanceManager.effectiveColorScheme)
     }
 
     private func checkICloudAccountStatus() async {
@@ -339,6 +355,7 @@ struct SettingsSheet: View {
 
 private struct PrivacyAndTermsSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var appearanceManager = FolioAppearanceManager.shared
 
     var body: some View {
         NavigationStack {
@@ -385,6 +402,6 @@ private struct PrivacyAndTermsSheet: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(appearanceManager.effectiveColorScheme)
     }
 }
