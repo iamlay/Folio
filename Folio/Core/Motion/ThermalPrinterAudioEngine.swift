@@ -29,6 +29,9 @@ final class ThermalPrinterAudioEngine {
     private var stepPlayerB: AVAudioPlayer?
     private var cutterPlayer: AVAudioPlayer?
     private var tearPlayer: AVAudioPlayer?
+    private var buttonPlayer: AVAudioPlayer?
+    private var stampPlayer: AVAudioPlayer?
+    private var pocketPlayer: AVAudioPlayer?
     private var isPrepared = false
 
     private init() {}
@@ -42,23 +45,56 @@ final class ThermalPrinterAudioEngine {
         let stepBData = Self.makeStepperWAV(baseFreq: 745, duration: 0.024, gain: 0.16)
         let cutterData = Self.makeCutterWAV()
         let tearData = Self.makePaperTearWAV()
+        let buttonData = Self.makeButtonClickWAV()
+        let stampData = Self.makeStampThudWAV()
+        let pocketData = Self.makePocketTuckWAV()
 
         stepPlayerA = try? AVAudioPlayer(data: stepAData)
         stepPlayerB = try? AVAudioPlayer(data: stepBData)
         cutterPlayer = try? AVAudioPlayer(data: cutterData)
         tearPlayer = try? AVAudioPlayer(data: tearData)
+        buttonPlayer = try? AVAudioPlayer(data: buttonData)
+        stampPlayer = try? AVAudioPlayer(data: stampData)
+        pocketPlayer = try? AVAudioPlayer(data: pocketData)
 
-        stepPlayerA?.volume = 0.42
-        stepPlayerB?.volume = 0.38
-        cutterPlayer?.volume = 0.56
+        stepPlayerA?.volume = 0.40
+        stepPlayerB?.volume = 0.36
+        cutterPlayer?.volume = 0.54
         tearPlayer?.volume = 0.62
+        buttonPlayer?.volume = 0.45
+        stampPlayer?.volume = 0.65
+        pocketPlayer?.volume = 0.48
 
         stepPlayerA?.prepareToPlay()
         stepPlayerB?.prepareToPlay()
         cutterPlayer?.prepareToPlay()
         tearPlayer?.prepareToPlay()
+        buttonPlayer?.prepareToPlay()
+        stampPlayer?.prepareToPlay()
+        pocketPlayer?.prepareToPlay()
 
         isPrepared = true
+    }
+
+    func playButtonClick() {
+        guard FolioSoundPreference.isPrinterSoundEnabled else { return }
+        prepareIfNeeded()
+        buttonPlayer?.currentTime = 0
+        buttonPlayer?.play()
+    }
+
+    func playStampThud() {
+        guard FolioSoundPreference.isPrinterSoundEnabled else { return }
+        prepareIfNeeded()
+        stampPlayer?.currentTime = 0
+        stampPlayer?.play()
+    }
+
+    func playPocketTuck() {
+        guard FolioSoundPreference.isPrinterSoundEnabled else { return }
+        prepareIfNeeded()
+        pocketPlayer?.currentTime = 0
+        pocketPlayer?.play()
     }
 
     func playStep(index: Int) {
@@ -170,6 +206,56 @@ final class ThermalPrinterAudioEngine {
             let value = bandPassed * attack * decay * fiberRipple * 0.30
 
             samples[i] = clampToInt16(value)
+        }
+        return encodeWAV(samples: samples, sampleRate: sampleRate)
+    }
+
+    private static func makeButtonClickWAV() -> Data {
+        let duration = 0.022
+        let count = Int(Double(sampleRate) * duration)
+        var samples = [Int16](repeating: 0, count: count)
+        for i in 0..<count {
+            let t = Double(i) / Double(sampleRate)
+            let progress = Double(i) / Double(max(1, count))
+            let env = exp(-progress * 11.0)
+            let tone = sin(2.0 * .pi * (1100.0 * pow(0.35, progress)) * t)
+            samples[i] = clampToInt16(tone * env * 0.24)
+        }
+        return encodeWAV(samples: samples, sampleRate: sampleRate)
+    }
+
+    private static func makeStampThudWAV() -> Data {
+        let duration = 0.095
+        let count = Int(Double(sampleRate) * duration)
+        var samples = [Int16](repeating: 0, count: count)
+        var noiseState: UInt32 = 0x55AA_33CC
+        for i in 0..<count {
+            let t = Double(i) / Double(sampleRate)
+            let progress = Double(i) / Double(max(1, count))
+            let env = exp(-progress * 7.2) * min(1.0, progress * 24.0)
+            let lowThump = sin(2.0 * .pi * (155.0 * pow(0.45, progress)) * t)
+            noiseState = noiseState &* 1664525 &+ 1013904223
+            let white = (Double(noiseState & 0xFFFF) / 32768.0) - 1.0
+            let mixed = (lowThump * 0.82 + white * 0.18 * exp(-progress * 16.0)) * env * 0.36
+            samples[i] = clampToInt16(mixed)
+        }
+        return encodeWAV(samples: samples, sampleRate: sampleRate)
+    }
+
+    private static func makePocketTuckWAV() -> Data {
+        let duration = 0.14
+        let count = Int(Double(sampleRate) * duration)
+        var samples = [Int16](repeating: 0, count: count)
+        var noiseState: UInt32 = 0x7711_8822
+        var lp = 0.0
+        for i in 0..<count {
+            let progress = Double(i) / Double(max(1, count))
+            noiseState = noiseState &* 1664525 &+ 1013904223
+            let white = (Double(noiseState & 0xFFFF) / 32768.0) - 1.0
+            // Soft low-passed paper-into-leather slide swish
+            lp = lp * 0.84 + white * 0.16
+            let env = sin(.pi * progress) * exp(-progress * 1.4)
+            samples[i] = clampToInt16(lp * env * 0.34)
         }
         return encodeWAV(samples: samples, sampleRate: sampleRate)
     }

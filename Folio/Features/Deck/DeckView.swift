@@ -417,6 +417,7 @@ struct DeckView: View {
                     card: printingItem.card,
                     payload: printingItem.payload,
                     movieCount: max(1, totalMovieCount),
+                    existingMovieCards: cards(in: .movieTicket),
                     onComplete: {
                         printingMovieItem = nil
                     }

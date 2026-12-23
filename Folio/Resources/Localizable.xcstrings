@@ -324,6 +324,9 @@
         }
       }
     },
+    "ADMIT ONE" : {
+
+    },
     "AirPrint 打印" : {
       "localizations" : {
         "en" : {
@@ -340,6 +343,9 @@
     "BeiJingNan" : {
 
     },
+    "CINEMA" : {
+
+    },
     "Departure" : {
 
     },
@@ -349,7 +355,7 @@
     "Foliot" : {
 
     },
-    "FOLIOT · THERMAL KIOSK 80" : {
+    "FOLIOT" : {
 
     },
     "Foliot · 电子票卡与数字藏品夹" : {
@@ -758,6 +764,26 @@
         }
       }
     },
+    "关闭出票机" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close Printer"
+          }
+        }
+      }
+    },
+    "关闭打印音效" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mute Printer Sound"
+          }
+        }
+      }
+    },
     "关闭搜索" : {
       "localizations" : {
         "en" : {
@@ -807,6 +833,17 @@
     },
     "出发站（如 上海虹桥）" : {
 
+    },
+    "出纸中" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Printing"
+          }
+        }
+      }
     },
     "分享" : {
       "localizations" : {
@@ -1083,6 +1120,27 @@
         }
       }
     },
+    "可再次点击「打印」重温出票，票夹只保留一份" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Print anytime to replay — only one copy is kept in your folder"
+          }
+        }
+      }
+    },
+    "可收票" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready"
+          }
+        }
+      }
+    },
     "可用余额" : {
 
     },
@@ -1110,7 +1168,50 @@
         }
       }
     },
+    "向下拖拽撕取票根，或轻按右侧「收票」键" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull down to tear, or press Collect on the right"
+          }
+        }
+      }
+    },
+    "向下拖拽撕取票根，或轻按橙色「收票」键" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull down to tear ticket, or tap the orange Collect button"
+          }
+        }
+      }
+    },
+    "向下撕取 · 即将收票" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull down to tear & collect"
+          }
+        }
+      }
+    },
+    "向下撕取电影票根" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull down to tear ticket"
+          }
+        }
+      }
+    },
     "向下轻拉撕取票根，或轻点下方收入票夹" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1312,6 +1413,16 @@
         }
       }
     },
+    "完成并返回票夹" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
     "导出 JSON 备份文件" : {
       "localizations" : {
         "en" : {
@@ -1341,6 +1452,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Move \"%@\" to Trash?"
+          }
+        }
+      }
+    },
+    "就绪" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready"
           }
         }
       }
@@ -1617,6 +1739,16 @@
     },
     "开启 Foliot 收藏夹" : {
 
+    },
+    "开启打印音效" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable Printer Sound"
+          }
+        }
+      }
     },
     "当前为本地存储模式" : {
       "localizations" : {
@@ -1895,6 +2027,16 @@
         }
       }
     },
+    "我的电影票夹" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movie Folder"
+          }
+        }
+      }
+    },
     "我的票夹" : {
       "localizations" : {
         "en" : {
@@ -1979,6 +2121,7 @@
       }
     },
     "打印音效：关" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1989,6 +2132,7 @@
       }
     },
     "打印音效：开" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2103,6 +2247,7 @@
       }
     },
     "撕下并收入票夹" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2159,6 +2304,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Switch between Ebony Dark and Warm Silk anytime; printer sounds respect the mute switch and never interrupt background audio."
+          }
+        }
+      }
+    },
+    "收票" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collect"
+          }
+        }
+      }
+    },
+    "收票中" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filing"
           }
         }
       }
@@ -2344,6 +2511,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aurora Mist"
+          }
+        }
+      }
+    },
+    "松手前继续下拉撕离" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep pulling to tear off"
           }
         }
       }
@@ -2673,6 +2851,16 @@
         }
       }
     },
+    "电影出票机" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ticket Printer"
+          }
+        }
+      }
+    },
     "电影票" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2685,6 +2873,7 @@
       }
     },
     "电影票夹" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2709,6 +2898,17 @@
     },
     "盖章" : {
 
+    },
+    "盖章中" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stamping"
+          }
+        }
+      }
     },
     "盖章后会在票面与票根墙同步点亮" : {
       "localizations" : {
@@ -2926,6 +3126,16 @@
         }
       }
     },
+    "继续下拉撕离票根" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep pulling to detach"
+          }
+        }
+      }
+    },
     "编辑" : {
       "localizations" : {
         "en" : {
@@ -3063,6 +3273,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Screening Details & Back"
+          }
+        }
+      }
+    },
+    "观影留念" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MEMORABILIA"
           }
         }
       }
@@ -3345,6 +3565,16 @@
         }
       }
     },
+    "这张电影票已收好" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movie ticket filed safely"
+          }
+        }
+      }
+    },
     "邮戳册等待你的第一枚印章" : {
       "localizations" : {
         "en" : {
@@ -3459,6 +3689,17 @@
     },
     "面值 %@" : {
 
+    },
+    "预热中" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heating"
+          }
+        }
+      }
     },
     "首映红丝绒" : {
       "extractionState" : "stale",
