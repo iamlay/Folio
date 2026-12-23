@@ -918,13 +918,19 @@ struct DeckView: View {
                                 isMultiSelectMode = true
                             }
                         } label: {
-                            Text("选择")
-                                .font(.system(size: 11.5, weight: .semibold))
-                                .foregroundStyle(palette.primaryText.opacity(0.86))
-                                .padding(.horizontal, 11)
-                                .padding(.vertical, 5)
-                                .background(palette.surface, in: Capsule())
-                                .overlay(Capsule().strokeBorder(palette.border, lineWidth: 0.8))
+                            HStack(spacing: 4) {
+                                Image(systemName: "checklist")
+                                    .font(.system(size: 11, weight: .semibold))
+                                Text("选择")
+                                    .font(.system(size: 11.5, weight: .semibold))
+                            }
+                            .lineLimit(1)
+                            .fixedSize(horizontal: true, vertical: false)
+                            .foregroundStyle(palette.primaryText.opacity(0.86))
+                            .padding(.horizontal, 11)
+                            .padding(.vertical, 5)
+                            .background(palette.surface, in: Capsule())
+                            .overlay(Capsule().strokeBorder(palette.border, lineWidth: 0.8))
                         }
                         .buttonStyle(.plain)
                     }
@@ -1147,10 +1153,12 @@ struct DeckView: View {
                             }
                         } label: {
                             Text(allSelected ? "取消全选" : "全选")
-                                .font(.system(size: 13.5, weight: .semibold))
+                                .font(.system(size: 13, weight: .semibold))
+                                .lineLimit(1)
+                                .fixedSize(horizontal: true, vertical: false)
                                 .foregroundStyle(palette.primaryText)
                                 .padding(.horizontal, 13)
-                                .padding(.vertical, 8)
+                                .frame(height: 34)
                                 .background(palette.surface, in: Capsule())
                                 .overlay(Capsule().strokeBorder(palette.border, lineWidth: 0.8))
                         }
@@ -1164,6 +1172,8 @@ struct DeckView: View {
                                 : L10n.fmt("已选 %lld 张", selectedBatchCards.count)
                         )
                         .font(.system(size: 16, weight: .bold, design: .rounded))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.82)
                         .foregroundStyle(palette.primaryText)
                         .contentTransition(.numericText())
 
@@ -1176,10 +1186,12 @@ struct DeckView: View {
                             }
                         } label: {
                             Text("完成")
-                                .font(.system(size: 13.5, weight: .bold))
+                                .font(.system(size: 13, weight: .bold))
+                                .lineLimit(1)
+                                .fixedSize(horizontal: true, vertical: false)
                                 .foregroundStyle(palette.primaryButtonFg)
                                 .padding(.horizontal, 14)
-                                .padding(.vertical, 8)
+                                .frame(height: 34)
                                 .background(palette.primaryButtonBg, in: Capsule())
                         }
                         .buttonStyle(.plain)
@@ -1215,30 +1227,36 @@ struct DeckView: View {
                                 Image(systemName: "chevron.left")
                                     .font(.system(size: 13, weight: .bold))
                                 Text("票夹")
-                                    .font(.system(size: 14, weight: .semibold))
+                                    .font(.system(size: 13.5, weight: .semibold))
                             }
+                            .lineLimit(1)
+                            .fixedSize(horizontal: true, vertical: false)
                             .foregroundStyle(palette.primaryText)
                             .padding(.horizontal, 12)
-                            .padding(.vertical, 8)
+                            .frame(height: 34)
                             .background(palette.surface, in: Capsule())
                             .overlay(Capsule().strokeBorder(palette.border, lineWidth: 0.8))
                         }
+                        .buttonStyle(.plain)
 
-                        Spacer()
+                        Spacer(minLength: 6)
 
-                        HStack(spacing: 6) {
+                        HStack(spacing: 5) {
                             Image(systemName: folder.systemImage)
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundStyle(palette.secondaryText)
                             Text(folder.displayName)
-                                .font(.system(size: 17, weight: .bold, design: .rounded))
+                                .font(.system(size: 16.5, weight: .bold, design: .rounded))
                                 .foregroundStyle(palette.primaryText)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
                             Text(isFilteredFolder ? "\(items.count)/\(rawItems.count)" : "\(rawItems.count)")
-                                .font(.system(size: 12.5, weight: .semibold, design: .rounded).monospacedDigit())
+                                .font(.system(size: 12, weight: .semibold, design: .rounded).monospacedDigit())
                                 .foregroundStyle(palette.secondaryText)
+                                .lineLimit(1)
                         }
 
-                        Spacer()
+                        Spacer(minLength: 6)
 
                         HStack(spacing: 7) {
                             if !items.isEmpty {
@@ -1249,13 +1267,12 @@ struct DeckView: View {
                                         selectedCardIDs.removeAll()
                                     }
                                 } label: {
-                                    Text("选择")
-                                        .font(.system(size: 12.5, weight: .semibold))
-                                        .foregroundStyle(palette.primaryText.opacity(0.92))
-                                        .padding(.horizontal, 11)
-                                        .padding(.vertical, 8)
-                                        .background(palette.surface, in: Capsule())
-                                        .overlay(Capsule().strokeBorder(palette.border, lineWidth: 0.8))
+                                    Image(systemName: "checklist")
+                                        .font(.system(size: 13.5, weight: .semibold))
+                                        .foregroundStyle(palette.primaryText.opacity(0.90))
+                                        .frame(width: 34, height: 34)
+                                        .background(palette.surface, in: Circle())
+                                        .overlay(Circle().strokeBorder(palette.border, lineWidth: 0.8))
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel("多选卡片")
