@@ -3,7 +3,6 @@ import SwiftUI
 
 struct TicketPrintPreviewSheet: View {
     let currentCard: FolioCard
-    let currentPayload: TrainTicketPayload
     let allTickets: [PrintableTicketItem]
 
     @Environment(\.dismiss) private var dismiss
@@ -20,7 +19,7 @@ struct TicketPrintPreviewSheet: View {
         if includeAllTickets && !allTickets.isEmpty {
             return allTickets
         }
-        return [PrintableTicketItem(id: currentCard.id, card: currentCard, payload: currentPayload)]
+        return [PrintableTicketItem(id: currentCard.id, card: currentCard)]
     }
 
     private var requiresProForCurrentSelection: Bool {
@@ -28,10 +27,11 @@ struct TicketPrintPreviewSheet: View {
     }
 
     private var jobName: String {
+        let noun = currentCard.category == .movieTicket ? "电影纪念票" : "火车纪念票"
         if includeAllTickets && allTickets.count > 1 {
-            return "Foliot-火车纪念票拼版-\(allTickets.count)张"
+            return "Foliot-\(noun)拼版-\(allTickets.count)张"
         }
-        return "Foliot-\(currentPayload.trainNumber)-\(currentPayload.departureStation)-\(currentPayload.arrivalStation)"
+        return "Foliot-\(currentCard.title)"
     }
 
     var body: some View {
@@ -51,7 +51,12 @@ struct TicketPrintPreviewSheet: View {
                             .font(.system(size: 13, weight: .medium))
 
                         if allTickets.count > 1 {
-                            Toggle("全部车票(\(allTickets.count)张)", isOn: $includeAllTickets)
+                            Toggle(
+                                currentCard.category == .movieTicket
+                                    ? "全部电影票(\(allTickets.count)张)"
+                                    : "全部车票(\(allTickets.count)张)",
+                                isOn: $includeAllTickets
+                            )
                                 .font(.system(size: 13, weight: .medium))
                         }
                     }

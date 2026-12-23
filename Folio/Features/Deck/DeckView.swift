@@ -35,6 +35,15 @@ struct CardFrontRouterView: View, Equatable {
                 motion: motion,
                 isCompact: isCompact
             )
+        case .movieTicket(let payload):
+            MovieTicketFrontView(
+                card: card,
+                payload: payload,
+                tiltX: tiltX,
+                tiltY: tiltY,
+                motion: motion,
+                isCompact: isCompact
+            )
         }
     }
 }
@@ -71,6 +80,8 @@ struct DeckView: View {
     @State private var createInitialCategory: CardCategory? = nil
     @State private var showCreateSheet = false
     @State private var showFootprintSheet = false
+    @State private var showMovieWallSheet = false
+    @State private var printingMovieItem: MovieRecordItem? = nil
     @State private var showTrashSheet = false
     @State private var showSettingsSheet = false
     @State private var pendingDeleteCard: FolioCard? = nil
@@ -115,22 +126,36 @@ struct DeckView: View {
                     || p.departureStation.lowercased().contains(query)
                     || p.arrivalStation.lowercased().contains(query)
                     || p.passengerName.lowercased().contains(query)
+            case .movieTicket(let p):
+                return p.movieTitle.lowercased().contains(query)
+                    || p.originalTitle.lowercased().contains(query)
+                    || p.cinemaName.lowercased().contains(query)
+                    || p.hallName.lowercased().contains(query)
+                    || p.seatLabel.lowercased().contains(query)
+                    || p.formatLabel.lowercased().contains(query)
+                    || p.channel.lowercased().contains(query)
             }
         }
     }
 
     private var upcomingHighlightCards: [FolioCard] {
-        let activeTickets = cards
-            .filter { $0.category == .trainTicket && $0.status == .active }
+        let activeScheduled = cards
+            .filter { ($0.category == .trainTicket || $0.category == .movieTicket) && $0.status == .active }
             .sorted { lhs, rhs in
-                guard case .trainTicket(let lp) = lhs.payload,
-                      case .trainTicket(let rp) = rhs.payload else { return false }
-                return lp.departureTime < rp.departureTime
+                eventDate(for: lhs) < eventDate(for: rhs)
             }
         let activeGifts = cards
             .filter { $0.category == .giftCard && $0.status == .active }
             .sorted { $0.isFavorite && !$1.isFavorite }
-        return activeTickets + activeGifts
+        return activeScheduled + activeGifts
+    }
+
+    private func eventDate(for card: FolioCard) -> Date {
+        switch card.payload {
+        case .trainTicket(let p): return p.departureTime
+        case .movieTicket(let p): return p.showtime
+        case .giftCard: return card.issuedDate
+        }
     }
 
     private func cards(in category: CardCategory) -> [FolioCard] {
@@ -178,6 +203,24 @@ struct DeckView: View {
         cards.filter { $0.category == .trainTicket && $0.status == .active }.count
     }
 
+    private var activeMovieCount: Int {
+        cards.filter { $0.category == .movieTicket && $0.status == .active }.count
+    }
+
+    private var totalMovieCount: Int {
+        cards.filter { $0.category == .movieTicket }.count
+    }
+
+    private var movieCinemaCount: Int {
+        var cinemas = Set<String>()
+        for card in cards {
+            guard case .movieTicket(let payload) = card.payload else { continue }
+            let name = payload.cinemaName.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !name.isEmpty { cinemas.insert(name) }
+        }
+        return cinemas.count
+    }
+
     private var railwayStationCount: Int {
         var stations = Set<String>()
         for card in cards {
@@ -209,6 +252,11 @@ struct DeckView: View {
                 return L10n.fmt("待出行 %lld · 足迹馆", activeTicketCount)
             }
             return L10n.fmt("%lld 站足迹 · 邮戳墙", railwayStationCount)
+        case .movieTicket:
+            if activeMovieCount > 0 {
+                return L10n.fmt("待观影 %lld · 票根墙", activeMovieCount)
+            }
+            return L10n.fmt("%lld 部影片 · 票根墙", totalMovieCount)
         }
     }
 
@@ -222,6 +270,8 @@ struct DeckView: View {
             return palette.accentBlue
         case .trainTicket:
             return palette.accentMint
+        case .movieTicket:
+            return palette.accentCrimson
         }
     }
 
@@ -330,8 +380,11 @@ struct DeckView: View {
                     set: { updated in onUpdateCard(updated) }
                 )
                 let allTickets: [PrintableTicketItem] = cards.compactMap { item in
-                    guard case .trainTicket(let payload) = item.payload else { return nil }
-                    return PrintableTicketItem(id: item.id, card: item, payload: payload)
+                    guard item.category == card.category,
+                          item.category == .trainTicket || item.category == .movieTicket else {
+                        return nil
+                    }
+                    return PrintableTicketItem(id: item.id, card: item)
                 }
                 CardDetailOverlay(
                     card: cardBinding,
@@ -346,6 +399,9 @@ struct DeckView: View {
                             selectedCardHeroID = nil
                         }
                     },
+                    onReplayMoviePrint: { movieCard, payload in
+                        printingMovieItem = MovieRecordItem(id: movieCard.id, card: movieCard, payload: payload)
+                    },
                     onDismiss: {
                         selectedCardID = nil
                         selectedCardHeroID = nil
@@ -353,6 +409,21 @@ struct DeckView: View {
                 )
                 .id(cardPresentationID)
                 .zIndex(10)
+            }
+
+            // Realistic Thermal Printer Ceremony Overlay (Movie Ticket)
+            if let printingItem = printingMovieItem {
+                MovieTicketPrinterOverlay(
+                    card: printingItem.card,
+                    payload: printingItem.payload,
+                    movieCount: max(1, totalMovieCount),
+                    onComplete: {
+                        printingMovieItem = nil
+                    }
+                )
+                .id(printingItem.id)
+                .transition(.opacity)
+                .zIndex(15)
             }
 
             // Bottom Undo Toast
@@ -389,6 +460,7 @@ struct DeckView: View {
                     withAnimation(FolioMotion.deckSpring) {
                         onCreateCard(newCard)
                     }
+                    triggerPrinterIfMovieTicket(newCard)
                 }
             )
         }
@@ -399,6 +471,7 @@ struct DeckView: View {
                     withAnimation(FolioMotion.deckSpring) {
                         onCreateCard(newCard)
                     }
+                    triggerPrinterIfMovieTicket(newCard)
                 }
             )
         }
@@ -406,6 +479,15 @@ struct DeckView: View {
             RailwayFootprintSheet(
                 cards: cards,
                 onUpdateCard: onUpdateCard
+            )
+        }
+        .sheet(isPresented: $showMovieWallSheet) {
+            MovieStubWallSheet(
+                cards: cards,
+                onUpdateCard: onUpdateCard,
+                onReplayPrint: { movieCard, payload in
+                    printingMovieItem = MovieRecordItem(id: movieCard.id, card: movieCard, payload: payload)
+                }
             )
         }
         .sheet(isPresented: $showTrashSheet) {
@@ -522,6 +604,14 @@ struct DeckView: View {
                         Label("铁路足迹", systemImage: "seal.fill")
                     }
 
+                    Button {
+                        HapticManager.cardTap()
+                        isSearchFocused = false
+                        showMovieWallSheet = true
+                    } label: {
+                        Label("观影票根墙", systemImage: "film.stack.fill")
+                    }
+
                     Menu {
                         ForEach(AppAppearance.allCases) { mode in
                             Button {
@@ -602,7 +692,7 @@ struct DeckView: View {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(palette.secondaryText)
-            TextField("搜索品牌、车站、车次、地区或备注…", text: $searchText)
+            TextField("搜索影片、影院、品牌、车站、车次或备注…", text: $searchText)
                 .font(.system(size: 14))
                 .foregroundStyle(palette.primaryText)
                 .textInputAutocapitalization(.never)
@@ -740,7 +830,7 @@ struct DeckView: View {
                 HStack(spacing: 8) {
                     Image(systemName: "folder.badge.plus")
                         .font(.system(size: 13, weight: .semibold))
-                    Text("快速收纳新票卡 · 预留电影票 / 演出票等扩展票夹位")
+                    Text("快速收纳新票卡 · 预留演出票 / 登机牌等扩展票夹位")
                         .font(.system(size: 12, weight: .medium))
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
@@ -957,6 +1047,47 @@ struct DeckView: View {
                 )
             }
             .buttonStyle(.plain)
+
+        case .movieTicket:
+            Button {
+                HapticManager.cardTap()
+                showMovieWallSheet = true
+            } label: {
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 5) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "film.stack.fill")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(palette.accentCrimson)
+                            Text(L10n.fmt("待观影 %lld 场 · 已打卡 %lld 家影院", activeMovieCount, movieCinemaCount))
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundStyle(palette.secondaryText)
+                                .lineLimit(1)
+                        }
+                        Text("年度观影票根墙与时间轴")
+                            .font(.system(size: 18, weight: .bold, design: .rounded))
+                            .foregroundStyle(palette.primaryText)
+                    }
+                    Spacer()
+                    HStack(spacing: 4) {
+                        Text("票根墙")
+                            .font(.system(size: 12, weight: .semibold))
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 10.5, weight: .bold))
+                    }
+                    .foregroundStyle(palette.primaryText.opacity(0.90))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .background(palette.surfaceStrong, in: Capsule())
+                }
+                .padding(16)
+                .background(palette.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20, style: .continuous)
+                        .strokeBorder(palette.border, lineWidth: 0.8)
+                )
+            }
+            .buttonStyle(.plain)
         }
     }
 
@@ -1006,7 +1137,7 @@ struct DeckView: View {
             Text("卡册还是空的")
                 .font(.system(size: 17, weight: .semibold, design: .rounded))
                 .foregroundStyle(palette.primaryText.opacity(0.88))
-            Text("点击右上角 + 添加你的第一张礼品卡或火车票")
+            Text("点击右上角 + 添加你的第一张礼品卡、火车票或电影票")
                 .font(.system(size: 13))
                 .foregroundStyle(palette.secondaryText)
         }
@@ -1015,6 +1146,14 @@ struct DeckView: View {
     }
 
     // MARK: - Shared Helpers
+
+    private func triggerPrinterIfMovieTicket(_ card: FolioCard) {
+        guard case .movieTicket(let payload) = card.payload else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(300))
+            printingMovieItem = MovieRecordItem(id: card.id, card: card, payload: payload)
+        }
+    }
 
     private func presentCard(_ card: FolioCard, heroID: String) {
         HapticManager.cardTap()
@@ -1275,6 +1414,16 @@ private struct MiniFolderPeekCard: View {
                     Text(p.trainNumber)
                         .font(.system(size: 8.5, weight: .semibold, design: .monospaced))
                         .foregroundStyle(Color(red: 0.72, green: 0.24, blue: 0.28))
+                case .movieTicket(let p):
+                    Text(p.movieTitle)
+                        .font(.system(size: 9.5, weight: .bold, design: .rounded))
+                        .foregroundStyle(primaryColor)
+                        .lineLimit(1)
+                    Spacer(minLength: 3)
+                    Text(p.primaryFormatBadge)
+                        .font(.system(size: 8, weight: .bold, design: .monospaced))
+                        .foregroundStyle(isLight ? Color(red: 0.73, green: 0.17, blue: 0.16) : primaryColor.opacity(0.9))
+                        .lineLimit(1)
                 }
             }
             .padding(.horizontal, 9)

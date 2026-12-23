@@ -31,4 +31,33 @@ enum HapticManager {
         generator.prepare()
         generator.impactOccurred(intensity: 0.6)
     }
+
+    static func printerWarmup() {
+        let generator = UIImpactFeedbackGenerator(style: .soft)
+        generator.prepare()
+        generator.impactOccurred(intensity: 0.55)
+    }
+
+    static func printerStep(intensity: CGFloat = 0.34) {
+        let generator = UIImpactFeedbackGenerator(style: .rigid)
+        generator.prepare()
+        generator.impactOccurred(intensity: intensity)
+    }
+
+    static func printerCutter() {
+        let generator = UIImpactFeedbackGenerator(style: .rigid)
+        generator.prepare()
+        generator.impactOccurred(intensity: 0.88)
+    }
+
+    static func printerTear() {
+        let soft = UIImpactFeedbackGenerator(style: .soft)
+        let heavy = UIImpactFeedbackGenerator(style: .heavy)
+        soft.prepare()
+        heavy.prepare()
+        soft.impactOccurred(intensity: 0.65)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.045) {
+            heavy.impactOccurred(intensity: 0.85)
+        }
+    }
 }

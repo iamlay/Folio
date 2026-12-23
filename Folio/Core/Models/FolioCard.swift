@@ -4,6 +4,7 @@ import SwiftUI
 enum CardCategory: String, CaseIterable, Identifiable, Codable {
     case giftCard
     case trainTicket
+    case movieTicket
 
     var id: String { rawValue }
 
@@ -11,6 +12,7 @@ enum CardCategory: String, CaseIterable, Identifiable, Codable {
         switch self {
         case .giftCard: return L10n.tr("礼品卡")
         case .trainTicket: return L10n.tr("火车票")
+        case .movieTicket: return L10n.tr("电影票")
         }
     }
 
@@ -18,6 +20,7 @@ enum CardCategory: String, CaseIterable, Identifiable, Codable {
         switch self {
         case .giftCard: return "giftcard.fill"
         case .trainTicket: return "tram.fill"
+        case .movieTicket: return "ticket.fill"
         }
     }
 }
@@ -60,6 +63,11 @@ enum CardTheme: String, CaseIterable, Codable {
     case ebonySage
     case railwayBlue
     case railwaySunset
+    case cinemaThermal
+    case cinemaBoxOfficePink
+    case cinemaAmber
+    case cinemaIMAX
+    case cinemaFestival
 
     var displayName: String {
         switch self {
@@ -73,6 +81,11 @@ enum CardTheme: String, CaseIterable, Codable {
         case .ebonySage: return L10n.tr("黑橡艾青")
         case .railwayBlue: return L10n.tr("经典蓝票")
         case .railwaySunset: return L10n.tr("晚霞粉票")
+        case .cinemaThermal: return L10n.tr("标准热敏白")
+        case .cinemaBoxOfficePink: return L10n.tr("影院粉纸")
+        case .cinemaAmber: return L10n.tr("复古胶片黄")
+        case .cinemaIMAX: return L10n.tr("IMAX 激光蓝")
+        case .cinemaFestival: return L10n.tr("首映红丝绒")
         }
     }
 
@@ -137,10 +150,40 @@ enum CardTheme: String, CaseIterable, Codable {
                 Color(red: 0.96, green: 0.88, blue: 0.84),
                 Color(red: 0.89, green: 0.72, blue: 0.68)
             ]
+        case .cinemaThermal:
+            return [
+                Color(red: 0.980, green: 0.973, blue: 0.949),
+                Color(red: 0.953, green: 0.937, blue: 0.898),
+                Color(red: 0.922, green: 0.902, blue: 0.851)
+            ]
+        case .cinemaBoxOfficePink:
+            return [
+                Color(red: 0.988, green: 0.922, blue: 0.902),
+                Color(red: 0.965, green: 0.855, blue: 0.824),
+                Color(red: 0.929, green: 0.788, blue: 0.749)
+            ]
+        case .cinemaAmber:
+            return [
+                Color(red: 0.961, green: 0.902, blue: 0.765),
+                Color(red: 0.929, green: 0.843, blue: 0.651),
+                Color(red: 0.886, green: 0.773, blue: 0.533)
+            ]
+        case .cinemaIMAX:
+            return [
+                Color(red: 0.090, green: 0.188, blue: 0.329),
+                Color(red: 0.063, green: 0.125, blue: 0.227),
+                Color(red: 0.035, green: 0.071, blue: 0.133)
+            ]
+        case .cinemaFestival:
+            return [
+                Color(red: 0.361, green: 0.086, blue: 0.125),
+                Color(red: 0.239, green: 0.051, blue: 0.082),
+                Color(red: 0.141, green: 0.027, blue: 0.047)
+            ]
         }
     }
 
-    /// Paired foreground ink color for Gift Card typography (harmonizes vintage palettes).
+    /// Paired foreground ink color for Gift Card & dark Movie Ticket typography.
     var foregroundTint: Color {
         switch self {
         case .bordeauxVelvet:
@@ -151,6 +194,10 @@ enum CardTheme: String, CaseIterable, Codable {
             return Color(red: 0.965, green: 0.894, blue: 0.784)
         case .ebonySage:
             return Color(red: 0.855, green: 0.914, blue: 0.824)
+        case .cinemaIMAX:
+            return Color(red: 0.918, green: 0.957, blue: 1.0)
+        case .cinemaFestival:
+            return Color(red: 0.973, green: 0.902, blue: 0.761)
         default:
             return .white
         }
@@ -158,7 +205,7 @@ enum CardTheme: String, CaseIterable, Codable {
 
     var isLightSurface: Bool {
         switch self {
-        case .railwayBlue, .railwaySunset:
+        case .railwayBlue, .railwaySunset, .cinemaThermal, .cinemaBoxOfficePink, .cinemaAmber:
             return true
         default:
             return false
@@ -363,9 +410,136 @@ enum StationPinyinCache {
     }
 }
 
+struct MovieTicketPayload: Codable, Hashable {
+    var movieTitle: String
+    var originalTitle: String = ""
+    var cinemaName: String
+    var hallName: String
+    var seatLabel: String
+    var showtime: Date
+    var formatLabel: String
+    var price: Decimal
+    var currencyCode: String = "CNY"
+    var channel: String = ""
+    var ticketCode: String = ""
+    var hasWatchedStamp: Bool = false
+    var isStubTorn: Bool = false
+    var rating: Int = 0
+
+    var formattedPrice: String {
+        let symbol = GiftCardCurrencyOption.symbol(for: currencyCode)
+        let number = NSDecimalNumber(decimal: price).doubleValue
+        if number == floor(number) {
+            return "\(symbol)\(Int(number))"
+        }
+        return String(format: "%@%.2f", symbol, number)
+    }
+
+    var formattedTicketPrice: String {
+        let symbol = GiftCardCurrencyOption.symbol(for: currencyCode)
+        let number = NSDecimalNumber(decimal: price).doubleValue
+        return String(format: "%@%.2f", symbol, number)
+    }
+
+    var formattedDate: String {
+        MovieTicketFormatters.date(from: showtime)
+    }
+
+    var formattedTime: String {
+        MovieTicketFormatters.time(from: showtime)
+    }
+
+    var formattedStampDate: String {
+        MovieTicketFormatters.stampDate(from: showtime)
+    }
+
+    var formattedMonthHeader: String {
+        MovieTicketFormatters.monthHeader(from: showtime)
+    }
+
+    var primaryFormatBadge: String {
+        let firstPart = formatLabel
+            .split(separator: "·")
+            .first
+            .map { String($0).trimmingCharacters(in: .whitespacesAndNewlines) } ?? formatLabel
+        return firstPart.isEmpty ? "2D" : firstPart
+    }
+
+    var displaySerial: String {
+        let cleaned = ticketCode
+            .replacingOccurrences(of: " ", with: "")
+            .replacingOccurrences(of: "-", with: "")
+            .uppercased()
+        if cleaned.count >= 6 {
+            return String(cleaned.prefix(7))
+        }
+        return "F" + MovieTicketFormatters.serialDate(from: showtime)
+    }
+}
+
+private enum MovieTicketFormatters {
+    private static let lock = NSLock()
+
+    private static let dateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        return formatter
+    }()
+
+    private static let timeFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
+        return formatter
+    }()
+
+    private static let stampDateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy.MM.dd"
+        return formatter
+    }()
+
+    private static let serialDateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyMMdd"
+        return formatter
+    }()
+
+    private static let monthHeaderFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy年MM月"
+        return formatter
+    }()
+
+    static func date(from value: Date) -> String {
+        lock.lock(); defer { lock.unlock() }
+        return dateFormatter.string(from: value)
+    }
+
+    static func time(from value: Date) -> String {
+        lock.lock(); defer { lock.unlock() }
+        return timeFormatter.string(from: value)
+    }
+
+    static func stampDate(from value: Date) -> String {
+        lock.lock(); defer { lock.unlock() }
+        return stampDateFormatter.string(from: value)
+    }
+
+    static func serialDate(from value: Date) -> String {
+        lock.lock(); defer { lock.unlock() }
+        return serialDateFormatter.string(from: value)
+    }
+
+    static func monthHeader(from value: Date) -> String {
+        lock.lock(); defer { lock.unlock() }
+        return monthHeaderFormatter.string(from: value)
+    }
+}
+
 enum CardPayload: Codable, Hashable {
     case giftCard(GiftCardPayload)
     case trainTicket(TrainTicketPayload)
+    case movieTicket(MovieTicketPayload)
 }
 
 struct FolioCard: Identifiable, Codable, Hashable {

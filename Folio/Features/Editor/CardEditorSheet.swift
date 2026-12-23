@@ -45,6 +45,21 @@ struct CardEditorSheet: View {
     @State private var orderNumber: String
     @State private var hasPostmark: Bool
 
+    // Movie Ticket fields
+    @State private var movieTitle: String
+    @State private var movieOriginalTitle: String
+    @State private var cinemaName: String
+    @State private var hallName: String
+    @State private var movieSeatLabel: String
+    @State private var movieShowtime: Date
+    @State private var movieFormatLabel: String
+    @State private var moviePriceText: String
+    @State private var movieChannel: String
+    @State private var movieTicketCode: String
+    @State private var movieHasWatchedStamp: Bool
+    @State private var movieIsStubTorn: Bool
+    @State private var movieRating: Int
+
     @State private var showDeleteConfirm = false
 
     // Vision OCR import state
@@ -60,6 +75,9 @@ struct CardEditorSheet: View {
     private let seatClassOptions = [
         "二等座", "一等座", "商务座", "软卧", "硬卧", "硬座", "无座",
         "新空调软卧", "新空调硬卧", "新空调硬座", "动卧"
+    ]
+    private let movieFormatQuickOptions = [
+        "IMAX 2D · 原版", "CINITY 2D", "杜比影院", "3D 国语", "2D 修复版", "4DX"
     ]
 
     private var giftThemes: [CardTheme] {
@@ -79,6 +97,26 @@ struct CardEditorSheet: View {
         [.railwayBlue, .railwaySunset]
     }
 
+    private var movieThemes: [CardTheme] {
+        [.cinemaThermal, .cinemaBoxOfficePink, .cinemaAmber, .cinemaIMAX, .cinemaFestival]
+    }
+
+    private var activeThemes: [CardTheme] {
+        switch category {
+        case .giftCard: return giftThemes
+        case .trainTicket: return ticketThemes
+        case .movieTicket: return movieThemes
+        }
+    }
+
+    private static func defaultTheme(for category: CardCategory) -> CardTheme {
+        switch category {
+        case .giftCard: return .auroraMist
+        case .trainTicket: return .railwayBlue
+        case .movieTicket: return .cinemaThermal
+        }
+    }
+
     init(
         existingCard: FolioCard? = nil,
         initialCategory: CardCategory? = nil,
@@ -94,7 +132,7 @@ struct CardEditorSheet: View {
         let cat = existingCard?.category ?? initialCategory ?? .giftCard
         _category = State(initialValue: cat)
         _status = State(initialValue: existingCard?.status ?? .active)
-        _theme = State(initialValue: existingCard?.theme ?? (cat == .giftCard ? .auroraMist : .railwayBlue))
+        _theme = State(initialValue: existingCard?.theme ?? Self.defaultTheme(for: cat))
         _isFavorite = State(initialValue: existingCard?.isFavorite ?? false)
         _notes = State(initialValue: existingCard?.notes ?? "")
 
@@ -152,6 +190,36 @@ struct CardEditorSheet: View {
             _orderNumber = State(initialValue: "")
             _hasPostmark = State(initialValue: false)
         }
+
+        if case .movieTicket(let p) = existingCard?.payload {
+            _movieTitle = State(initialValue: p.movieTitle)
+            _movieOriginalTitle = State(initialValue: p.originalTitle)
+            _cinemaName = State(initialValue: p.cinemaName)
+            _hallName = State(initialValue: p.hallName)
+            _movieSeatLabel = State(initialValue: p.seatLabel)
+            _movieShowtime = State(initialValue: p.showtime)
+            _movieFormatLabel = State(initialValue: p.formatLabel)
+            _moviePriceText = State(initialValue: NSDecimalNumber(decimal: p.price).stringValue)
+            _movieChannel = State(initialValue: p.channel)
+            _movieTicketCode = State(initialValue: p.ticketCode)
+            _movieHasWatchedStamp = State(initialValue: p.hasWatchedStamp)
+            _movieIsStubTorn = State(initialValue: p.isStubTorn)
+            _movieRating = State(initialValue: p.rating)
+        } else {
+            _movieTitle = State(initialValue: "")
+            _movieOriginalTitle = State(initialValue: "")
+            _cinemaName = State(initialValue: "")
+            _hallName = State(initialValue: "")
+            _movieSeatLabel = State(initialValue: "")
+            _movieShowtime = State(initialValue: Date().addingTimeInterval(3600 * 3))
+            _movieFormatLabel = State(initialValue: "IMAX 2D · 原版")
+            _moviePriceText = State(initialValue: "")
+            _movieChannel = State(initialValue: "淘票票")
+            _movieTicketCode = State(initialValue: "")
+            _movieHasWatchedStamp = State(initialValue: false)
+            _movieIsStubTorn = State(initialValue: false)
+            _movieRating = State(initialValue: 0)
+        }
     }
 
     private var previewCard: FolioCard {
@@ -168,6 +236,9 @@ struct CardEditorSheet: View {
             return !trainNumber.trimmingCharacters(in: .whitespaces).isEmpty
                 && !departureStation.trimmingCharacters(in: .whitespaces).isEmpty
                 && !arrivalStation.trimmingCharacters(in: .whitespaces).isEmpty
+        case .movieTicket:
+            return !movieTitle.trimmingCharacters(in: .whitespaces).isEmpty
+                && !cinemaName.trimmingCharacters(in: .whitespaces).isEmpty
         }
     }
 
@@ -267,7 +338,7 @@ struct CardEditorSheet: View {
                         .pickerStyle(.segmented)
                         .onChange(of: category) { _, newValue in
                             withAnimation(FolioMotion.deckSpring) {
-                                theme = newValue == .giftCard ? .auroraMist : .railwayBlue
+                                theme = Self.defaultTheme(for: newValue)
                             }
                         }
                     }
@@ -285,7 +356,7 @@ struct CardEditorSheet: View {
 
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 12) {
-                                ForEach(category == .giftCard ? giftThemes : ticketThemes, id: \.rawValue) { item in
+                                ForEach(activeThemes, id: \.rawValue) { item in
                                     let isSelected = theme == item
                                     Button {
                                         HapticManager.cardTap()
@@ -338,10 +409,13 @@ struct CardEditorSheet: View {
                 }
 
                 // Type-specific fields
-                if category == .giftCard {
+                switch category {
+                case .giftCard:
                     giftCardSections
-                } else {
+                case .trainTicket:
                     trainTicketSections
+                case .movieTicket:
+                    movieTicketSections
                 }
 
                 // Notes
@@ -400,7 +474,7 @@ struct CardEditorSheet: View {
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("保存") {
+                    Button(existingCard == nil && category == .movieTicket ? "打印出票" : "保存") {
                         save()
                     }
                     .fontWeight(.semibold)
@@ -542,6 +616,86 @@ struct CardEditorSheet: View {
         }
     }
 
+    @ViewBuilder
+    private var movieTicketSections: some View {
+        Section("影片与影院") {
+            TextField("影片名称（如 沙丘2）", text: $movieTitle)
+            TextField("外文副标题（选填，如 DUNE: PART TWO）", text: $movieOriginalTitle)
+                .textInputAutocapitalization(.characters)
+            TextField("影院名称（如 北京万达影城 · CBD店）", text: $cinemaName)
+
+            VStack(alignment: .leading, spacing: 8) {
+                TextField("制式与语言（如 IMAX 2D · 原版）", text: $movieFormatLabel)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(movieFormatQuickOptions, id: \.self) { opt in
+                            Button {
+                                HapticManager.cardTap()
+                                movieFormatLabel = opt
+                            } label: {
+                                Text(opt)
+                                    .font(.system(size: 11.5, weight: .medium))
+                                    .padding(.horizontal, 9)
+                                    .padding(.vertical, 5)
+                                    .background(
+                                        movieFormatLabel == opt ? Color.accentColor.opacity(0.20) : Color.primary.opacity(0.07),
+                                        in: Capsule()
+                                    )
+                                    .foregroundStyle(movieFormatLabel == opt ? Color.accentColor : .primary)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+            .padding(.vertical, 2)
+
+            DatePicker("放映时间", selection: $movieShowtime)
+        }
+
+        Section("影厅、座位与票务") {
+            HStack {
+                TextField("影厅（如 3号激光IMAX厅）", text: $hallName)
+                Divider()
+                TextField("座位（如 07排 12座）", text: $movieSeatLabel)
+            }
+
+            HStack {
+                TextField("购票渠道（淘票票 / 猫眼）", text: $movieChannel)
+                Divider()
+                TextField("票价", text: $moviePriceText)
+                    .keyboardType(.decimalPad)
+                    .frame(width: 96)
+            }
+
+            TextField("取票码 / 票号（选填，用于生成条码）", text: $movieTicketCode)
+                .font(.system(.body, design: .monospaced))
+                .textInputAutocapitalization(.characters)
+                .autocorrectionDisabled()
+
+            HStack {
+                Text("观影星级")
+                Spacer()
+                HStack(spacing: 6) {
+                    ForEach(1...5, id: \.self) { star in
+                        Button {
+                            HapticManager.cardTap()
+                            movieRating = (movieRating == star) ? 0 : star
+                        } label: {
+                            Image(systemName: star <= movieRating ? "star.fill" : "star")
+                                .font(.system(size: 16))
+                                .foregroundStyle(star <= movieRating ? Color.orange : .secondary.opacity(0.45))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+
+            Toggle("加盖观影纪念印章", isOn: $movieHasWatchedStamp)
+            Toggle("副券已检票撕离效果", isOn: $movieIsStubTorn)
+        }
+    }
+
     private func parseDecimal(_ raw: String) -> Decimal {
         let cleaned = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         return Decimal(string: cleaned) ?? 0
@@ -616,6 +770,47 @@ struct CardEditorSheet: View {
                 notes: notes.trimmingCharacters(in: .whitespacesAndNewlines),
                 payload: .trainTicket(payload)
             )
+
+        case .movieTicket:
+            let titleTrimmed = movieTitle.trimmingCharacters(in: .whitespaces)
+            let cinemaTrimmed = cinemaName.trimmingCharacters(in: .whitespaces)
+            let hallTrimmed = hallName.trimmingCharacters(in: .whitespaces)
+            let seatTrimmed = movieSeatLabel.trimmingCharacters(in: .whitespaces)
+            let formatTrimmed = movieFormatLabel.trimmingCharacters(in: .whitespaces)
+
+            let finalTitle = titleTrimmed.isEmpty ? "未命名影片" : titleTrimmed
+            let finalCinema = cinemaTrimmed.isEmpty ? "影院名称" : cinemaTrimmed
+            let finalFormat = formatTrimmed.isEmpty ? "2D" : formatTrimmed
+
+            let payload = MovieTicketPayload(
+                movieTitle: finalTitle,
+                originalTitle: movieOriginalTitle.trimmingCharacters(in: .whitespaces),
+                cinemaName: finalCinema,
+                hallName: hallTrimmed.isEmpty ? "1号厅" : hallTrimmed,
+                seatLabel: seatTrimmed.isEmpty ? "--排 --座" : seatTrimmed,
+                showtime: movieShowtime,
+                formatLabel: finalFormat,
+                price: parseDecimal(moviePriceText),
+                currencyCode: "CNY",
+                channel: movieChannel.trimmingCharacters(in: .whitespaces),
+                ticketCode: movieTicketCode.trimmingCharacters(in: .whitespaces).uppercased(),
+                hasWatchedStamp: movieHasWatchedStamp,
+                isStubTorn: movieIsStubTorn,
+                rating: movieRating
+            )
+            return FolioCard(
+                id: id,
+                category: .movieTicket,
+                title: finalTitle,
+                subtitle: "\(finalCinema) · \(payload.primaryFormatBadge)",
+                status: status,
+                theme: theme,
+                issuedDate: movieShowtime,
+                redeemedDate: status == .used ? (existingCard?.redeemedDate ?? Date()) : nil,
+                isFavorite: isFavorite,
+                notes: notes.trimmingCharacters(in: .whitespacesAndNewlines),
+                payload: .movieTicket(payload)
+            )
         }
     }
 
@@ -669,7 +864,7 @@ struct CardEditorSheet: View {
         guard let text = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines),
               !text.isEmpty else {
             ocrIsError = true
-            ocrStatusMessage = "剪贴板为空，请先复制礼品卡或 12306 行程文本。"
+            ocrStatusMessage = "剪贴板为空，请先复制礼品卡、12306 行程或猫眼/淘票票取票文本。"
             return
         }
         applyParsedText(text)
@@ -682,7 +877,7 @@ struct CardEditorSheet: View {
         withAnimation(FolioMotion.deckSpring) {
             if existingCard == nil && category != draft.suggestedCategory {
                 category = draft.suggestedCategory
-                theme = draft.suggestedCategory == .giftCard ? .auroraMist : .railwayBlue
+                theme = Self.defaultTheme(for: draft.suggestedCategory)
             }
 
             switch draft.suggestedCategory {
@@ -723,6 +918,20 @@ struct CardEditorSheet: View {
                 }
                 if let order = draft.orderNumber { orderNumber = order }
                 if let name = draft.passengerName { passengerName = name }
+
+            case .movieTicket:
+                if let title = draft.movieTitle { movieTitle = title }
+                if let orig = draft.originalTitle { movieOriginalTitle = orig }
+                if let cinema = draft.cinemaName { cinemaName = cinema }
+                if let hall = draft.hallName { hallName = hall }
+                if let seat = draft.movieSeatLabel { movieSeatLabel = seat }
+                if let show = draft.showtime { movieShowtime = show }
+                if let fmt = draft.formatLabel { movieFormatLabel = fmt }
+                if let p = draft.price {
+                    moviePriceText = NSDecimalNumber(decimal: p).stringValue
+                }
+                if let ch = draft.movieChannel { movieChannel = ch }
+                if let code = draft.ticketCode { movieTicketCode = code }
             }
         }
 

@@ -23,6 +23,7 @@ struct SettingsSheet: View {
     @State private var proRedeemIsError = false
 
     @State private var iCloudSyncEnabled = FolioSyncPreference.isICloudEnabled
+    @State private var printerSoundEnabled = FolioSoundPreference.isPrinterSoundEnabled
     @State private var showRestartHint = false
     @State private var iCloudAccountStatusText: String = "检查中…"
 
@@ -242,10 +243,22 @@ struct SettingsSheet: View {
                     } label: {
                         Label("应用语言", systemImage: "globe")
                     }
+
+                    Toggle(isOn: $printerSoundEnabled) {
+                        Label("电影票打印微音效", systemImage: "speaker.wave.2")
+                    }
+                    .onChange(of: printerSoundEnabled) { _, newValue in
+                        FolioSoundPreference.isPrinterSoundEnabled = newValue
+                        HapticManager.cardTap()
+                        if newValue {
+                            ThermalPrinterAudioEngine.shared.prepareIfNeeded()
+                            ThermalPrinterAudioEngine.shared.playStep(index: 0)
+                        }
+                    }
                 } header: {
                     Text("外观与语言")
                 } footer: {
-                    Text("支持随时手动切换「黑橡暗夜」与「缟白手账」，也可跟随系统外观自动切换。")
+                    Text("支持随时手动切换「黑橡暗夜」与「缟白手账」；电影票打印音效遵守系统静音键，不会中断后台音乐。")
                 }
 
                 // Privacy & About

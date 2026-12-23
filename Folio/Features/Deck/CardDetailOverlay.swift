@@ -7,6 +7,7 @@ struct CardDetailOverlay: View {
     var namespace: Namespace.ID
     var onUpdate: (FolioCard) -> Void
     var onDelete: (FolioCard) -> Void
+    var onReplayMoviePrint: ((FolioCard, MovieTicketPayload) -> Void)? = nil
     var onDismiss: () -> Void
 
     private let motion = MotionManager.shared
@@ -20,6 +21,7 @@ struct CardDetailOverlay: View {
     @State private var chromeVisible = false
     @State private var isDismissing = false
     @State private var showCopyToast = false
+    @State private var copyToastMessage = "兑换码已复制"
     @State private var showPrintSheet = false
     @State private var showEditSheet = false
     @State private var showDeleteConfirm = false
@@ -182,7 +184,7 @@ struct CardDetailOverlay: View {
             if showCopyToast {
                 VStack {
                     Spacer()
-                    Label("兑换码已复制", systemImage: "checkmark.circle.fill")
+                    Label(copyToastMessage, systemImage: "checkmark.circle.fill")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(palette.primaryText)
                         .padding(.horizontal, 16)
@@ -196,10 +198,9 @@ struct CardDetailOverlay: View {
         }
         .allowsHitTesting(!isDismissing)
         .sheet(isPresented: $showPrintSheet) {
-            if case .trainTicket(let payload) = card.payload {
+            if card.category == .trainTicket || card.category == .movieTicket {
                 TicketPrintPreviewSheet(
                     currentCard: card,
-                    currentPayload: payload,
                     allTickets: allTickets
                 )
             }
@@ -274,15 +275,7 @@ struct CardDetailOverlay: View {
                 payload: payload,
                 isUnlocked: $isUnlocked,
                 onCopy: {
-                    withAnimation(FolioMotion.deckSpring) {
-                        showCopyToast = true
-                    }
-                    Task {
-                        try? await Task.sleep(for: .seconds(1.6))
-                        withAnimation(.easeOut(duration: 0.25)) {
-                            showCopyToast = false
-                        }
-                    }
+                    showToast("兑换码已复制")
                 },
                 onToggleUsed: {
                     HapticManager.stampImpact()
@@ -314,6 +307,61 @@ struct CardDetailOverlay: View {
                     showPrintSheet = true
                 }
             )
+        case .movieTicket(let payload):
+            MovieTicketBackView(
+                card: card,
+                payload: payload,
+                onToggleStamp: {
+                    HapticManager.stampImpact()
+                    withAnimation(FolioMotion.stampSpring) {
+                        var updated = payload
+                        updated.hasWatchedStamp.toggle()
+                        card.payload = .movieTicket(updated)
+                    }
+                },
+                onToggleStubTear: {
+                    HapticManager.printerTear()
+                    withAnimation(FolioMotion.stampSpring) {
+                        var updated = payload
+                        updated.isStubTorn.toggle()
+                        card.payload = .movieTicket(updated)
+                    }
+                },
+                onUpdateRating: { rating in
+                    var updated = payload
+                    updated.rating = rating
+                    card.payload = .movieTicket(updated)
+                },
+                onReplayPrint: {
+                    HapticManager.cardTap()
+                    let currentCard = card
+                    dismiss()
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(260))
+                        onReplayMoviePrint?(currentCard, payload)
+                    }
+                },
+                onPrintPreview: {
+                    HapticManager.cardTap()
+                    showPrintSheet = true
+                },
+                onCopyTicketCode: {
+                    showToast("取票码已复制")
+                }
+            )
+        }
+    }
+
+    private func showToast(_ message: String) {
+        copyToastMessage = message
+        withAnimation(FolioMotion.deckSpring) {
+            showCopyToast = true
+        }
+        Task {
+            try? await Task.sleep(for: .seconds(1.6))
+            withAnimation(.easeOut(duration: 0.25)) {
+                showCopyToast = false
+            }
         }
     }
 

@@ -135,6 +135,66 @@ enum SampleData {
                     purchaseDate: Date().addingTimeInterval(-86400 * 75)
                 )
             )
+        ),
+        FolioCard(
+            id: UUID(uuidString: "66666666-6666-6666-6666-666666666666")!,
+            category: .movieTicket,
+            title: "沙丘2",
+            subtitle: "北京万达影城 · CBD店 · IMAX 2D",
+            status: .active,
+            theme: .cinemaThermal,
+            issuedDate: Date().addingTimeInterval(3600 * 8),
+            redeemedDate: nil,
+            isFavorite: true,
+            notes: "激光 IMAX 画幅与汉斯季默配乐震撼人心。",
+            payload: .movieTicket(
+                MovieTicketPayload(
+                    movieTitle: "沙丘2",
+                    originalTitle: "DUNE: PART TWO",
+                    cinemaName: "北京万达影城 · CBD店",
+                    hallName: "3号激光IMAX厅",
+                    seatLabel: "07排 12座",
+                    showtime: Date().addingTimeInterval(3600 * 8),
+                    formatLabel: "IMAX 2D · 英语原版",
+                    price: 68,
+                    currencyCode: "CNY",
+                    channel: "淘票票",
+                    ticketCode: "8492 3019 5521",
+                    hasWatchedStamp: false,
+                    isStubTorn: false,
+                    rating: 5
+                )
+            )
+        ),
+        FolioCard(
+            id: UUID(uuidString: "77777777-7777-7777-7777-777777777777")!,
+            category: .movieTicket,
+            title: "千与千寻",
+            subtitle: "中国电影资料馆 · 艺术影院 · 修复版",
+            status: .used,
+            theme: .cinemaBoxOfficePink,
+            issuedDate: Date().addingTimeInterval(-86400 * 21),
+            redeemedDate: Date().addingTimeInterval(-86400 * 21),
+            isFavorite: true,
+            notes: "周末下午的经典重映，走出影院正好遇见北京秋日日落。",
+            payload: .movieTicket(
+                MovieTicketPayload(
+                    movieTitle: "千与千寻",
+                    originalTitle: "SPIRITED AWAY",
+                    cinemaName: "中国电影资料馆 · 艺术影院",
+                    hallName: "1号学术报告厅",
+                    seatLabel: "05排 16座",
+                    showtime: Date().addingTimeInterval(-86400 * 21),
+                    formatLabel: "2D 修复版 · 日语",
+                    price: 50,
+                    currencyCode: "CNY",
+                    channel: "淘票票",
+                    ticketCode: "1049 2201 7741",
+                    hasWatchedStamp: true,
+                    isStubTorn: true,
+                    rating: 5
+                )
+            )
         )
     ]
 }

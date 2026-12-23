@@ -4,12 +4,25 @@
     "·" : {
 
     },
+    "“%@”" : {
+
+    },
     "「%@」票夹还是空的" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your %@ folder is empty"
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
           }
         }
       }
@@ -98,6 +111,39 @@
     },
     "%lld TRIPS" : {
 
+    },
+    "%lld 场" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      }
+    },
+    "%lld 场观影" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld screenings"
+          }
+        }
+      }
+    },
+    "%lld 家" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      }
     },
     "%lld 年" : {
       "extractionState" : "stale",
@@ -205,14 +251,41 @@
         }
       }
     },
+    "%lld 部影片 · 票根墙" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld movies · Stub Wall"
+          }
+        }
+      }
+    },
     "• 端侧 OCR：图片识别完全在设备本地通过 Apple Vision 框架完成。\n• iCloud 同步：开启后仅同步至您个人 Apple 账户的私有 CloudKit 数据库。\n• 生物识别：面容 ID / 触控 ID 仅用于本机解锁查看敏感兑换码。\n• 相册权限：仅在您主动点击「保存到相册」时写入生成的收藏海报。" : {
 
     },
     "×%lld" : {
 
     },
+    "★ %lld" : {
+
+    },
+    "✓ 已检票" : {
+
+    },
     "¥500" : {
 
+    },
+    "1:1 打印" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1:1 Print"
+          }
+        }
+      }
     },
     "1:1 打印预览" : {
 
@@ -274,6 +347,9 @@
 
     },
     "Foliot" : {
+
+    },
+    "FOLIOT · THERMAL KIOSK 80" : {
 
     },
     "Foliot · 电子票卡与数字藏品夹" : {
@@ -349,6 +425,9 @@
         }
       }
     },
+    "HALL 影厅" : {
+
+    },
     "iCloud 私有同步（CloudKit）" : {
       "localizations" : {
         "en" : {
@@ -380,10 +459,24 @@
         }
       }
     },
+    "IMAX 激光蓝" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IMAX Laser Blue"
+          }
+        }
+      }
+    },
     "K082649" : {
 
     },
     "M202612" : {
+
+    },
+    "NO.%@" : {
 
     },
     "OCR 就绪" : {
@@ -392,7 +485,16 @@
     "PRO" : {
 
     },
+    "SEAT 座位" : {
+
+    },
     "ShangHaiHongQiao" : {
+
+    },
+    "TIME" : {
+
+    },
+    "WATCHED" : {
 
     },
     "一次买断 · 永久有效" : {
@@ -539,6 +641,16 @@
         }
       }
     },
+    "偏爱放映制式" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorite Format"
+          }
+        }
+      }
+    },
     "兑换优惠码" : {
       "localizations" : {
         "en" : {
@@ -569,9 +681,6 @@
     "兑换码已加密隐藏" : {
 
     },
-    "兑换码已复制" : {
-
-    },
     "全部" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -597,6 +706,16 @@
     "全部彻底删除" : {
 
     },
+    "全部电影票(%lld张)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Movie Tickets (%lld)"
+          }
+        }
+      }
+    },
     "全部车票(%lld张)" : {
       "localizations" : {
         "en" : {
@@ -614,6 +733,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All Railway Footprints"
+          }
+        }
+      }
+    },
+    "共 %lld 场" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld screenings"
           }
         }
       }
@@ -645,6 +775,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Other"
+          }
+        }
+      }
+    },
+    "最常去影院" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorite Cinema"
           }
         }
       }
@@ -730,6 +870,22 @@
     "到达纪念" : {
 
     },
+    "制式与语言（如 IMAX 2D · 原版）" : {
+
+    },
+    "副券 STUB" : {
+
+    },
+    "副券已检票撕离效果" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detached Stub Effect"
+          }
+        }
+      }
+    },
     "剩余余额" : {
 
     },
@@ -745,6 +901,26 @@
     },
     "加盖纪念邮戳" : {
 
+    },
+    "加盖观影戳" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Stamp"
+          }
+        }
+      }
+    },
+    "加盖观影纪念印章" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Watched Stamp"
+          }
+        }
+      }
     },
     "动车/城际" : {
       "extractionState" : "stale",
@@ -893,6 +1069,20 @@
         }
       }
     },
+    "取票码 / 票号（选填，用于生成条码）" : {
+
+    },
+    "取票码已复制" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ticket code copied"
+          }
+        }
+      }
+    },
     "可用余额" : {
 
     },
@@ -916,6 +1106,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restart Foliot for the iCloud sync change to take effect."
+          }
+        }
+      }
+    },
+    "向下轻拉撕取票根，或轻点下方收入票夹" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull down to tear ticket, or tap below to collect"
           }
         }
       }
@@ -1027,6 +1227,16 @@
     "复制兑换码" : {
 
     },
+    "复原副券" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Stub"
+          }
+        }
+      }
+    },
     "复古手账纸" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1037,6 +1247,20 @@
           }
         }
       }
+    },
+    "复古胶片黄" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vintage Amber"
+          }
+        }
+      }
+    },
+    "外文副标题（选填，如 DUNE: PART TWO）" : {
+
     },
     "外观与语言" : {
       "localizations" : {
@@ -1203,6 +1427,17 @@
         }
       }
     },
+    "已收纳 %lld 张" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld collected"
+          }
+        }
+      }
+    },
     "已收集到达纪念邮戳" : {
 
     },
@@ -1219,6 +1454,16 @@
         }
       }
     },
+    "已盖戳" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stamped"
+          }
+        }
+      }
+    },
     "已移入废纸篓（%@）" : {
       "localizations" : {
         "en" : {
@@ -1228,6 +1473,9 @@
           }
         }
       }
+    },
+    "已观影纪念" : {
+
     },
     "已过期" : {
       "extractionState" : "stale",
@@ -1267,6 +1515,17 @@
     "席别" : {
 
     },
+    "平均评分" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avg Rating"
+          }
+        }
+      }
+    },
     "年度收藏海报" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1274,6 +1533,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yearly Poster"
+          }
+        }
+      }
+    },
+    "年度观影票根墙" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annual Movie Stub Wall"
+          }
+        }
+      }
+    },
+    "年度观影票根墙与时间轴" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annual Stub Wall & Timeline"
           }
         }
       }
@@ -1318,6 +1597,9 @@
           }
         }
       }
+    },
+    "座位（如 07排 12座）" : {
+
     },
     "座位（如 08F号）" : {
 
@@ -1368,6 +1650,56 @@
     },
     "当前版本使用纯本地安全存储，推荐使用下方 JSON 导出进行备份迁移。" : {
 
+    },
+    "录入第一张电影票并打印收入票夹后，这里会自动汇聚成你的年度观影票根墙与时间轴。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add and print your first movie ticket to build your annual stub wall and timeline."
+          }
+        }
+      }
+    },
+    "影厅、座位与票务" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hall, Seat & Ticketing"
+          }
+        }
+      }
+    },
+    "影厅（如 3号激光IMAX厅）" : {
+
+    },
+    "影片与影院" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movie & Cinema"
+          }
+        }
+      }
+    },
+    "影片名称（如 沙丘2）" : {
+
+    },
+    "影院名称（如 北京万达影城 · CBD店）" : {
+
+    },
+    "影院粉纸" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinema Pink"
+          }
+        }
+      }
     },
     "彻底删除" : {
       "localizations" : {
@@ -1479,6 +1811,28 @@
         }
       }
     },
+    "待观影 %lld · 票根墙" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld upcoming · Stub Wall"
+          }
+        }
+      }
+    },
+    "待观影 %lld 场 · 已打卡 %lld 家影院" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld upcoming · %2$lld cinemas"
+          }
+        }
+      }
+    },
     "快速" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1490,7 +1844,18 @@
         }
       }
     },
+    "快速收纳新票卡 · 预留演出票 / 登机牌等扩展票夹位" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick add · Reserved slots for concerts & boarding passes"
+          }
+        }
+      }
+    },
     "快速收纳新票卡 · 预留电影票 / 演出票等扩展票夹位" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1571,6 +1936,17 @@
         }
       }
     },
+    "打卡影院" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinemas"
+          }
+        }
+      }
+    },
     "打印" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1588,6 +1964,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Print & PDF Export"
+          }
+        }
+      }
+    },
+    "打印出票" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print Ticket"
+          }
+        }
+      }
+    },
+    "打印音效：关" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Printer Sound: Off"
+          }
+        }
+      }
+    },
+    "打印音效：开" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Printer Sound: On"
           }
         }
       }
@@ -1655,11 +2061,22 @@
       }
     },
     "搜索品牌、车站、车次、地区或备注…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search brand, station, train no., region, or notes…"
+          }
+        }
+      }
+    },
+    "搜索影片、影院、品牌、车站、车次或备注…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search movies, cinemas, brands, stations, or notes…"
           }
         }
       }
@@ -1685,6 +2102,36 @@
         }
       }
     },
+    "撕下并收入票夹" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tear & Collect"
+          }
+        }
+      }
+    },
+    "撕副券" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tear Stub"
+          }
+        }
+      }
+    },
+    "撕离副券" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tear Stub"
+          }
+        }
+      }
+    },
     "撤销" : {
       "localizations" : {
         "en" : {
@@ -1696,11 +2143,22 @@
       }
     },
     "支持随时手动切换「黑橡暗夜」与「缟白手账」，也可跟随系统外观自动切换。" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Switch manually between Ebony Dark and Warm Silk anytime, or follow your system appearance."
+          }
+        }
+      }
+    },
+    "支持随时手动切换「黑橡暗夜」与「缟白手账」；电影票打印音效遵守系统静音键，不会中断后台音乐。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch between Ebony Dark and Warm Silk anytime; printer sounds respect the mute switch and never interrupt background audio."
           }
         }
       }
@@ -1725,6 +2183,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tickets"
+          }
+        }
+      }
+    },
+    "放映时间" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Showtime"
           }
         }
       }
@@ -1903,6 +2371,17 @@
         }
       }
     },
+    "标准热敏白" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thermal White"
+          }
+        }
+      }
+    },
     "标星收藏" : {
       "localizations" : {
         "en" : {
@@ -1932,6 +2411,9 @@
     "检票口（如 12A）" : {
 
     },
+    "检票留存" : {
+
+    },
     "正在生成高清 PDF…" : {
       "localizations" : {
         "en" : {
@@ -1948,6 +2430,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rendering High-Res Poster…"
+          }
+        }
+      }
+    },
+    "正在逐行打印电影票根…" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Printing movie ticket…"
           }
         }
       }
@@ -2082,7 +2575,18 @@
         }
       }
     },
+    "点击右上角 + 添加你的第一张礼品卡、火车票或电影票" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap + to add your first gift card, train ticket, or movie ticket"
+          }
+        }
+      }
+    },
     "点击右上角 + 添加你的第一张礼品卡或火车票" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2094,6 +2598,17 @@
     },
     "点击翻转" : {
 
+    },
+    "热敏出票机预热中…" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warming thermal head…"
+          }
+        }
+      }
     },
     "版本" : {
       "localizations" : {
@@ -2158,11 +2673,52 @@
         }
       }
     },
+    "电影票" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movie Tickets"
+          }
+        }
+      }
+    },
+    "电影票夹" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movie Folder"
+          }
+        }
+      }
+    },
+    "电影票打印微音效" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movie Printer Sound Effects"
+          }
+        }
+      }
+    },
     "留空同面值" : {
 
     },
     "盖章" : {
 
+    },
+    "盖章后会在票面与票根墙同步点亮" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stamps sync across tickets and your stub wall"
+          }
+        }
+      }
     },
     "直达" : {
       "extractionState" : "stale",
@@ -2230,6 +2786,16 @@
         }
       }
     },
+    "票根墙" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stub Wall"
+          }
+        }
+      }
+    },
     "票根收藏长图" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2250,6 +2816,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Move to Trash"
+          }
+        }
+      }
+    },
+    "移除观影戳" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Stamp"
           }
         }
       }
@@ -2391,6 +2967,17 @@
         }
       }
     },
+    "自动切纸完成…" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cutting ticket…"
+          }
+        }
+      }
+    },
     "行程时间轴" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2424,6 +3011,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cut Guides & Crop Marks"
+          }
+        }
+      }
+    },
+    "观影场次" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screenings"
+          }
+        }
+      }
+    },
+    "观影戳" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stamp"
+          }
+        }
+      }
+    },
+    "观影时间轴" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timeline"
+          }
+        }
+      }
+    },
+    "观影星级" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rating"
+          }
+        }
+      }
+    },
+    "观影档案与票根背面" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screening Details & Back"
+          }
+        }
+      }
+    },
+    "观影票根墙" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movie Stub Wall"
+          }
+        }
+      }
+    },
+    "观影评分" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rating"
           }
         }
       }
@@ -2567,6 +3226,9 @@
     "购票成功通知 · 截图" : {
 
     },
+    "购票渠道（淘票票 / 猫眼）" : {
+
+    },
     "足迹城市" : {
 
     },
@@ -2642,6 +3304,17 @@
         }
       }
     },
+    "还有 %lld 张影票未加盖观影印章" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tickets without a watched stamp"
+          }
+        }
+      }
+    },
     "还有 %lld 张车票未加盖到达邮戳" : {
       "localizations" : {
         "en" : {
@@ -2662,12 +3335,42 @@
         }
       }
     },
+    "还没有电影票根收藏" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No movie tickets yet"
+          }
+        }
+      }
+    },
     "邮戳册等待你的第一枚印章" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Waiting for Your First Postmark"
+          }
+        }
+      }
+    },
+    "重播打印出票动画" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replay Thermal Printer"
+          }
+        }
+      }
+    },
+    "重播热敏打印机出票动画" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replay Thermal Printer Animation"
           }
         }
       }
@@ -2756,6 +3459,17 @@
     },
     "面值 %@" : {
 
+    },
+    "首映红丝绒" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premiere Velvet"
+          }
+        }
+      }
     },
     "高级收藏海报主题与票根长图" : {
       "extractionState" : "stale",

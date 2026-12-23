@@ -18,7 +18,6 @@ enum PrintLayoutMode: String, CaseIterable, Identifiable {
 struct PrintableTicketItem: Identifiable {
     let id: UUID
     let card: FolioCard
-    let payload: TrainTicketPayload
 }
 
 @MainActor
@@ -33,15 +32,30 @@ enum TicketPrintEngine {
     /// Standard ISO A4 (210 x 297 mm)
     static let a4SizePT = CGSize(width: 210 * ptPerMM, height: 297 * ptPerMM)
 
-    /// Renders a high-DPI UIImage of a Train Ticket front face for crisp PDF embedding.
-    static func renderTicketImage(card: FolioCard, payload: TrainTicketPayload) -> UIImage? {
+    /// Renders a high-DPI UIImage of a Train or Movie Ticket front face for crisp PDF embedding.
+    static func renderTicketImage(card: FolioCard) -> UIImage? {
         let renderWidth: CGFloat = 430
         let renderHeight: CGFloat = renderWidth * (cardSizeMM.height / cardSizeMM.width)
 
-        let view = TrainTicketFrontView(card: card, payload: payload, tiltX: 0, tiltY: 0)
-            .frame(width: renderWidth, height: renderHeight)
-            .environment(\.colorScheme, .light)
+        let renderedView: AnyView?
+        switch card.payload {
+        case .trainTicket(let payload):
+            renderedView = AnyView(
+                TrainTicketFrontView(card: card, payload: payload, tiltX: 0, tiltY: 0)
+                    .frame(width: renderWidth, height: renderHeight)
+                    .environment(\.colorScheme, .light)
+            )
+        case .movieTicket(let payload):
+            renderedView = AnyView(
+                MovieTicketFrontView(card: card, payload: payload, tiltX: 0, tiltY: 0)
+                    .frame(width: renderWidth, height: renderHeight)
+                    .environment(\.colorScheme, .light)
+            )
+        case .giftCard:
+            renderedView = nil
+        }
 
+        guard let view = renderedView else { return nil }
         let renderer = ImageRenderer(content: view)
         renderer.scale = 3.0 // ~300+ DPI at 86mm printed width
         return renderer.uiImage
@@ -62,7 +76,7 @@ enum TicketPrintEngine {
 
         let renderer = UIGraphicsPDFRenderer(bounds: pageRect, format: format)
 
-        let renderedImages: [UIImage?] = items.map { renderTicketImage(card: $0.card, payload: $0.payload) }
+        let renderedImages: [UIImage?] = items.map { renderTicketImage(card: $0.card) }
 
         return renderer.pdfData { pdfContext in
             switch mode {
@@ -77,7 +91,7 @@ enum TicketPrintEngine {
 
                     drawTicket(
                         image: renderedImages[index],
-                        fallbackTitle: "\(item.payload.departureStation) → \(item.payload.arrivalStation)",
+                        fallbackTitle: item.card.title,
                         in: targetRect,
                         context: pdfContext.cgContext,
                         showCutGuides: showCutGuides
@@ -127,7 +141,7 @@ enum TicketPrintEngine {
 
                         drawTicket(
                             image: renderedImages[globalIdx],
-                            fallbackTitle: "\(items[globalIdx].payload.departureStation) → \(items[globalIdx].payload.arrivalStation)",
+                            fallbackTitle: items[globalIdx].card.title,
                             in: targetRect,
                             context: pdfContext.cgContext,
                             showCutGuides: showCutGuides

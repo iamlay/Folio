@@ -26,8 +26,20 @@ enum FolioOCRService {
             throw FolioOCRError.invalidImage
         }
 
-        // 1. Primary: Apple VisionKit ImageAnalyzer (Live Text engine)
+        // 1. Primary: Apple VisionKit ImageAnalyzer (Live Text engine) + Barcode extraction
+        let detectedBarcodeLine: String? = {
+            guard let cgImage = image.cgImage else { return nil }
+            let orientation = cgImageOrientation(for: image.imageOrientation)
+            let codes = detectTicketBarcodes(on: cgImage, orientation: orientation)
+            guard let first = codes.first else { return nil }
+            return "取票条码: \(first)"
+        }()
+
         if let liveText = await recognizeWithLiveText(image: image), !liveText.isEmpty {
+            if let barcodeLine = detectedBarcodeLine,
+               !liveText.contains(barcodeLine.replacingOccurrences(of: "取票条码: ", with: "")) {
+                return "\(liveText)\n\(barcodeLine)"
+            }
             return liveText
         }
 
@@ -37,9 +49,15 @@ enum FolioOCRService {
         }
         let orientation = cgImageOrientation(for: image.imageOrientation)
 
-        return try await Task.detached(priority: .userInitiated) {
+        let recognized = try await Task.detached(priority: .userInitiated) {
             try performTiledRecognition(on: cgImage, orientation: orientation)
         }.value
+
+        if let barcodeLine = detectedBarcodeLine,
+           !recognized.contains(barcodeLine.replacingOccurrences(of: "取票条码: ", with: "")) {
+            return "\(recognized)\n\(barcodeLine)"
+        }
+        return recognized
     }
 
     @MainActor
@@ -145,6 +163,29 @@ enum FolioOCRService {
             row.sorted { $0.box.minX < $1.box.minX }
                 .map(\.text)
                 .joined(separator: " ")
+        }
+    }
+
+    private static func detectTicketBarcodes(
+        on cgImage: CGImage,
+        orientation: CGImagePropertyOrientation
+    ) -> [String] {
+        let request = VNDetectBarcodesRequest()
+        let handler = VNImageRequestHandler(cgImage: cgImage, orientation: orientation, options: [:])
+        do {
+            try handler.perform([request])
+        } catch {
+            return []
+        }
+        let results = request.results ?? []
+        return results.compactMap { obs in
+            guard let payload = obs.payloadStringValue?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  payload.count >= 6,
+                  payload.count <= 32,
+                  !payload.lowercased().hasPrefix("http") else {
+                return nil
+            }
+            return payload
         }
     }
 
