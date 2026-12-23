@@ -1,3794 +1,3522 @@
 {
-  "sourceLanguage" : "zh-Hans",
-  "strings" : {
-    "·" : {
-
-    },
-    "“%@”" : {
-
-    },
-    "「%@」票夹还是空的" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your %@ folder is empty"
+  "sourceLanguage": "zh-Hans",
+  "strings": {
+    "%@ %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ %2$@"
           }
         }
       }
     },
-    "%@ · %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$@"
+    "%@ %@ · %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ %2$@ · %3$@"
           }
         }
       }
     },
-    "%@ · 到达纪念章" : {
-
-    },
-    "%@ · 剩余 %lld 天" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · %lld days left"
+    "%@ · %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$@"
           }
         }
       }
-    },
-    "%@ · 纪念收藏" : {
-
     },
-    "%@ %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$@"
+    "%@ · 到达纪念章": {},
+    "%@ · 剩余 %lld 天": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld days left"
           }
         }
       }
     },
-    "%@ %@ · %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$@ · %3$@"
+    "%@ · 纪念收藏": {},
+    "%@ → %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ → %2$@"
           }
         }
       }
     },
-    "%@ → %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ → %2$@"
+    "%@%@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@%2$@"
           }
         }
       }
     },
-    "%@，%@，%@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@，%2$@，%3$@"
+    "%@次": {},
+    "%@，%@，%@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@，%2$@，%3$@"
           }
         }
       }
     },
-    "%@%@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@%2$@"
+    "%lld": {},
+    "%lld / %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld / %2$lld"
           }
         }
       }
     },
-    "%@次" : {
-
-    },
-    "%lld" : {
-
-    },
-    "%lld / %lld" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld / %2$lld"
+    "%lld TRIPS": {},
+    "%lld 场": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
           }
         }
       }
     },
-    "%lld TRIPS" : {
-
-    },
-    "%lld 场" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld"
+    "%lld 场观影": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld screenings"
           }
         }
       }
     },
-    "%lld 场观影" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld screenings"
+    "%lld 家": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
           }
         }
       }
     },
-    "%lld 家" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld"
+    "%lld 年": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
           }
         }
       }
     },
-    "%lld 年" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld"
+    "%lld 年度铁路足迹": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Railway Footprint"
           }
         }
       }
     },
-    "%lld 年度铁路足迹" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld Railway Footprint"
+    "%lld 座": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
           }
         }
       }
     },
-    "%lld 座" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld"
+    "%lld 张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
           }
         }
       }
     },
-    "%lld 张" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld"
+    "%lld 张藏品 · %lld 个票夹": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items · %lld folders"
           }
         }
       }
     },
-    "%lld 张藏品 · %lld 个票夹" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld items · %lld folders"
+    "%lld 枚": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
           }
         }
       }
     },
-    "%lld 枚" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld"
+    "%lld 次 (%lld%%)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld 次 (%2$lld%%)"
           }
         }
       }
     },
-    "%lld 次 (%lld%%)" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld 次 (%2$lld%%)"
+    "%lld 次停靠": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld visits"
           }
         }
       }
     },
-    "%lld 次停靠" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld visits"
+    "%lld 次行程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld trips"
           }
         }
       }
     },
-    "%lld 次行程" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld trips"
+    "%lld 站足迹 · 邮戳墙": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld stations · Postmarks"
           }
         }
       }
     },
-    "%lld 站足迹 · 邮戳墙" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld stations · Postmarks"
+    "%lld 部影片 · 票根墙": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld movies · Stub Wall"
           }
         }
       }
     },
-    "%lld 部影片 · 票根墙" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld movies · Stub Wall"
+    "04车 06F号 · ¥553": {},
+    "09:00 开 · 二等座": {},
+    "1:1 打印": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1:1 Print"
           }
         }
       }
-    },
-    "• 端侧 OCR：图片识别完全在设备本地通过 Apple Vision 框架完成。\n• iCloud 同步：开启后仅同步至您个人 Apple 账户的私有 CloudKit 数据库。\n• 生物识别：面容 ID / 触控 ID 仅用于本机解锁查看敏感兑换码。\n• 相册权限：仅在您主动点击「保存到相册」时写入生成的收藏海报。" : {
-
-    },
-    "×%lld" : {
-
     },
-    "★ %lld" : {
-
-    },
-    "✓ 已检票" : {
-
-    },
-    "¥500" : {
-
-    },
-    "1:1 打印" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1:1 Print"
+    "1:1 打印预览": {},
+    "500": {},
+    "86 × 54 mm · 1:1 实景打印": {},
+    "A4 拼版 (最多8张/页)": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A4 Grid (Up to 8/Page)"
           }
         }
       }
-    },
-    "1:1 打印预览" : {
-
     },
-    "04车 06F号 · ¥553" : {
-
-    },
-    "09:00 开 · 二等座" : {
-
-    },
-    "86 × 54 mm · 1:1 实景打印" : {
-
-    },
-    "500" : {
-
-    },
-    "A4 拼版 (最多8张/页)" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A4 Grid (Up to 8/Page)"
+    "A4 省纸拼版与批量打印": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A4 Grid & Batch Printing"
           }
         }
       }
     },
-    "A4 省纸拼版与批量打印" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A4 Grid & Batch Printing"
+    "ADMIT ONE": {},
+    "APPLE GIFT CARD": {},
+    "AirPrint 打印": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPrint"
           }
         }
       }
-    },
-    "ADMIT ONE" : {
-
     },
-    "AirPrint 打印" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AirPrint"
+    "BeiJingNan": {},
+    "CINEMA": {},
+    "Departure": {},
+    "FOLIOT": {},
+    "FOLIOT ARCHIVE": {},
+    "FOLIOT POCKET": {},
+    "FOLIOT PRO": {},
+    "FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT": {},
+    "FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT": {},
+    "FOLIOT-MEMO-G21": {},
+    "Face ID 已验证": {},
+    "Foliot": {},
+    "Foliot Pro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foliot Pro"
           }
         }
       }
     },
-    "APPLE GIFT CARD" : {
-
-    },
-    "BeiJingNan" : {
-
-    },
-    "CINEMA" : {
-
-    },
-    "Departure" : {
-
-    },
-    "Face ID 已验证" : {
-
-    },
-    "Foliot" : {
-
-    },
-    "FOLIOT" : {
-
-    },
-    "Foliot · 电子票卡与数字藏品夹" : {
-
-    },
-    "FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT" : {
-
-    },
-    "FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT" : {
-
-    },
-    "FOLIOT ARCHIVE" : {
-
-    },
-    "FOLIOT POCKET" : {
-
-    },
-    "Foliot Pro" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foliot Pro"
+    "Foliot Pro 为一次买断非消耗型 App 内购买，无自动续费。您可随时在「设置 → Foliot Pro」中通过同一 Apple ID 免费恢复购买。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foliot Pro is a one-time non-consumable purchase with no recurring subscription. You can restore your purchase anytime under Settings → Foliot Pro with the same Apple ID."
           }
         }
       }
     },
-    "FOLIOT PRO" : {
-
-    },
-    "Foliot Pro 为一次买断非消耗型 App 内购买，无自动续费。您可随时在「设置 → Foliot Pro」中通过同一 Apple ID 免费恢复购买。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foliot Pro is a one-time non-consumable purchase with no recurring subscription. You can restore your purchase anytime under Settings → Foliot Pro with the same Apple ID."
+    "Foliot Pro 已永久解锁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foliot Pro Unlocked"
           }
         }
       }
     },
-    "Foliot Pro 已永久解锁" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foliot Pro Unlocked"
+    "Foliot · 电子票卡与数字藏品夹": {},
+    "Foliot 中生成的火车票卡面、邮戳与打印版 PDF 仅作个人旅行纪念收藏使用，不具备官方乘车、检票或财务报销凭证效力。": {},
+    "Foliot 是一款本地优先的数字票卡收纳工具，无需注册账号，不集成任何第三方统计、广告或追踪 SDK，也不会将您的礼品卡兑换码、乘车信息或图片上传至开发者服务器。": {},
+    "G21次": {},
+    "Gift Card": {},
+    "Gift Card · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gift Card · %@"
           }
         }
       }
-    },
-    "Foliot 中生成的火车票卡面、邮戳与打印版 PDF 仅作个人旅行纪念收藏使用，不具备官方乘车、检票或财务报销凭证效力。" : {
-
     },
-    "Foliot 是一款本地优先的数字票卡收纳工具，无需注册账号，不集成任何第三方统计、广告或追踪 SDK，也不会将您的礼品卡兑换码、乘车信息或图片上传至开发者服务器。" : {
-
-    },
-    "FOLIOT-MEMO-G21" : {
-
-    },
-    "G21次" : {
-
-    },
-    "Gift Card" : {
-
-    },
-    "Gift Card · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gift Card · %@"
+    "HALL 影厅": {},
+    "IMAX 激光蓝": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IMAX Laser Blue"
           }
         }
       }
-    },
-    "HALL 影厅" : {
-
     },
-    "iCloud 私有同步（CloudKit）" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private iCloud Sync (CloudKit)"
+    "K082649": {},
+    "M202612": {},
+    "NO.%@": {},
+    "OCR 就绪": {},
+    "PRO": {},
+    "SEAT 座位": {},
+    "ShangHaiHongQiao": {},
+    "TIME": {},
+    "WATCHED": {},
+    "iCloud 私有同步已连接": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private iCloud Sync Active"
           }
         }
       }
     },
-    "iCloud 私有同步已连接" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private iCloud Sync Active"
+    "iCloud 私有同步（CloudKit）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private iCloud Sync (CloudKit)"
           }
         }
       }
     },
-    "iCloud 私有跨设备同步" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private iCloud Sync"
+    "iCloud 私有跨设备同步": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private iCloud Sync"
           }
         }
       }
     },
-    "IMAX 激光蓝" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "IMAX Laser Blue"
+    "¥500": {},
+    "·": {},
+    "×%lld": {},
+    "“%@”": {},
+    "• 端侧 OCR：图片识别完全在设备本地通过 Apple Vision 框架完成。\n• iCloud 同步：开启后仅同步至您个人 Apple 账户的私有 CloudKit 数据库。\n• 生物识别：面容 ID / 触控 ID 仅用于本机解锁查看敏感兑换码。\n• 相册权限：仅在您主动点击「保存到相册」时写入生成的收藏海报。": {},
+    "★ %lld": {},
+    "✓ 已检票": {},
+    "「%@」票夹还是空的": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %@ folder is empty"
           }
         }
       }
     },
-    "K082649" : {
-
-    },
-    "M202612" : {
-
-    },
-    "NO.%@" : {
-
-    },
-    "OCR 就绪" : {
-
-    },
-    "PRO" : {
-
-    },
-    "SEAT 座位" : {
-
-    },
-    "ShangHaiHongQiao" : {
-
-    },
-    "TIME" : {
-
-    },
-    "WATCHED" : {
-
-    },
-    "一次买断 · 永久有效" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One-Time Purchase · Forever"
+    "一次买断 · 永久有效": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-Time Purchase · Forever"
           }
         }
       }
     },
-    "一次买断，永久珍藏" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buy Once, Keep Forever"
+    "一次买断解锁 Pro · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock Pro Forever · %@"
           }
         }
       }
     },
-    "一次买断，覆盖未来新票种材质" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One-Time Purchase, Future Themes Included"
+    "一次买断非消耗型内购，无自动续费，支持同一 Apple ID 与家人共享免费恢复。免费版核心卡片管理、离线 OCR 与单张 1:1 打印永久免费。": {},
+    "一次买断，永久珍藏": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy Once, Keep Forever"
           }
         }
       }
     },
-    "一次买断解锁 Pro · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock Pro Forever · %@"
+    "一次买断，覆盖未来新票种材质": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-Time Purchase, Future Themes Included"
           }
         }
       }
     },
-    "一次买断非消耗型内购，无自动续费，支持同一 Apple ID 与家人共享免费恢复。免费版核心卡片管理、离线 OCR 与单张 1:1 打印永久免费。" : {
-
-    },
-    "一键补盖" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stamp All"
+    "一键补盖": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamp All"
           }
         }
       }
-    },
-    "上一页" : {
-
     },
-    "上次备份" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Last Backup"
+    "上一页": {},
+    "上次备份": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last Backup"
           }
         }
       }
-    },
-    "上海虹桥" : {
-
-    },
-    "下一步" : {
-
-    },
-    "乘车人（显示时默认脱敏）" : {
-
     },
-    "仅作个人纪念" : {
-
-    },
-    "仅作个人纪念 · 非乘车/报销凭证" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Personal Keepsake Only · Not a Valid Ticket"
+    "上海虹桥": {},
+    "下一步": {},
+    "下拉撕票或点「收票」，随后继续打印第 %lld/%lld 张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tear or tap Collect — then printing %1$lld/%2$lld"
           }
         }
       }
     },
-    "从 JSON 备份恢复" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore from JSON Backup"
+    "乘车人（显示时默认脱敏）": {},
+    "仅作个人纪念": {},
+    "仅作个人纪念 · 非乘车/报销凭证": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal Keepsake Only · Not a Valid Ticket"
           }
         }
       }
     },
-    "使用您个人 Apple 账户的私有 CloudKit 自动同步卡包，零第三方服务器。" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sync seamlessly via your personal CloudKit Private Database with zero third-party servers."
+    "从 JSON 备份恢复": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore from JSON Backup"
           }
         }
       }
     },
-    "使用条款" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terms"
+    "使用您个人 Apple 账户的私有 CloudKit 自动同步卡包，零第三方服务器。": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync seamlessly via your personal CloudKit Private Database with zero third-party servers."
           }
         }
       }
-    },
-    "使用面容ID解锁兑换码" : {
-
     },
-    "保存" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save"
+    "使用条款": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms"
           }
         }
       }
     },
-    "保存到相册" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save to Photos"
+    "使用面容ID解锁兑换码": {},
+    "保存": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
           }
         }
       }
     },
-    "偏爱放映制式" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Favorite Format"
+    "保存到相册": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to Photos"
           }
         }
       }
     },
-    "兑换优惠码" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redeem Code"
+    "偏爱放映制式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorite Format"
           }
         }
       }
     },
-    "兑换成功！已永久解锁 Foliot Pro。" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Code redeemed! Foliot Pro is now permanently unlocked."
+    "兑换优惠码": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redeem Code"
           }
         }
       }
-    },
-    "兑换码与来源" : {
-
-    },
-    "兑换码仅存储在您的设备本地。" : {
-
-    },
-    "兑换码已加密隐藏" : {
-
     },
-    "全部" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All"
+    "兑换成功！已永久解锁 Foliot Pro。": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code redeemed! Foliot Pro is now permanently unlocked."
           }
         }
       }
     },
-    "全部导入 %lld 张" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Import All %lld"
+    "兑换码与来源": {},
+    "兑换码仅存储在您的设备本地。": {},
+    "兑换码已加密隐藏": {},
+    "全部": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
           }
         }
       }
     },
-    "全部年份" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All Years"
+    "全部导入 %lld 张": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import All %lld"
           }
         }
       }
     },
-    "全部彻底删除" : {
-
-    },
-    "全部电影票(%lld张)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All Movie Tickets (%lld)"
+    "全部年份": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Years"
           }
         }
       }
     },
-    "全部车票(%lld张)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All Tickets (%lld)"
+    "全部彻底删除": {},
+    "全部电影票(%lld张)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Movie Tickets (%lld)"
           }
         }
       }
     },
-    "全部铁路足迹" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All Railway Footprints"
+    "全部车票(%lld张)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Tickets (%lld)"
           }
         }
       }
     },
-    "共 %lld 场" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld screenings"
+    "全部铁路足迹": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Railway Footprints"
           }
         }
       }
     },
-    "关闭" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close"
+    "共 %lld 场": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld screenings"
           }
         }
       }
     },
-    "关闭出票机" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close Printer"
+    "共 %lld 张电影票已全部收好": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All %lld movie tickets filed safely"
           }
         }
       }
     },
-    "关闭打印音效" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mute Printer Sound"
+    "关闭": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
           }
         }
       }
     },
-    "关闭搜索" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close Search"
+    "关闭出票机": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close Printer"
           }
         }
       }
     },
-    "其他" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Other"
+    "关闭打印音效": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mute Printer Sound"
           }
         }
       }
     },
-    "最常去影院" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Favorite Cinema"
+    "关闭搜索": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close Search"
           }
         }
       }
     },
-    "最近一次抵达" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Latest Arrival"
+    "其他": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
           }
         }
       }
-    },
-    "出发地" : {
-
-    },
-    "出发时间" : {
-
-    },
-    "出发站（如 上海虹桥）" : {
-
     },
-    "出纸中" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Printing"
+    "出发地": {},
+    "出发时间": {},
+    "出发站（如 上海虹桥）": {},
+    "出纸中": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Printing"
           }
         }
       }
     },
-    "分享" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share"
+    "分享": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
           }
         }
       }
     },
-    "切换为安全叠放视图" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Switch to Compact Stack"
+    "切换为安全叠放视图": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch to Compact Stack"
           }
         }
       }
     },
-    "列车类型分布" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Train Types"
+    "列车类型分布": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Train Types"
           }
         }
       }
     },
-    "删除卡片" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Move to Trash"
+    "删除卡片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Trash"
           }
         }
       }
     },
-    "删除的卡片会在这里保留 30 天，期间随时可以恢复。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deleted cards stay here for 30 days and can be restored anytime."
+    "删除的卡片会在这里保留 30 天，期间随时可以恢复。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted cards stay here for 30 days and can be restored anytime."
           }
         }
       }
-    },
-    "删除这张卡片" : {
-
-    },
-    "到达时间" : {
-
-    },
-    "到达站（如 北京南）" : {
-
-    },
-    "到达纪念" : {
-
-    },
-    "制式与语言（如 IMAX 2D · 原版）" : {
-
     },
-    "副券 STUB" : {
-
-    },
-    "副券已检票撕离效果" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Detached Stub Effect"
+    "删除这张卡片": {},
+    "到达时间": {},
+    "到达站（如 北京南）": {},
+    "到达纪念": {},
+    "制式与语言（如 IMAX 2D · 原版）": {},
+    "剩余余额": {},
+    "副券 STUB": {},
+    "副券已检票撕离效果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detached Stub Effect"
           }
         }
       }
-    },
-    "剩余余额" : {
-
     },
-    "加盖到达纪念邮戳" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add Arrival Postmark"
+    "加盖到达纪念邮戳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Arrival Postmark"
           }
         }
       }
     },
-    "加盖纪念邮戳" : {
-
-    },
-    "加盖观影戳" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add Stamp"
+    "加盖纪念邮戳": {},
+    "加盖观影戳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Stamp"
           }
         }
       }
     },
-    "加盖观影纪念印章" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add Watched Stamp"
+    "加盖观影纪念印章": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Watched Stamp"
           }
         }
       }
     },
-    "动车/城际" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EMU / Intercity (D/C)"
+    "动车/城际": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EMU / Intercity (D/C)"
           }
         }
       }
-    },
-    "北京南" : {
-
-    },
-    "北京南 售" : {
-
     },
-    "升级 Foliot Pro（一次买断）" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Upgrade to Foliot Pro (Lifetime)"
+    "北京南": {},
+    "北京南 售": {},
+    "升级 Foliot Pro（一次买断）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upgrade to Foliot Pro (Lifetime)"
           }
         }
       }
     },
-    "午夜钛灰" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Midnight Titanium"
+    "午夜钛灰": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Midnight Titanium"
           }
         }
       }
     },
-    "单张 1:1" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Single 1:1"
+    "单张 1:1": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Single 1:1"
           }
         }
       }
     },
-    "单张 1:1 打印永久免费；升级 Pro 即可将多张火车票拼入单页 A4（每页最多 8 张）并批量导出。" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Single 1:1 printing is free forever. Upgrade to Pro for 8-up A4 sheets and batch PDF export."
+    "单张 1:1 打印永久免费；升级 Pro 即可将多张火车票拼入单页 A4（每页最多 8 张）并批量导出。": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Single 1:1 printing is free forever. Upgrade to Pro for 8-up A4 sheets and batch PDF export."
           }
         }
       }
     },
-    "卡册还是空的" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your Folio Is Empty"
+    "卡册还是空的": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Folio Is Empty"
           }
         }
       }
     },
-    "卡号 / 兑换码（必填）" : {
-
-    },
-    "卡布里深蓝" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Capri Blue"
+    "卡号 / 兑换码（必填）": {},
+    "卡布里深蓝": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capri Blue"
           }
         }
       }
-    },
-    "卡片凭证与兑换码" : {
-
     },
-    "卡片在废纸篓保留 30 天后将自动彻底清除。右滑可快速恢复，左滑可彻底删除。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cards are permanently removed after 30 days. Swipe right to restore, or left to delete permanently."
+    "卡片凭证与兑换码": {},
+    "卡片在废纸篓保留 30 天后将自动彻底清除。右滑可快速恢复，左滑可彻底删除。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cards are permanently removed after 30 days. Swipe right to restore, or left to delete permanently."
           }
         }
       }
     },
-    "卡片将在废纸篓保留 30 天，期间随时可以恢复。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cards stay in Trash for 30 days and can be restored anytime."
+    "卡片将在废纸篓保留 30 天，期间随时可以恢复。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cards stay in Trash for 30 days and can be restored anytime."
           }
         }
       }
     },
-    "卡片类型与外观" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Card Type & Appearance"
+    "卡片类型与外观": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card Type & Appearance"
           }
         }
       }
     },
-    "卡面主题" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Card Theme"
+    "卡面主题": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card Theme"
           }
         }
       }
     },
-    "取消" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel"
+    "取消": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
           }
         }
       }
     },
-    "取消到达纪念邮戳" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove Arrival Postmark"
+    "取消到达纪念邮戳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Arrival Postmark"
           }
         }
       }
     },
-    "取票码 / 票号（选填，用于生成条码）" : {
-
-    },
-    "取票码已复制" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ticket code copied"
+    "取票码 / 票号（选填，用于生成条码）": {},
+    "取票码已复制": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticket code copied"
           }
         }
       }
     },
-    "可再次点击「打印」重温出票，票夹只保留一份" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap Print anytime to replay — only one copy is kept in your folder"
+    "可再次点击「打印」重温出票，票夹只保留一份": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap Print anytime to replay — only one copy is kept in your folder"
           }
         }
       }
     },
-    "可收票" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ready"
+    "可收票": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready"
           }
         }
       }
     },
-    "可用余额" : {
-
-    },
-    "同步与备份" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sync & Settings"
+    "可用余额": {},
+    "同步与备份": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync & Settings"
           }
         }
       }
-    },
-    "同步仅使用您个人 Apple 账户的私有 CloudKit 数据库，开发者无法访问任何卡片或兑换码数据。在 Xcode 的 Signing & Capabilities 中开启 iCloud (CloudKit) 后即可自动跨设备同步。" : {
-
     },
-    "同步开关变更将在重新启动 Foliot 后生效。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restart Foliot for the iCloud sync change to take effect."
+    "同步仅使用您个人 Apple 账户的私有 CloudKit 数据库，开发者无法访问任何卡片或兑换码数据。在 Xcode 的 Signing & Capabilities 中开启 iCloud (CloudKit) 后即可自动跨设备同步。": {},
+    "同步开关变更将在重新启动 Foliot 后生效。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart Foliot for the iCloud sync change to take effect."
           }
         }
       }
     },
-    "向下拖拽撕取票根，或轻按右侧「收票」键" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pull down to tear, or press Collect on the right"
+    "向下拖拽撕取票根，或轻按右侧「收票」键": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull down to tear, or press Collect on the right"
           }
         }
       }
     },
-    "向下拖拽撕取票根，或轻按橙色「收票」键" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pull down to tear ticket, or tap the orange Collect button"
+    "向下拖拽撕取票根，或轻按橙色「收票」键": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull down to tear ticket, or tap the orange Collect button"
           }
         }
       }
     },
-    "向下撕取 · 即将收票" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pull down to tear & collect"
+    "向下撕取 · 即将收票": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull down to tear & collect"
           }
         }
       }
     },
-    "向下撕取电影票根" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pull down to tear ticket"
+    "向下撕取电影票根": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull down to tear ticket"
           }
         }
       }
     },
-    "向下轻拉撕取票根，或轻点下方收入票夹" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pull down to tear ticket, or tap below to collect"
+    "向下轻拉撕取票根，或轻点下方收入票夹": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull down to tear ticket, or tap below to collect"
           }
         }
       }
     },
-    "启用 iCloud 私有同步" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enable Private iCloud Sync"
+    "启用 iCloud 私有同步": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable Private iCloud Sync"
           }
         }
       }
     },
-    "告别按月订阅，一次性解锁 Foliot 全部专业收藏与导出工具。" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No subscriptions. Unlock all Foliot Pro collection and export tools with a single purchase."
+    "告别按月订阅，一次性解锁 Foliot 全部专业收藏与导出工具。": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No subscriptions. Unlock all Foliot Pro collection and export tools with a single purchase."
           }
         }
       }
     },
-    "品牌（如 Apple）" : {
-
-    },
-    "图片与文字均在设备本地识别，不会上传至任何服务器。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Images and text are processed 100% locally on your device."
+    "品牌（如 Apple）": {},
+    "图片与文字均在设备本地识别，不会上传至任何服务器。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images and text are processed 100% locally on your device."
           }
         }
       }
     },
-    "在此票夹中添加新卡片" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add card to this folder"
+    "在此票夹中添加新卡片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add card to this folder"
           }
         }
       }
     },
-    "在线文档与技术支持" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Online Docs & Support"
+    "在线文档与技术支持": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Online Docs & Support"
           }
         }
       }
     },
-    "在线查看使用条款与免责声明" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "View Terms & Disclaimer"
+    "在线查看使用条款与免责声明": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View Terms & Disclaimer"
           }
         }
       }
     },
-    "在线查看完整隐私政策" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "View Full Privacy Policy"
+    "在线查看完整隐私政策": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View Full Privacy Policy"
           }
         }
       }
-    },
-    "在车票详情或上方点击「一键补盖」，即可点亮到达车站纪念邮戳。" : {
-
     },
-    "地区" : {
-
-    },
-    "城市足迹" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cities"
+    "在车票详情或上方点击「一键补盖」，即可点亮到达车站纪念邮戳。": {},
+    "地区": {},
+    "城市足迹": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cities"
           }
         }
       }
     },
-    "备注" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notes"
+    "备注": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes"
           }
         }
       }
-    },
-    "复制" : {
-
     },
-    "复制兑换码" : {
-
-    },
-    "复原副券" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore Stub"
+    "复制": {},
+    "复制兑换码": {},
+    "复原副券": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Stub"
           }
         }
       }
     },
-    "复古手账纸" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vintage Paper"
+    "复古手账纸": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vintage Paper"
           }
         }
       }
     },
-    "复古胶片黄" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vintage Amber"
+    "复古胶片黄": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vintage Amber"
           }
         }
       }
-    },
-    "外文副标题（选填，如 DUNE: PART TWO）" : {
-
     },
-    "外观与语言" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appearance & Language"
+    "外文副标题（选填，如 DUNE: PART TWO）": {},
+    "外观与语言": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance & Language"
           }
         }
       }
     },
-    "外观主题" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appearance"
+    "外观主题": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
           }
         }
       }
     },
-    "好的" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
+    "好的": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         }
       }
     },
-    "安全叠放" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compact"
+    "安全叠放": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compact"
           }
         }
       }
     },
-    "完成" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Done"
+    "完成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
     },
-    "完成并返回票夹" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Done"
+    "完成并返回票夹": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
     },
-    "导出 JSON 备份文件" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export JSON Backup"
+    "导出 JSON 备份文件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export JSON Backup"
           }
         }
       }
     },
-    "导出 PDF" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export PDF"
+    "导出 PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export PDF"
           }
         }
       }
     },
-    "导出的 JSON 包含礼品卡兑换码等明文信息，建议保存至受密码保护的 iCloud 云盘或个人安全目录。恢复时按卡片 ID 自动去重合并，不会产生重复卡片。" : {
-
-    },
-    "将「%@」移入废纸篓？" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Move \"%@\" to Trash?"
+    "导出的 JSON 包含礼品卡兑换码等明文信息，建议保存至受密码保护的 iCloud 云盘或个人安全目录。恢复时按卡片 ID 自动去重合并，不会产生重复卡片。": {},
+    "将「%@」移入废纸篓？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move \"%@\" to Trash?"
           }
         }
       }
     },
-    "就绪" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ready"
+    "就绪": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready"
           }
         }
       }
     },
-    "展开全部" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expand All"
+    "展开全部": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expand All"
           }
         }
       }
     },
-    "展开全部卡片" : {
-
-    },
-    "展开视图" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expanded"
+    "展开全部卡片": {},
+    "展开视图": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded"
           }
         }
       }
-    },
-    "展示最新 %lld 张" : {
-
     },
-    "已享 A4 拼版打印、iCloud 同步与全部高级海报主题" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Includes A4 imposition printing, iCloud sync & all poster themes"
+    "展示最新 %lld 张": {},
+    "已享 A4 拼版打印、iCloud 同步与全部高级海报主题": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Includes A4 imposition printing, iCloud sync & all poster themes"
           }
         }
       }
     },
-    "已使用" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redeemed"
+    "已使用": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redeemed"
           }
         }
       }
     },
-    "已保存到相册" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saved to Photos"
+    "已保存到相册": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to Photos"
           }
         }
       }
     },
-    "已复制 ✓" : {
-
-    },
-    "已复制兑换码" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redeem Code Copied"
+    "已复制 ✓": {},
+    "已复制兑换码": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redeem Code Copied"
           }
         }
       }
     },
-    "已归档" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Archived"
+    "已归档": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archived"
           }
         }
       }
     },
-    "已收纳 %lld 张" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld collected"
+    "已收纳 %lld 张": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld collected"
           }
         }
       }
-    },
-    "已收集到达纪念邮戳" : {
-
     },
-    "已智能入袋" : {
-
-    },
-    "已永久解锁 Foliot Pro" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foliot Pro Unlocked Forever"
+    "已收集到达纪念邮戳": {},
+    "已智能入袋": {},
+    "已永久解锁 Foliot Pro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foliot Pro Unlocked Forever"
           }
         }
       }
     },
-    "已盖戳" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stamped"
+    "已盖戳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamped"
           }
         }
       }
     },
-    "已移入废纸篓（%@）" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moved to Trash (%@)"
+    "已移入废纸篓（%@）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moved to Trash (%@)"
           }
         }
       }
-    },
-    "已观影纪念" : {
-
     },
-    "已过期" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expired"
+    "已观影纪念": {},
+    "已过期": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expired"
           }
         }
       }
     },
-    "已集邮戳" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Postmarks"
+    "已集邮戳": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Postmarks"
           }
         }
       }
     },
-    "币种" : {
-
-    },
-    "席位与票务" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seat & Ticket Details"
+    "币种": {},
+    "席位与票务": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seat & Ticket Details"
           }
         }
       }
-    },
-    "席别" : {
-
     },
-    "平均评分" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avg Rating"
+    "席别": {},
+    "平均评分": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg Rating"
           }
         }
       }
     },
-    "年度收藏海报" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yearly Poster"
+    "年度收藏海报": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yearly Poster"
           }
         }
       }
     },
-    "年度观影票根墙" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annual Movie Stub Wall"
+    "年度观影票根墙": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annual Movie Stub Wall"
           }
         }
       }
     },
-    "年度观影票根墙与时间轴" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annual Stub Wall & Timeline"
+    "年度观影票根墙与时间轴": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annual Stub Wall & Timeline"
           }
         }
       }
     },
-    "应用语言" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App Language"
+    "应用语言": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Language"
           }
         }
       }
     },
-    "废纸篓" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trash"
+    "废纸篓": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trash"
           }
         }
       }
     },
-    "废纸篓（%lld）" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trash (%lld)"
+    "废纸篓是空的": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trash Is Empty"
           }
         }
       }
     },
-    "废纸篓是空的" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trash Is Empty"
+    "废纸篓（%lld）": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trash (%lld)"
           }
         }
       }
     },
-    "座位（如 07排 12座）" : {
-
-    },
-    "座位（如 08F号）" : {
-
-    },
-    "开发调试：模拟已解锁 Pro" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Debug: Simulate Pro Unlocked"
+    "座位（如 07排 12座）": {},
+    "座位（如 08F号）": {},
+    "开发调试：模拟已解锁 Pro": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debug: Simulate Pro Unlocked"
           }
         }
       }
-    },
-    "开启 Foliot 收藏夹" : {
-
     },
-    "开启打印音效" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enable Printer Sound"
+    "开启 Foliot 收藏夹": {},
+    "开启打印音效": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable Printer Sound"
           }
         }
       }
     },
-    "当前为本地存储模式" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Local Storage Mode"
+    "当前为本地存储模式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local Storage Mode"
           }
         }
       }
     },
-    "当前功能" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selected"
+    "当前功能": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected"
           }
         }
       }
     },
-    "当前数据" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Current Data"
+    "当前数据": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current Data"
           }
         }
       }
     },
-    "当前版本使用纯本地安全存储，推荐使用下方 JSON 导出进行备份迁移。" : {
-
-    },
-    "录入第一张电影票并打印收入票夹后，这里会自动汇聚成你的年度观影票根墙与时间轴。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add and print your first movie ticket to build your annual stub wall and timeline."
+    "当前版本使用纯本地安全存储，推荐使用下方 JSON 导出进行备份迁移。": {},
+    "录入第一张电影票并打印收入票夹后，这里会自动汇聚成你的年度观影票根墙与时间轴。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add and print your first movie ticket to build your annual stub wall and timeline."
           }
         }
       }
     },
-    "影厅、座位与票务" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hall, Seat & Ticketing"
+    "影厅、座位与票务": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hall, Seat & Ticketing"
           }
         }
       }
-    },
-    "影厅（如 3号激光IMAX厅）" : {
-
     },
-    "影片 %lld" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Movie %lld"
+    "影厅（如 3号激光IMAX厅）": {},
+    "影片 %lld": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movie %lld"
           }
         }
       }
     },
-    "影片与影院" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Movie & Cinema"
+    "影片与影院": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movie & Cinema"
           }
         }
       }
-    },
-    "影片名称（如 沙丘2）" : {
-
-    },
-    "影院名称（如 北京万达影城 · CBD店）" : {
-
     },
-    "影院粉纸" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cinema Pink"
+    "影片名称（如 沙丘2）": {},
+    "影院名称（如 北京万达影城 · CBD店）": {},
+    "影院粉纸": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinema Pink"
           }
         }
       }
     },
-    "彻底删除" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete Permanently"
+    "彻底删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Permanently"
           }
         }
       }
     },
-    "彻底删除「%@」？" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permanently delete \"%@\"?"
+    "彻底删除「%@」？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permanently delete \"%@\"?"
           }
         }
       }
     },
-    "彻底删除后将无法恢复。" : {
-
-    },
-    "待使用" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Active"
+    "彻底删除后将无法恢复。": {},
+    "待使用": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
           }
         }
       }
     },
-    "待使用 · 即将到来" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Active · Upcoming"
+    "待使用 · 即将到来": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active · Upcoming"
           }
         }
       }
     },
-    "待出行 %lld · 足迹馆" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld upcoming · Footprints"
+    "待出行 %lld · 足迹馆": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld upcoming · Footprints"
           }
         }
       }
     },
-    "待出行 %lld 张 · 已点亮 %lld 座车站" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld upcoming · %lld stations visited"
+    "待出行 %lld 张 · 已点亮 %lld 座车站": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld upcoming · %lld stations visited"
           }
         }
       }
     },
-    "待出行车票 · 足迹馆" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tickets · Footprint"
+    "待出行车票 · 足迹馆": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tickets · Footprint"
           }
         }
       }
     },
-    "待用 %@" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Available %@"
+    "待用 %@": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available %@"
           }
         }
       }
     },
-    "待用礼品卡 (%@)" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Active Gift Cards (%@)"
+    "待用礼品卡 (%@)": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active Gift Cards (%@)"
           }
         }
       }
     },
-    "待用礼品卡 (%lld种币种)" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Active Gift Cards (%lld Currencies)"
+    "待用礼品卡 (%lld种币种)": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active Gift Cards (%lld Currencies)"
           }
         }
       }
     },
-    "待观影 %lld · 票根墙" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld upcoming · Stub Wall"
+    "待观影 %lld · 票根墙": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld upcoming · Stub Wall"
           }
         }
       }
     },
-    "待观影 %lld 场 · 已打卡 %lld 家影院" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld upcoming · %2$lld cinemas"
+    "待观影 %lld 场 · 已打卡 %lld 家影院": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld upcoming · %2$lld cinemas"
           }
         }
       }
     },
-    "快速" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fast (K)"
+    "快速": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast (K)"
           }
         }
       }
     },
-    "快速收纳新票卡 · 预留演出票 / 登机牌等扩展票夹位" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quick add · Reserved slots for concerts & boarding passes"
+    "快速收纳新票卡 · 预留演出票 / 登机牌等扩展票夹位": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick add · Reserved slots for concerts & boarding passes"
           }
         }
       }
     },
-    "快速收纳新票卡 · 预留电影票 / 演出票等扩展票夹位" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quickly add cards · Ready for movies, concerts & more"
+    "快速收纳新票卡 · 预留电影票 / 演出票等扩展票夹位": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quickly add cards · Ready for movies, concerts & more"
           }
         }
       }
     },
-    "恢复" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore"
+    "恢复": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
           }
         }
       }
     },
-    "恢复为待使用" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mark as Active"
+    "恢复为待使用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as Active"
           }
         }
       }
     },
-    "恢复购买" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore Purchases"
+    "恢复购买": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Purchases"
           }
         }
       }
     },
-    "我的电影票夹" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Movie Folder"
+    "我的电影票夹": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movie Folder"
           }
         }
       }
     },
-    "我的票夹" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "My Folders"
+    "我的票夹": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Folders"
           }
         }
       }
     },
-    "所属城市：%@ · 累计打卡 %lld 次" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "所属城市：%1$@ · 累计打卡 %2$lld 次"
+    "所属城市：%@ · 累计打卡 %lld 次": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "所属城市：%1$@ · 累计打卡 %2$lld 次"
           }
         }
       }
     },
-    "打卡城市" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cities"
+    "打卡城市": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cities"
           }
         }
       }
     },
-    "打卡城市排行（共 %lld 座城市 · %lld 个车站）" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Top Cities (%lld Cities · %lld Stations)"
+    "打卡城市排行（共 %lld 座城市 · %lld 个车站）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top Cities (%lld Cities · %lld Stations)"
           }
         }
       }
     },
-    "打卡影院" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cinemas"
+    "打卡影院": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinemas"
           }
         }
       }
     },
-    "打印" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Print"
+    "打印": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Print"
           }
         }
       }
     },
-    "打印与 PDF 导出" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Print & PDF Export"
+    "打印与 PDF 导出": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Print & PDF Export"
           }
         }
       }
     },
-    "打印出票" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Print Ticket"
+    "打印出票": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Print Ticket"
           }
         }
       }
     },
-    "打印音效：关" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Printer Sound: Off"
+    "打印音效：关": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Printer Sound: Off"
           }
         }
       }
     },
-    "打印音效：开" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Printer Sound: On"
+    "打印音效：开": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Printer Sound: On"
           }
         }
       }
     },
-    "技术支持" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support"
+    "技术支持": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
           }
         }
       }
     },
-    "技术支持与常见问题" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support & FAQ"
+    "技术支持与常见问题": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support & FAQ"
           }
         }
       }
     },
-    "排版模式" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Layout"
+    "排版模式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layout"
           }
         }
       }
     },
-    "提示：打印时请选择「实际大小 / 100% 缩放」，即可获得 86 × 54 mm 实体比例" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tip: Select Actual Size / 100% Scale when printing for exact 86 × 54 mm dimensions."
+    "提示：打印时请选择「实际大小 / 100% 缩放」，即可获得 86 × 54 mm 实体比例": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip: Select Actual Size / 100% Scale when printing for exact 86 × 54 mm dimensions."
           }
         }
       }
     },
-    "提香手账" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Titian Craft"
+    "提香手账": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titian Craft"
           }
         }
       }
     },
-    "提香植鞣革" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Titian Leather"
+    "提香植鞣革": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titian Leather"
           }
         }
       }
     },
-    "搜索品牌、车站、车次、地区或备注…" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search brand, station, train no., region, or notes…"
+    "搜索品牌、车站、车次、地区或备注…": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search brand, station, train no., region, or notes…"
           }
         }
       }
     },
-    "搜索影片、影院、品牌、车站、车次或备注…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search movies, cinemas, brands, stations, or notes…"
+    "搜索影片、影院、品牌、车站、车次或备注…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search movies, cinemas, brands, stations, or notes…"
           }
         }
       }
     },
-    "搜索票卡" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search Cards"
+    "搜索票卡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Cards"
           }
         }
       }
     },
-    "搜索结果 · %lld 张" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Results · %lld"
+    "搜索结果 · %lld 张": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Results · %lld"
           }
         }
       }
     },
-    "撕下并收入票夹" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tear & Collect"
+    "撕下并收入票夹": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tear & Collect"
           }
         }
       }
     },
-    "撕副券" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tear Stub"
+    "撕副券": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tear Stub"
           }
         }
       }
     },
-    "撕离副券" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tear Stub"
+    "撕离副券": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tear Stub"
           }
         }
       }
     },
-    "撤销" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Undo"
+    "撤销": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
           }
         }
       }
     },
-    "支持随时手动切换「黑橡暗夜」与「缟白手账」，也可跟随系统外观自动切换。" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Switch manually between Ebony Dark and Warm Silk anytime, or follow your system appearance."
+    "支持随时手动切换「黑橡暗夜」与「缟白手账」，也可跟随系统外观自动切换。": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch manually between Ebony Dark and Warm Silk anytime, or follow your system appearance."
           }
         }
       }
     },
-    "支持随时手动切换「黑橡暗夜」与「缟白手账」；电影票打印音效遵守系统静音键，不会中断后台音乐。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Switch between Ebony Dark and Warm Silk anytime; printer sounds respect the mute switch and never interrupt background audio."
+    "支持随时手动切换「黑橡暗夜」与「缟白手账」；电影票打印音效遵守系统静音键，不会中断后台音乐。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch between Ebony Dark and Warm Silk anytime; printer sounds respect the mute switch and never interrupt background audio."
           }
         }
       }
     },
-    "收票" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Collect"
+    "收票": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collect"
           }
         }
       }
     },
-    "收票中" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filing"
+    "收票中": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filing"
           }
         }
       }
-    },
-    "收藏每一程温柔记忆" : {
-
     },
-    "收藏海报预览" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poster Preview"
+    "收藏每一程温柔记忆": {},
+    "收藏海报预览": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster Preview"
           }
         }
       }
     },
-    "收藏车票" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tickets"
+    "收藏车票": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tickets"
           }
         }
       }
     },
-    "放映时间" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Showtime"
+    "放映时间": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showtime"
           }
         }
       }
     },
-    "数据仅保存在本地设备" : {
-
-    },
-    "无任何订阅费，支持家庭共享；后续新增电影票、演出票等高级材质永久包含。" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No subscription fees, supports Family Sharing, and includes future card materials forever."
+    "数据仅保存在本地设备": {},
+    "无任何订阅费，支持家庭共享；后续新增电影票、演出票等高级材质永久包含。": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No subscription fees, supports Family Sharing, and includes future card materials forever."
           }
         }
       }
     },
-    "无法保存海报" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unable to Save Poster"
+    "无法保存海报": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to Save Poster"
           }
         }
       }
     },
-    "无法打开兑换码页面：%@" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unable to open code redemption: %@"
+    "无法打开兑换码页面：%@": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to open code redemption: %@"
           }
         }
       }
     },
-    "无订阅费 · 解锁 A4 拼版打印、iCloud 同步与高级海报" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One-time purchase · A4 printing, iCloud sync & poster themes"
+    "无订阅费 · 解锁 A4 拼版打印、iCloud 同步与高级海报": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-time purchase · A4 printing, iCloud sync & poster themes"
           }
         }
       }
     },
-    "无需注册 · 本地优先" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Sign-In · Local-First"
+    "无需注册 · 本地优先": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Sign-In · Local-First"
           }
         }
       }
     },
-    "晚霞粉票" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sunset Pink"
+    "晚霞粉票": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunset Pink"
           }
         }
       }
     },
-    "普速/其他" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Standard / Other"
+    "普速/其他": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard / Other"
           }
         }
       }
     },
-    "暗夜美术馆" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dark Gallery"
+    "暗夜美术馆": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark Gallery"
           }
         }
       }
     },
-    "暗夜美术馆年度海报永久免费；升级 Pro 解锁复古手账纸、经典铁路蓝与票根收藏长图导出。" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dark Gallery posters are free forever. Upgrade to Pro for Vintage Paper, Railway Blue, and Ticket Strips."
+    "暗夜美术馆年度海报永久免费；升级 Pro 解锁复古手账纸、经典铁路蓝与票根收藏长图导出。": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark Gallery posters are free forever. Upgrade to Pro for Vintage Paper, Railway Blue, and Ticket Strips."
           }
         }
       }
     },
-    "更多功能" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "More Actions"
+    "更多功能": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More Actions"
           }
         }
       }
     },
-    "有效 %lld 张 · 废纸篓 %lld 张" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld Active · %lld in Trash"
+    "最常去影院": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorite Cinema"
           }
         }
       }
     },
-    "本地 JSON 备份与恢复" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Local JSON Backup & Restore"
+    "最近一次抵达": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest Arrival"
           }
         }
       }
     },
-    "本地存储与 JSON 备份永久免费；升级 Pro 即可通过您个人的私有 CloudKit 自动跨设备同步。" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Local storage and JSON backups are free forever. Upgrade to Pro for private iCloud sync across devices."
+    "有效 %lld 张 · 废纸篓 %lld 张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Active · %lld in Trash"
           }
         }
       }
     },
-    "极光雾蓝" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aurora Mist"
+    "本地 JSON 备份与恢复": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local JSON Backup & Restore"
           }
         }
       }
     },
-    "松手前继续下拉撕离" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep pulling to tear off"
+    "本地存储与 JSON 备份永久免费；升级 Pro 即可通过您个人的私有 CloudKit 自动跨设备同步。": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local storage and JSON backups are free forever. Upgrade to Pro for private iCloud sync across devices."
           }
         }
       }
     },
-    "查看原文" : {
-
-    },
-    "查看正面" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show Front"
+    "松手前继续下拉撕离": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep pulling to tear off"
           }
         }
       }
     },
-    "查看详情" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "View Details"
+    "极光雾蓝": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aurora Mist"
           }
         }
       }
     },
-    "标准热敏白" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thermal White"
+    "查看原文": {},
+    "查看正面": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Front"
           }
         }
       }
     },
-    "标星收藏" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Favorite"
+    "查看详情": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View Details"
           }
         }
       }
     },
-    "标记为已使用" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mark as Used"
+    "标准热敏白": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thermal White"
           }
         }
       }
-    },
-    "标记已核销" : {
-
     },
-    "检测到 %lld 张电影票，点选切换" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld movie tickets detected — tap to switch"
+    "标星收藏": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorite"
           }
         }
       }
     },
-    "检票口 %@" : {
-
-    },
-    "检票口（如 12A）" : {
-
-    },
-    "检票留存" : {
-
-    },
-    "正在生成高清 PDF…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Generating High-DPI PDF…"
+    "标记为已使用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as Used"
           }
         }
       }
     },
-    "正在生成高清海报…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rendering High-Res Poster…"
+    "标记已核销": {},
+    "检测到 %lld 张电影票，点选切换": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld movie tickets detected — tap to switch"
           }
         }
       }
     },
-    "正在逐行打印电影票根…" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Printing movie ticket…"
+    "检票口 %@": {},
+    "检票口（如 12A）": {},
+    "检票留存": {},
+    "正在生成高清 PDF…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generating High-DPI PDF…"
           }
         }
       }
-    },
-    "正面" : {
-
-    },
-    "每一张蓝色票根，都是一段抵达的坐标" : {
-
     },
-    "每页自动排版 8 张 86×54mm 实体比例纪念票，支持批量导出全部车票 PDF。" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fit up to 8 true-scale 86×54mm keepsake tickets per A4 sheet and export all tickets at once."
+    "正在生成高清海报…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rendering High-Res Poster…"
           }
         }
       }
     },
-    "没有找到匹配的票卡" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No matching cards"
+    "正在逐行打印电影票根…": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Printing movie ticket…"
           }
         }
       }
     },
-    "波尔多丝绒" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bordeaux Velvet"
+    "正面": {},
+    "每一张蓝色票根，都是一段抵达的坐标": {},
+    "每页自动排版 8 张 86×54mm 实体比例纪念票，支持批量导出全部车票 PDF。": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fit up to 8 true-scale 86×54mm keepsake tickets per A4 sheet and export all tickets at once."
           }
         }
       }
     },
-    "波尔多典藏" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bordeaux Archive"
+    "没有找到匹配的票卡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching cards"
           }
         }
       }
     },
-    "海报版式" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poster Layout"
+    "波尔多丝绒": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bordeaux Velvet"
           }
         }
       }
     },
-    "添加一张电子火车票后，这里会自动生成你的年度时间轴、城市统计与到达纪念邮戳墙。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a train ticket to automatically build your timeline, city stats, and arrival postmark collection."
+    "波尔多典藏": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bordeaux Archive"
           }
         }
       }
     },
-    "添加卡片" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add Card"
+    "海报版式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster Layout"
           }
         }
       }
     },
-    "添加新卡片" : {
-
-    },
-    "清空" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empty"
+    "添加一张电子火车票后，这里会自动生成你的年度时间轴、城市统计与到达纪念邮戳墙。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a train ticket to automatically build your timeline, city stats, and arrival postmark collection."
           }
         }
       }
-    },
-    "清空后所有已删除卡片将无法恢复。" : {
-
     },
-    "清空废纸篓" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empty Trash"
+    "添加卡片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Card"
           }
         }
       }
     },
-    "清空废纸篓中的所有 %lld 张卡片？" : {
-
-    },
-    "火车票" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Train Tickets"
+    "添加新卡片": {},
+    "清空": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty"
           }
         }
       }
     },
-    "点击右上角 + 添加你的第一张%@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap + in the top right to add your first %@"
+    "清空后所有已删除卡片将无法恢复。": {},
+    "清空废纸篓": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty Trash"
           }
         }
       }
     },
-    "点击右上角 + 添加你的第一张礼品卡、火车票或电影票" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap + to add your first gift card, train ticket, or movie ticket"
+    "清空废纸篓中的所有 %lld 张卡片？": {},
+    "火车票": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Train Tickets"
           }
         }
       }
     },
-    "点击右上角 + 添加你的第一张礼品卡或火车票" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap + in the top right to add your first Gift Card or Train Ticket."
+    "点击右上角 + 添加你的第一张%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap + in the top right to add your first %@"
           }
         }
       }
     },
-    "点击翻转" : {
-
-    },
-    "热敏出票机预热中…" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Warming thermal head…"
+    "点击右上角 + 添加你的第一张礼品卡、火车票或电影票": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap + to add your first gift card, train ticket, or movie ticket"
           }
         }
       }
     },
-    "版本" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version"
+    "点击右上角 + 添加你的第一张礼品卡或火车票": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap + in the top right to add your first Gift Card or Train Ticket."
           }
         }
       }
     },
-    "特快" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Express (T)"
+    "点击翻转": {},
+    "热敏出票机预热中…": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warming thermal head…"
           }
         }
       }
     },
-    "状态" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Status"
+    "版本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
           }
         }
       }
     },
-    "玫瑰暗金" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solar Rose"
+    "特快": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Express (T)"
           }
         }
       }
     },
-    "生成足迹收藏海报" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create Collectible Poster"
+    "状态": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
           }
         }
       }
     },
-    "电子票卡与数字藏品夹" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Digital Cards & Ticket Archive"
+    "玫瑰暗金": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solar Rose"
           }
         }
       }
     },
-    "电影出票机" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ticket Printer"
+    "生成足迹收藏海报": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create Collectible Poster"
           }
         }
       }
     },
-    "电影票" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Movie Tickets"
+    "电子票卡与数字藏品夹": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digital Cards & Ticket Archive"
           }
         }
       }
     },
-    "电影票夹" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Movie Folder"
+    "电影出票机": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticket Printer"
           }
         }
       }
     },
-    "电影票打印微音效" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Movie Printer Sound Effects"
+    "电影票": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movie Tickets"
           }
         }
       }
-    },
-    "留空同面值" : {
-
     },
-    "盖章" : {
-
-    },
-    "盖章中" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stamping"
+    "电影票夹": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movie Folder"
           }
         }
       }
     },
-    "盖章后会在票面与票根墙同步点亮" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stamps sync across tickets and your stub wall"
+    "电影票打印微音效": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movie Printer Sound Effects"
           }
         }
       }
     },
-    "直达" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Direct Express (Z)"
+    "留空同面值": {},
+    "盖章": {},
+    "盖章中": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamping"
           }
         }
       }
     },
-    "相册截图 OCR" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photo OCR"
+    "盖章后会在票面与票根墙同步点亮": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamps sync across tickets and your stub wall"
           }
         }
       }
     },
-    "石墨暗影" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Graphite Glass"
+    "直达": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct Express (Z)"
           }
         }
       }
     },
-    "礼品卡" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gift Cards"
+    "相册截图 OCR": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo OCR"
           }
         }
       }
     },
-    "礼品卡信息" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gift Card Details"
+    "石墨暗影": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphite Glass"
           }
         }
       }
-    },
-    "票价" : {
-
     },
-    "票夹" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Folders"
+    "礼品卡": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gift Cards"
           }
         }
       }
     },
-    "票根墙" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stub Wall"
+    "礼品卡信息": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gift Card Details"
           }
         }
       }
     },
-    "票根收藏长图" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ticket Strip"
+    "票价": {},
+    "票夹": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folders"
           }
         }
       }
     },
-    "票根陈列（共 %lld 张）" : {
-
-    },
-    "移入废纸篓" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Move to Trash"
+    "票根墙": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stub Wall"
           }
         }
       }
     },
-    "移除观影戳" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove Stamp"
+    "票根收藏长图": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticket Strip"
           }
         }
       }
-    },
-    "移除邮戳" : {
-
     },
-    "站码 BJP" : {
-
-    },
-    "站码 SHA" : {
-
-    },
-    "端侧离线智能识别 (Vision)" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On-Device Smart OCR (Vision)"
+    "票根陈列（共 %lld 张）": {},
+    "移入废纸篓": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Trash"
           }
         }
       }
-    },
-    "端侧离线智能识别（Vision）" : {
-
-    },
-    "第 %lld 页" : {
-
-    },
-    "类型" : {
-
     },
-    "粘贴文本解析" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paste Text"
+    "移除观影戳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Stamp"
           }
         }
       }
     },
-    "精选票根" : {
-
-    },
-    "纪念票据免责声明" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsake Ticket Disclaimer"
+    "移除邮戳": {},
+    "站码 BJP": {},
+    "站码 SHA": {},
+    "端侧离线智能识别 (Vision)": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-Device Smart OCR (Vision)"
           }
         }
       }
     },
-    "纪念邮戳墙" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Postmarks"
+    "端侧离线智能识别（Vision）": {},
+    "第 %lld 页": {},
+    "类型": {},
+    "粘贴文本解析": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste Text"
           }
         }
       }
     },
-    "累计票面" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Total Fare"
+    "精选票根": {},
+    "累计票面": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total Fare"
           }
         }
       }
     },
-    "经典蓝票" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Classic Blue"
+    "纪念票据免责声明": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keepsake Ticket Disclaimer"
           }
         }
       }
     },
-    "经典铁路蓝" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Railway Blue"
+    "纪念邮戳墙": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Postmarks"
           }
         }
       }
     },
-    "继续下拉撕离票根" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep pulling to detach"
+    "经典蓝票": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classic Blue"
           }
         }
       }
     },
-    "编辑" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit"
+    "经典铁路蓝": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Railway Blue"
           }
         }
       }
     },
-    "编辑卡片" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit Card"
+    "继续下拉撕离票根": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep pulling to detach"
           }
         }
       }
     },
-    "缟白手账" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Warm Silk"
+    "编辑": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
           }
         }
       }
     },
-    "翻转背面" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flip Card"
+    "编辑卡片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Card"
           }
         }
       }
     },
-    "自动切纸完成…" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cutting ticket…"
+    "缟白手账": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warm Silk"
           }
         }
       }
     },
-    "行程时间轴" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Timeline"
+    "翻转背面": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flip Card"
           }
         }
       }
-    },
-    "行程详情与打印" : {
-
     },
-    "补充说明、用途或旅行记忆..." : {
-
-    },
-    "补盖后将在票面与邮戳墙同步点亮" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stamping will light up both your tickets and postmark wall"
+    "自动切纸完成…": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cutting ticket…"
           }
         }
       }
     },
-    "裁切线与角标" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cut Guides & Crop Marks"
+    "行程时间轴": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timeline"
           }
         }
       }
     },
-    "观影场次" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Screenings"
+    "行程详情与打印": {},
+    "补充说明、用途或旅行记忆...": {},
+    "补盖后将在票面与邮戳墙同步点亮": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamping will light up both your tickets and postmark wall"
           }
         }
       }
     },
-    "观影戳" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stamp"
+    "裁切线与角标": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cut Guides & Crop Marks"
           }
         }
       }
     },
-    "观影时间轴" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Timeline"
+    "观影场次": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenings"
           }
         }
       }
     },
-    "观影星级" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rating"
+    "观影戳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamp"
           }
         }
       }
     },
-    "观影档案与票根背面" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Screening Details & Back"
+    "观影时间轴": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timeline"
           }
         }
       }
     },
-    "观影留念" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MEMORABILIA"
+    "观影星级": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rating"
           }
         }
       }
     },
-    "观影票根墙" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Movie Stub Wall"
+    "观影档案与票根背面": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screening Details & Back"
           }
         }
       }
     },
-    "观影评分" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rating"
+    "观影留念": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MEMORABILIA"
           }
         }
       }
     },
-    "解锁" : {
-
-    },
-    "解锁 A4 省纸多张拼版打印" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock A4 8-Up Imposition Printing"
+    "观影票根墙": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movie Stub Wall"
           }
         }
       }
     },
-    "解锁 Foliot Pro 保存此风格海报" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock Foliot Pro to Save This Style"
+    "观影评分": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rating"
           }
         }
       }
     },
-    "解锁 Foliot Pro 导出 / 打印 A4 拼版" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock Foliot Pro for A4 Grid Print"
+    "解锁": {},
+    "解锁 A4 省纸多张拼版打印": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock A4 8-Up Imposition Printing"
           }
         }
       }
     },
-    "解锁 iCloud 私有跨设备同步" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock Private iCloud Sync"
+    "解锁 Foliot Pro 保存此风格海报": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock Foliot Pro to Save This Style"
           }
         }
       }
     },
-    "解锁复古手账纸、经典铁路蓝海报皮肤，以及展示多张蓝票的票根长图版式。" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock Vintage Paper and Railway Blue poster styles, plus multi-ticket vertical collection strips."
+    "解锁 Foliot Pro 导出 / 打印 A4 拼版": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock Foliot Pro for A4 Grid Print"
           }
         }
       }
     },
-    "解锁高级海报主题与票根长图" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock Premium Poster Themes & Strips"
+    "解锁 iCloud 私有跨设备同步": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock Private iCloud Sync"
           }
         }
       }
-    },
-    "订单 %@" : {
-
     },
-    "订单号 E826491025" : {
-
-    },
-    "订单号（选填）" : {
-
-    },
-    "设置" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Settings"
+    "解锁复古手账纸、经典铁路蓝海报皮肤，以及展示多张蓝票的票根长图版式。": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock Vintage Paper and Railway Blue poster styles, plus multi-ticket vertical collection strips."
           }
         }
       }
     },
-    "识别中…" : {
-
-    },
-    "试试搜索品牌名、车站名、车次号或卡片备注" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Try searching by brand, station, train number, or notes"
+    "解锁高级海报主题与票根长图": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock Premium Poster Themes & Strips"
           }
         }
       }
     },
-    "语言" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Language"
+    "订单 %@": {},
+    "订单号 E826491025": {},
+    "订单号（选填）": {},
+    "设置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
           }
         }
       }
     },
-    "账号体系" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Account"
+    "识别中…": {},
+    "试试搜索品牌名、车站名、车次号或卡片备注": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try searching by brand, station, train number, or notes"
           }
         }
       }
     },
-    "购买与权益说明" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Purchase & Entitlements"
+    "语言": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
           }
         }
       }
-    },
-    "购买日期" : {
-
-    },
-    "购买渠道（如天猫官方店）" : {
-
     },
-    "购票成功通知 · 截图" : {
-
-    },
-    "购票渠道（淘票票 / 猫眼）" : {
-
-    },
-    "足迹城市" : {
-
-    },
-    "足迹馆" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Footprints"
+    "账号体系": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
           }
         }
       }
     },
-    "跟随系统" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "System Default"
+    "购买与权益说明": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchase & Entitlements"
           }
         }
       }
-    },
-    "跳过" : {
-
     },
-    "车厢（如 05车）" : {
-
-    },
-    "车次（如 G12）" : {
-
-    },
-    "车次与站点" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Train & Stations"
+    "购买日期": {},
+    "购买渠道（如天猫官方店）": {},
+    "购票成功通知 · 截图": {},
+    "购票渠道（淘票票 / 猫眼）": {},
+    "足迹城市": {},
+    "足迹馆": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footprints"
           }
         }
       }
-    },
-    "轻点卡片翻回正面 · 下拉收起" : {
-
-    },
-    "轻点卡片翻转查看敏感信息 / 印章与打印" : {
-
-    },
-    "轻点展开并查看卡片详情" : {
-
     },
-    "轻点进入查看" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap to open"
+    "跟随系统": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Default"
           }
         }
       }
     },
-    "轻触扫描" : {
-
-    },
-    "输入兑换码" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redeem Code"
+    "跳过": {},
+    "车厢（如 05车）": {},
+    "车次与站点": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Train & Stations"
           }
         }
       }
     },
-    "还有 %lld 张影票未加盖观影印章" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld tickets without a watched stamp"
+    "车次（如 G12）": {},
+    "轻点卡片翻回正面 · 下拉收起": {},
+    "轻点卡片翻转查看敏感信息 / 印章与打印": {},
+    "轻点展开并查看卡片详情": {},
+    "轻点进入查看": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to open"
           }
         }
       }
     },
-    "还有 %lld 张车票未加盖到达邮戳" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld tickets don't have an arrival postmark yet"
+    "轻触扫描": {},
+    "输入兑换码": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redeem Code"
           }
         }
       }
     },
-    "还没有火车票足迹" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Train Tickets Yet"
+    "还有 %lld 张影票未加盖观影印章": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tickets without a watched stamp"
           }
         }
       }
     },
-    "还没有电影票根收藏" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No movie tickets yet"
+    "还有 %lld 张车票未加盖到达邮戳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tickets don't have an arrival postmark yet"
           }
         }
       }
     },
-    "这张电影票已收好" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Movie ticket filed safely"
+    "还没有火车票足迹": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Train Tickets Yet"
           }
         }
       }
     },
-    "邮戳册等待你的第一枚印章" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waiting for Your First Postmark"
+    "还没有电影票根收藏": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No movie tickets yet"
           }
         }
       }
     },
-    "重播打印出票动画" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Replay Thermal Printer"
+    "这张电影票已收好": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movie ticket filed safely"
           }
         }
       }
     },
-    "重播热敏打印机出票动画" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Replay Thermal Printer Animation"
+    "邮戳册等待你的第一枚印章": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for Your First Postmark"
           }
         }
       }
     },
-    "重新查看功能引导" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Replay Onboarding"
+    "重播打印出票动画": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replay Thermal Printer"
           }
         }
       }
     },
-    "铁路足迹" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Railway Footprint"
+    "重播热敏打印机出票动画": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replay Thermal Printer Animation"
           }
         }
       }
-    },
-    "铁路足迹与纪念邮戳墙" : {
-
     },
-    "铁路足迹与邮戳" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Railway Footprint & Postmarks"
+    "重新查看功能引导": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replay Onboarding"
           }
         }
       }
     },
-    "限乘当日当次车" : {
-
-    },
-    "隐私与关于" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy & About"
+    "铁路足迹": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Railway Footprint"
           }
         }
       }
     },
-    "隐私承诺" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy Commitment"
+    "铁路足迹与纪念邮戳墙": {},
+    "铁路足迹与邮戳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Railway Footprint & Postmarks"
           }
         }
       }
     },
-    "隐私政策" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy Policy"
+    "限乘当日当次车": {},
+    "隐私与关于": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy & About"
           }
         }
       }
     },
-    "隐私政策与使用条款" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy Policy & Terms"
+    "隐私承诺": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Commitment"
           }
         }
       }
     },
-    "隐藏原文" : {
-
-    },
-    "面值" : {
-
+    "隐私政策": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Policy"
+          }
+        }
+      }
     },
-    "面值 %@" : {
-
+    "隐私政策与使用条款": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Policy & Terms"
+          }
+        }
+      }
     },
-    "预热中" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Heating"
+    "隐藏原文": {},
+    "面值": {},
+    "面值 %@": {},
+    "预热中": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heating"
           }
         }
       }
     },
-    "首映红丝绒" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premiere Velvet"
+    "首映红丝绒": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premiere Velvet"
           }
         }
       }
     },
-    "高级收藏海报主题与票根长图" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premium Poster Themes & Strips"
+    "高级收藏海报主题与票根长图": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium Poster Themes & Strips"
           }
         }
       }
     },
-    "高铁" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "High-Speed (G)"
+    "高铁": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High-Speed (G)"
           }
         }
       }
     },
-    "黑橡暗夜" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ebony Dark"
+    "黑橡暗夜": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ebony Dark"
           }
         }
       }
     },
-    "黑橡艾青" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ebony & Sage"
+    "黑橡艾青": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ebony & Sage"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

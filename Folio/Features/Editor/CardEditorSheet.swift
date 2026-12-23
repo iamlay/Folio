@@ -348,6 +348,7 @@ struct CardEditorSheet: View {
                                         Button {
                                             HapticManager.cardTap()
                                             selectedMovieCandidateIndex = idx
+                                            ocrStatusMessage = "已识别 \(detectedMovieCandidates.count) 张电影票（当前：\(candidate.movieTitle ?? "第\(idx + 1)张")）"
                                             withAnimation(FolioMotion.deckSpring) {
                                                 applyMovieDraftFields(candidate)
                                             }

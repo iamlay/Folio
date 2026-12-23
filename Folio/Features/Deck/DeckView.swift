@@ -81,7 +81,8 @@ struct DeckView: View {
     @State private var showCreateSheet = false
     @State private var showFootprintSheet = false
     @State private var showMovieWallSheet = false
-    @State private var printingMovieItem: MovieRecordItem? = nil
+    @State private var printingMovieQueue: [MovieRecordItem] = []
+    @State private var printingSessionID = UUID()
     @State private var showTrashSheet = false
     @State private var showSettingsSheet = false
     @State private var pendingDeleteCard: FolioCard? = nil
@@ -400,7 +401,8 @@ struct DeckView: View {
                         }
                     },
                     onReplayMoviePrint: { movieCard, payload in
-                        printingMovieItem = MovieRecordItem(id: movieCard.id, card: movieCard, payload: payload)
+                        printingSessionID = UUID()
+                        printingMovieQueue = [MovieRecordItem(id: movieCard.id, card: movieCard, payload: payload)]
                     },
                     onDismiss: {
                         selectedCardID = nil
@@ -411,18 +413,17 @@ struct DeckView: View {
                 .zIndex(10)
             }
 
-            // Realistic Thermal Printer Ceremony Overlay (Movie Ticket)
-            if let printingItem = printingMovieItem {
+            // Realistic Thermal Printer Ceremony Overlay (supports single & multi-ticket print queues)
+            if !printingMovieQueue.isEmpty {
                 MovieTicketPrinterOverlay(
-                    card: printingItem.card,
-                    payload: printingItem.payload,
-                    movieCount: max(1, totalMovieCount),
+                    items: printingMovieQueue,
+                    movieCount: max(printingMovieQueue.count, totalMovieCount),
                     existingMovieCards: cards(in: .movieTicket),
                     onComplete: {
-                        printingMovieItem = nil
+                        printingMovieQueue = []
                     }
                 )
-                .id(printingItem.id)
+                .id(printingSessionID)
                 .transition(.opacity)
                 .zIndex(15)
             }
@@ -469,9 +470,7 @@ struct DeckView: View {
                             onCreateCard(item)
                         }
                     }
-                    if let first = newCards.first {
-                        triggerPrinterIfMovieTicket(first)
-                    }
+                    triggerPrinterForMovieTickets(newCards)
                 }
             )
         }
@@ -490,9 +489,7 @@ struct DeckView: View {
                             onCreateCard(item)
                         }
                     }
-                    if let first = newCards.first {
-                        triggerPrinterIfMovieTicket(first)
-                    }
+                    triggerPrinterForMovieTickets(newCards)
                 }
             )
         }
@@ -507,7 +504,8 @@ struct DeckView: View {
                 cards: cards,
                 onUpdateCard: onUpdateCard,
                 onReplayPrint: { movieCard, payload in
-                    printingMovieItem = MovieRecordItem(id: movieCard.id, card: movieCard, payload: payload)
+                    printingSessionID = UUID()
+                    printingMovieQueue = [MovieRecordItem(id: movieCard.id, card: movieCard, payload: payload)]
                 }
             )
         }
@@ -1169,10 +1167,19 @@ struct DeckView: View {
     // MARK: - Shared Helpers
 
     private func triggerPrinterIfMovieTicket(_ card: FolioCard) {
-        guard case .movieTicket(let payload) = card.payload else { return }
+        triggerPrinterForMovieTickets([card])
+    }
+
+    private func triggerPrinterForMovieTickets(_ cardsToPrint: [FolioCard]) {
+        let queue: [MovieRecordItem] = cardsToPrint.compactMap { card in
+            guard case .movieTicket(let payload) = card.payload else { return nil }
+            return MovieRecordItem(id: card.id, card: card, payload: payload)
+        }
+        guard !queue.isEmpty else { return }
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(300))
-            printingMovieItem = MovieRecordItem(id: card.id, card: card, payload: payload)
+            printingSessionID = UUID()
+            printingMovieQueue = queue
         }
     }
 

@@ -74,7 +74,7 @@ struct MovieTicketFrontView: View {
                         HStack(alignment: .center, spacing: 5) {
                             MovieCircledMark(character: "影", color: palette.accent)
                             Text(payload.cinemaName)
-                                .font(.system(size: isCompact ? 10 : 11, weight: .semibold))
+                                .font(.system(size: isCompact ? 9.5 : 11, weight: .semibold))
                                 .foregroundStyle(palette.ink)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.78)
@@ -82,27 +82,32 @@ struct MovieTicketFrontView: View {
                             Spacer(minLength: 4)
 
                             Text("NO.\(payload.displaySerial)")
-                                .font(.system(size: isCompact ? 8.5 : 9.5, weight: .bold, design: .monospaced))
+                                .font(.system(size: isCompact ? 8 : 9.5, weight: .bold, design: .monospaced))
                                 .foregroundStyle(palette.accent)
                                 .lineLimit(1)
                         }
-                        .padding(.bottom, isCompact ? 5 : 6)
+                        .padding(.bottom, isCompact ? 4 : 6)
                         .overlay(alignment: .bottom) {
                             HorizontalDashedLine()
                                 .stroke(palette.divider, style: StrokeStyle(lineWidth: 0.75, dash: [3, 2.5]))
                                 .frame(height: 1)
                         }
 
-                        Spacer(minLength: 4)
+                        if isCompact {
+                            // Keep title pinned tightly inside the top ~84pt visible band when cards are stacked
+                            Spacer().frame(height: 5)
+                        } else {
+                            Spacer(minLength: 4)
+                        }
 
                         // Row 2: Movie Title & Format Pill
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: isCompact ? 2.5 : 2) {
                             HStack(alignment: .firstTextBaseline, spacing: 6) {
                                 Text(payload.movieTitle)
-                                    .font(.system(size: isCompact ? 16 : 19.5, weight: .heavy, design: .rounded))
+                                    .font(.system(size: isCompact ? 18 : 19.5, weight: .heavy, design: .rounded))
                                     .foregroundStyle(palette.ink)
                                     .lineLimit(1)
-                                    .minimumScaleFactor(0.68)
+                                    .minimumScaleFactor(0.72)
 
                                 Spacer(minLength: 2)
 
@@ -119,7 +124,19 @@ struct MovieTicketFrontView: View {
                                     .lineLimit(1)
                             }
 
-                            if !payload.originalTitle.isEmpty {
+                            if isCompact {
+                                // Show glanceable date, time & hall right beneath the title inside the exposed 84pt strip
+                                HStack(spacing: 4) {
+                                    Text("\(payload.formattedDate) \(payload.formattedTime)")
+                                        .font(.system(size: 9.5, weight: .semibold, design: .monospaced))
+                                    Text("·")
+                                    Text(payload.hallName)
+                                        .font(.system(size: 9.5, weight: .medium))
+                                }
+                                .foregroundStyle(palette.muted)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.75)
+                            } else if !payload.originalTitle.isEmpty {
                                 Text("\(payload.originalTitle.uppercased()) · \(payload.formatLabel)")
                                     .font(.system(size: 8, weight: .medium, design: .monospaced))
                                     .foregroundStyle(palette.muted)
@@ -133,7 +150,7 @@ struct MovieTicketFrontView: View {
                             }
                         }
 
-                        Spacer(minLength: isCompact ? 10 : 6)
+                        Spacer(minLength: isCompact ? 34 : 6)
 
                         // Row 3: Dark-Theater High-Legibility Logistics Grid (Hall / Seat / Time)
                         HStack(alignment: .bottom, spacing: 8) {
@@ -298,6 +315,12 @@ struct MovieTicketFrontView: View {
                                 .foregroundStyle(palette.ink)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.65)
+                            if isCompact {
+                                Text(payload.formattedTime)
+                                    .font(.system(size: 8.5, weight: .bold, design: .monospaced))
+                                    .foregroundStyle(palette.accent)
+                                    .padding(.top, 1)
+                            }
                         }
 
                         Spacer(minLength: 4)

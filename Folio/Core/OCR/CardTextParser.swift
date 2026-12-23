@@ -465,29 +465,45 @@ enum CardTextParser {
             return [lines]
         }
 
-        // For each showtime anchor, find the start line of its card (look up to 4 lines back for cinema header or "电影票 <Title>")
+        // For each showtime anchor, walk backwards up to 8 lines (without crossing the previous card's footer)
+        // to find the true start of this card (cinema header line, or badge/title line if cinema header was cropped).
         var cardStarts: [Int] = []
         for (anchorPos, dateIdx) in dateAnchorIndices.enumerated() {
             let lowerBound = anchorPos == 0 ? 0 : (dateAnchorIndices[anchorPos - 1] + 1)
-            let searchStart = max(lowerBound, dateIdx - 4)
-            var startIdx = dateIdx
+            let searchStart = max(lowerBound, dateIdx - 8)
+            var startIdx = max(lowerBound, dateIdx - 1)
+            var foundCinema = false
 
-            for i in stride(from: dateIdx - 1, through: searchStart, by: -1) {
-                let line = lines[i]
-                if isCinemaHeaderLine(line) {
-                    startIdx = i
-                    break
-                }
-                if isMovieBadgeTitleLine(line) {
-                    startIdx = i
-                    // Keep looking 1 line higher in case cinema header sits right above it
-                    if i - 1 >= searchStart && isCinemaHeaderLine(lines[i - 1]) {
-                        startIdx = i - 1
+            if dateIdx > searchStart {
+                for i in stride(from: dateIdx - 1, through: searchStart, by: -1) {
+                    let line = lines[i]
+
+                    // Stop walking back if we hit the previous card's footer or top page banner
+                    if line.contains("评价影片")
+                        || line.contains("实付款")
+                        || line.contains("电子纪念票")
+                        || line.contains("票根纪念册")
+                        || line == "更多"
+                        || line.hasPrefix("查看")
+                        || line.hasPrefix("去查看") {
                         break
+                    }
+
+                    if isCinemaHeaderLine(line) {
+                        startIdx = i
+                        foundCinema = true
+                        break
+                    }
+
+                    if isMovieBadgeTitleLine(line) || line == "电影票" || line == "已放映" || line == "待放映" {
+                        startIdx = i
                     }
                 }
             }
 
+            if !foundCinema, let prev = cardStarts.last, startIdx <= prev {
+                startIdx = max(lowerBound, dateIdx - 1)
+            }
             if let prev = cardStarts.last, startIdx <= prev {
                 startIdx = dateIdx
             }
@@ -591,7 +607,10 @@ enum CardTextParser {
                 draft.detectedFields.append("片名")
             }
         }
-        // Priority D: Anchor search between cinema line and showtime line (avoids top banners & poster taglines)
+        // Priority D: Anchor search BOTTOM-UP from right above the showtime line back to cinema header.
+        // In Damai / Taopiaopiao / Maoyan / Wanda layouts, the movie title always sits immediately above
+        // the showtime line, whereas Live Text poster thumbnail noise ("も貼下生う", "都不会忘记", "电影票")
+        // appears above it.
         else {
             let searchStart = cinemaLineIdx.map { $0 + 1 } ?? 0
             let searchEnd = showtimeLineIdx ?? scopeLines.count
@@ -611,17 +630,26 @@ enum CardTextParser {
                     .replacingOccurrences(of: #"^(?:电影票|热映|点映|重映)\s*"#, with: "", options: .regularExpression)
                     .trimmingCharacters(in: .whitespacesAndNewlines)
                 guard trimmed.count >= 2, trimmed.count <= 34 else { return false }
+                if trimmed == "电影票" { return false }
                 if skipKeywords.contains(where: { trimmed.localizedCaseInsensitiveContains($0) }) { return false }
                 // Exclude poster marketing exclamations like "高分！" / "全家！欢笑！" / "回来了！"
                 if trimmed.contains("！") || trimmed.contains("!") { return false }
                 if firstMatch(in: trimmed, pattern: #"^\d{1,4}[-/\.:年]"#) != nil { return false }
-                if firstMatch(in: trimmed, pattern: #"\d{1,2}\s*排\s*\d{1,2}\s*座"#) != nil { return false }
+                if firstMatch(in: trimmed, pattern: #"(?:\d{1,2}\s*排|排\s*\d{1,2}\s*座)"#) != nil { return false }
                 if firstMatch(in: trimmed, pattern: #"^(?:共\d+张|\d+号厅|[一二三四五六七八九十两]+号厅)"#) != nil { return false }
                 return trimmed.range(of: #"[\u4e00-\u9fa5A-Za-z]"#, options: .regularExpression) != nil
             }
 
-            if let candidate = candidatePool.first(where: isCleanTitleCandidate)
-                ?? scopeLines.first(where: isCleanTitleCandidate) {
+            let matchedCandidate: String?
+            if showtimeLineIdx != nil {
+                matchedCandidate = candidatePool.reversed().first(where: isCleanTitleCandidate)
+                    ?? scopeLines.first(where: isCleanTitleCandidate)
+            } else {
+                matchedCandidate = candidatePool.first(where: isCleanTitleCandidate)
+                    ?? scopeLines.first(where: isCleanTitleCandidate)
+            }
+
+            if let candidate = matchedCandidate {
                 let stripped = candidate
                     .replacingOccurrences(of: #"^(?:电影票|热映|点映|重映)\s*"#, with: "", options: .regularExpression)
                 draft.movieTitle = cleanMovieTitle(stripped)

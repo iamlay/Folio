@@ -10,11 +10,35 @@ import SwiftUI
 /// - Unified Foliot vermilion-crimson commemorative stamp matching Train Ticket postmarks
 /// - Bottom pocket faithfully extending Foliot's Home `FolioFolderPocketCard` geometry & palette
 struct MovieTicketPrinterOverlay: View {
-    let card: FolioCard
-    let payload: MovieTicketPayload
+    let items: [MovieRecordItem]
     let movieCount: Int
     var existingMovieCards: [FolioCard] = []
     var onComplete: () -> Void
+
+    init(
+        items: [MovieRecordItem],
+        movieCount: Int,
+        existingMovieCards: [FolioCard] = [],
+        onComplete: @escaping () -> Void
+    ) {
+        self.items = items
+        self.movieCount = movieCount
+        self.existingMovieCards = existingMovieCards
+        self.onComplete = onComplete
+    }
+
+    init(
+        card: FolioCard,
+        payload: MovieTicketPayload,
+        movieCount: Int,
+        existingMovieCards: [FolioCard] = [],
+        onComplete: @escaping () -> Void
+    ) {
+        self.items = [MovieRecordItem(id: card.id, card: card, payload: payload)]
+        self.movieCount = movieCount
+        self.existingMovieCards = existingMovieCards
+        self.onComplete = onComplete
+    }
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -28,6 +52,9 @@ struct MovieTicketPrinterOverlay: View {
         case archived
     }
 
+    @State private var currentIndex: Int = 0
+    @State private var tuckedQueueCards: [FolioCard] = []
+    @State private var isReplaying = false
     @State private var phase: PrinterPhase = .warmup
     @State private var printStartDate: Date = Date()
     @State private var lastTriggeredStep: Int = -1
@@ -66,9 +93,32 @@ struct MovieTicketPrinterOverlay: View {
         palette.isLight
     }
 
-    /// Up to 2 other movie cards already in the folder to peek alongside the newly printed ticket.
+    private var activeItem: MovieRecordItem {
+        items[min(max(0, currentIndex), max(0, items.count - 1))]
+    }
+
+    private var card: FolioCard {
+        activeItem.card
+    }
+
+    private var payload: MovieTicketPayload {
+        activeItem.payload
+    }
+
+    private var hasNextInQueue: Bool {
+        currentIndex + 1 < items.count
+    }
+
+    /// Up to 2 other movie cards already in the folder (plus tickets already tucked in this print batch).
     private var backgroundPocketCards: [FolioCard] {
-        Array(existingMovieCards.filter { $0.id != card.id }.prefix(2))
+        let pendingIDs = Set(items.dropFirst(currentIndex).map(\.id))
+        let prior = tuckedQueueCards.reversed() + existingMovieCards.filter { !pendingIDs.contains($0.id) }
+        var unique: [FolioCard] = []
+        for item in prior where !unique.contains(where: { $0.id == item.id }) {
+            unique.append(item)
+            if unique.count == 2 { break }
+        }
+        return unique
     }
 
     var body: some View {
@@ -117,6 +167,15 @@ struct MovieTicketPrinterOverlay: View {
                             Text("电影出票机")
                                 .font(.system(size: 15, weight: .bold, design: .rounded))
                                 .foregroundStyle(palette.primaryText)
+                            if items.count > 1 {
+                                Text("\(min(currentIndex + 1, items.count))/\(items.count)")
+                                    .font(.system(size: 11.5, weight: .bold, design: .monospaced))
+                                    .foregroundStyle(palette.accentGold)
+                                    .padding(.horizontal, 6.5)
+                                    .padding(.vertical, 2)
+                                    .background(palette.accentGold.opacity(isLight ? 0.14 : 0.18), in: Capsule())
+                                    .contentTransition(.numericText())
+                            }
                         }
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
@@ -154,7 +213,11 @@ struct MovieTicketPrinterOverlay: View {
                                 Image(systemName: "checkmark.seal.fill")
                                     .font(.system(size: 13, weight: .semibold))
                                     .foregroundStyle(palette.accentMint)
-                                Text("这张电影票已收好")
+                                Text(
+                                    items.count > 1
+                                        ? L10n.fmt("共 %lld 张电影票已全部收好", items.count)
+                                        : L10n.tr("这张电影票已收好")
+                                )
                                     .font(.system(size: 15, weight: .bold, design: .rounded))
                                     .foregroundStyle(palette.primaryText)
                             }
@@ -303,10 +366,17 @@ struct MovieTicketPrinterOverlay: View {
                             HStack(spacing: 6) {
                                 Image(systemName: "arrow.down.to.line.compact")
                                     .font(.system(size: 11, weight: .semibold))
-                                Text("向下拖拽撕取票根，或轻按右侧「收票」键")
+                                Text(
+                                    hasNextInQueue
+                                        ? L10n.fmt("下拉撕票或点「收票」，随后继续打印第 %lld/%lld 张", currentIndex + 2, items.count)
+                                        : L10n.tr("向下拖拽撕取票根，或轻按右侧「收票」键")
+                                )
                                     .font(.system(size: 12, weight: .medium))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
                             }
                             .foregroundStyle(palette.secondaryText)
+                            .padding(.horizontal, 16)
                             .transition(.opacity)
                         } else if phase == .archived {
                             Button {
@@ -332,7 +402,10 @@ struct MovieTicketPrinterOverlay: View {
             .opacity(overlayOpacity)
         }
         .onAppear {
-            displayedCount = max(0, movieCount - 1)
+            currentIndex = 0
+            tuckedQueueCards = []
+            isReplaying = false
+            displayedCount = max(0, movieCount - items.count)
             startPrintCeremony()
         }
         .onDisappear {
@@ -882,6 +955,14 @@ struct MovieTicketPrinterOverlay: View {
 
     private func replayCeremony() {
         sequenceTask?.cancel()
+        isReplaying = true
+        currentIndex = 0
+        tuckedQueueCards = []
+        resetPerTicketAnimationState()
+        runPrintSequence()
+    }
+
+    private func resetPerTicketAnimationState() {
         hasTornTopEdge = false
         stampRevealed = false
         stampScale = 2.0
@@ -892,7 +973,6 @@ struct MovieTicketPrinterOverlay: View {
         tuckProgress = 0
         isTuckedBehindLip = false
         pocketBounce = false
-        runPrintSequence()
     }
 
     private func runPrintSequence() {
@@ -988,16 +1068,40 @@ struct MovieTicketPrinterOverlay: View {
             try? await Task.sleep(for: .milliseconds(420))
             guard !Task.isCancelled else { return }
 
-            displayedCount = max(1, movieCount)
+            if !isReplaying {
+                displayedCount = min(max(1, movieCount), displayedCount + 1)
+            }
             pocketBounce = true
             HapticManager.success()
 
-            try? await Task.sleep(for: .milliseconds(160))
+            try? await Task.sleep(for: .milliseconds(180))
             guard !Task.isCancelled else { return }
             pocketBounce = false
 
-            withAnimation(.easeInOut(duration: 0.25)) {
-                phase = .archived
+            if hasNextInQueue {
+                // Keep the just-tucked ticket visible inside the pocket fan and immediately print the next ticket!
+                if !tuckedQueueCards.contains(where: { $0.id == card.id }) {
+                    tuckedQueueCards.append(card)
+                }
+                try? await Task.sleep(for: .milliseconds(220))
+                guard !Task.isCancelled else { return }
+
+                currentIndex += 1
+                resetPerTicketAnimationState()
+                if reduceMotion {
+                    stampRevealed = true
+                    stampScale = 1.0
+                    stampOpacity = 0.90
+                    showTearBridge = true
+                    phase = .readyToTear
+                } else {
+                    runPrintSequence()
+                }
+            } else {
+                displayedCount = max(1, movieCount)
+                withAnimation(.easeInOut(duration: 0.25)) {
+                    phase = .archived
+                }
             }
         }
     }
