@@ -698,6 +698,17 @@
         }
       }
     },
+    "全部导入 %lld 张" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import All %lld"
+          }
+        }
+      }
+    },
     "全部年份" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1806,6 +1817,17 @@
     "影厅（如 3号激光IMAX厅）" : {
 
     },
+    "影片 %lld" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movie %lld"
+          }
+        }
+      }
+    },
     "影片与影院" : {
       "localizations" : {
         "en" : {
@@ -2582,6 +2604,17 @@
     },
     "标记已核销" : {
 
+    },
+    "检测到 %lld 张电影票，点选切换" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld movie tickets detected — tap to switch"
+          }
+        }
+      }
     },
     "检票口 %@" : {
 

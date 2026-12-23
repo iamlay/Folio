@@ -6,6 +6,7 @@ struct CardEditorSheet: View {
     let existingCard: FolioCard?
     var initialImport: PendingSharedImport? = nil
     var onSave: (FolioCard) -> Void
+    var onBatchSave: (([FolioCard]) -> Void)? = nil
     var onDelete: ((FolioCard) -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
@@ -69,6 +70,8 @@ struct CardEditorSheet: View {
     @State private var ocrIsError = false
     @State private var lastRawOCRText: String = ""
     @State private var showRawOCRText = false
+    @State private var detectedMovieCandidates: [ParsedCardDraft] = []
+    @State private var selectedMovieCandidateIndex: Int = 0
 
     private let regionOptions: [String] = GiftCardCurrencyOption.all.map(\.defaultRegion)
     private let currencyOptions: [GiftCardCurrencyOption] = GiftCardCurrencyOption.all
@@ -122,11 +125,13 @@ struct CardEditorSheet: View {
         initialCategory: CardCategory? = nil,
         initialImport: PendingSharedImport? = nil,
         onSave: @escaping (FolioCard) -> Void,
+        onBatchSave: (([FolioCard]) -> Void)? = nil,
         onDelete: ((FolioCard) -> Void)? = nil
     ) {
         self.existingCard = existingCard
         self.initialImport = initialImport
         self.onSave = onSave
+        self.onBatchSave = onBatchSave
         self.onDelete = onDelete
 
         let cat = existingCard?.category ?? initialCategory ?? .giftCard
@@ -312,6 +317,65 @@ struct CardEditorSheet: View {
                             }
                         }
                         .foregroundStyle(ocrIsError ? Color.orange : Color.green.opacity(0.92))
+                    }
+
+                    if detectedMovieCandidates.count > 1 && category == .movieTicket {
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack {
+                                Text(L10n.fmt("检测到 %lld 张电影票，点选切换", detectedMovieCandidates.count))
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundStyle(.secondary)
+                                Spacer()
+                                if existingCard == nil, onBatchSave != nil {
+                                    Button {
+                                        batchSaveDetectedMovies()
+                                    } label: {
+                                        Text(L10n.fmt("全部导入 %lld 张", detectedMovieCandidates.count))
+                                            .font(.system(size: 11.5, weight: .bold))
+                                            .foregroundStyle(.white)
+                                            .padding(.horizontal, 10)
+                                            .padding(.vertical, 5)
+                                            .background(Color.accentColor, in: Capsule())
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
+
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 8) {
+                                    ForEach(Array(detectedMovieCandidates.enumerated()), id: \.offset) { idx, candidate in
+                                        let isSelected = idx == selectedMovieCandidateIndex
+                                        Button {
+                                            HapticManager.cardTap()
+                                            selectedMovieCandidateIndex = idx
+                                            withAnimation(FolioMotion.deckSpring) {
+                                                applyMovieDraftFields(candidate)
+                                            }
+                                        } label: {
+                                            HStack(spacing: 5) {
+                                                Text(candidate.movieTitle ?? L10n.fmt("影片 %lld", idx + 1))
+                                                    .font(.system(size: 12.5, weight: .semibold))
+                                                    .lineLimit(1)
+                                                if let dt = candidate.showtime {
+                                                    Text(shortMonthDay(dt))
+                                                        .font(.system(size: 10.5, weight: .medium, design: .monospaced))
+                                                        .opacity(0.75)
+                                                }
+                                            }
+                                            .padding(.horizontal, 11)
+                                            .padding(.vertical, 7)
+                                            .background(
+                                                isSelected ? Color.accentColor : Color.primary.opacity(0.08),
+                                                in: Capsule()
+                                            )
+                                            .foregroundStyle(isSelected ? Color.white : Color.primary)
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
+                                }
+                            }
+                        }
+                        .padding(.vertical, 4)
                     }
 
                     if showRawOCRText && !lastRawOCRText.isEmpty {
@@ -920,18 +984,15 @@ struct CardEditorSheet: View {
                 if let name = draft.passengerName { passengerName = name }
 
             case .movieTicket:
-                if let title = draft.movieTitle { movieTitle = title }
-                if let orig = draft.originalTitle { movieOriginalTitle = orig }
-                if let cinema = draft.cinemaName { cinemaName = cinema }
-                if let hall = draft.hallName { hallName = hall }
-                if let seat = draft.movieSeatLabel { movieSeatLabel = seat }
-                if let show = draft.showtime { movieShowtime = show }
-                if let fmt = draft.formatLabel { movieFormatLabel = fmt }
-                if let p = draft.price {
-                    moviePriceText = NSDecimalNumber(decimal: p).stringValue
+                if draft.movieCandidates.count > 1 {
+                    detectedMovieCandidates = draft.movieCandidates
+                    selectedMovieCandidateIndex = 0
+                    applyMovieDraftFields(draft.movieCandidates[0])
+                } else {
+                    detectedMovieCandidates = []
+                    selectedMovieCandidateIndex = 0
+                    applyMovieDraftFields(draft)
                 }
-                if let ch = draft.movieChannel { movieChannel = ch }
-                if let code = draft.ticketCode { movieTicketCode = code }
             }
         }
 
@@ -940,8 +1001,104 @@ struct CardEditorSheet: View {
             ocrStatusMessage = "已读取文字，但未匹配到关键字段，可点「查看原文」手动核对。"
         } else {
             ocrIsError = false
-            ocrStatusMessage = "已自动填入：\(draft.detectedFields.joined(separator: "、"))"
+            if draft.movieCandidates.count > 1 {
+                ocrStatusMessage = "已识别 \(draft.movieCandidates.count) 张电影票（当前：\(draft.movieTitle ?? "第1张")）"
+            } else {
+                ocrStatusMessage = "已自动填入：\(draft.detectedFields.joined(separator: "、"))"
+            }
             HapticManager.success()
         }
+    }
+
+    private func applyMovieDraftFields(_ draft: ParsedCardDraft) {
+        movieTitle = draft.movieTitle ?? ""
+        movieOriginalTitle = draft.originalTitle ?? ""
+        cinemaName = draft.cinemaName ?? ""
+        hallName = draft.hallName ?? ""
+        movieSeatLabel = draft.movieSeatLabel ?? ""
+        if let show = draft.showtime {
+            movieShowtime = show
+        }
+        movieFormatLabel = draft.formatLabel ?? "2D"
+        if let p = draft.price {
+            moviePriceText = NSDecimalNumber(decimal: p).stringValue
+        } else {
+            moviePriceText = ""
+        }
+        if let ch = draft.movieChannel {
+            movieChannel = ch
+        }
+        movieTicketCode = draft.ticketCode ?? ""
+        if let suggestedStatus = draft.suggestedStatus {
+            status = suggestedStatus
+        }
+    }
+
+    private func batchSaveDetectedMovies() {
+        guard !detectedMovieCandidates.isEmpty, let onBatchSave else { return }
+        let themeCycle: [CardTheme] = [.cinemaThermal, .cinemaBoxOfficePink, .cinemaAmber, .cinemaIMAX, .cinemaFestival]
+        let startThemeIdx = themeCycle.firstIndex(of: theme) ?? 0
+
+        let builtCards: [FolioCard] = detectedMovieCandidates.enumerated().map { idx, draft in
+            let title = (draft.movieTitle?.trimmingCharacters(in: .whitespaces).isEmpty == false)
+                ? draft.movieTitle!.trimmingCharacters(in: .whitespaces)
+                : "未命名影片"
+            let cinema = (draft.cinemaName?.trimmingCharacters(in: .whitespaces).isEmpty == false)
+                ? draft.cinemaName!.trimmingCharacters(in: .whitespaces)
+                : "影院名称"
+            let hall = (draft.hallName?.trimmingCharacters(in: .whitespaces).isEmpty == false)
+                ? draft.hallName!.trimmingCharacters(in: .whitespaces)
+                : "1号厅"
+            let seat = (draft.movieSeatLabel?.trimmingCharacters(in: .whitespaces).isEmpty == false)
+                ? draft.movieSeatLabel!.trimmingCharacters(in: .whitespaces)
+                : "--排 --座"
+            let fmt = (draft.formatLabel?.trimmingCharacters(in: .whitespaces).isEmpty == false)
+                ? draft.formatLabel!.trimmingCharacters(in: .whitespaces)
+                : "2D"
+            let showtime = draft.showtime ?? Date()
+            let cardStatus = draft.suggestedStatus ?? status
+            let assignedTheme = themeCycle[(startThemeIdx + idx) % themeCycle.count]
+
+            let payload = MovieTicketPayload(
+                movieTitle: title,
+                originalTitle: draft.originalTitle ?? "",
+                cinemaName: cinema,
+                hallName: hall,
+                seatLabel: seat,
+                showtime: showtime,
+                formatLabel: fmt,
+                price: draft.price ?? 0,
+                currencyCode: "CNY",
+                channel: draft.movieChannel ?? movieChannel,
+                ticketCode: draft.ticketCode ?? "",
+                hasWatchedStamp: cardStatus == .used,
+                isStubTorn: false,
+                rating: 0
+            )
+            return FolioCard(
+                id: UUID(),
+                category: .movieTicket,
+                title: title,
+                subtitle: "\(cinema) · \(payload.primaryFormatBadge)",
+                status: cardStatus,
+                theme: assignedTheme,
+                issuedDate: showtime,
+                redeemedDate: cardStatus == .used ? showtime : nil,
+                isFavorite: false,
+                notes: "",
+                payload: .movieTicket(payload)
+            )
+        }
+
+        HapticManager.success()
+        onBatchSave(builtCards)
+        dismiss()
+    }
+
+    private func shortMonthDay(_ date: Date) -> String {
+        let cal = Calendar.current
+        let m = cal.component(.month, from: date)
+        let d = cal.component(.day, from: date)
+        return String(format: "%02d-%02d", m, d)
     }
 }

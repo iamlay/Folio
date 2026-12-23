@@ -462,6 +462,16 @@ struct DeckView: View {
                         onCreateCard(newCard)
                     }
                     triggerPrinterIfMovieTicket(newCard)
+                },
+                onBatchSave: { newCards in
+                    withAnimation(FolioMotion.deckSpring) {
+                        for item in newCards.reversed() {
+                            onCreateCard(item)
+                        }
+                    }
+                    if let first = newCards.first {
+                        triggerPrinterIfMovieTicket(first)
+                    }
                 }
             )
         }
@@ -473,6 +483,16 @@ struct DeckView: View {
                         onCreateCard(newCard)
                     }
                     triggerPrinterIfMovieTicket(newCard)
+                },
+                onBatchSave: { newCards in
+                    withAnimation(FolioMotion.deckSpring) {
+                        for item in newCards.reversed() {
+                            onCreateCard(item)
+                        }
+                    }
+                    if let first = newCards.first {
+                        triggerPrinterIfMovieTicket(first)
+                    }
                 }
             )
         }

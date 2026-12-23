@@ -94,11 +94,10 @@ enum FolioOCRService {
             }
             if let bottomTile = cgImage.cropping(to: CGRect(x: 0, y: bottomStart, width: width, height: bottomHeight)) {
                 let bottomLines = (try? recognizeSingleTile(on: bottomTile, orientation: .up)) ?? []
-                // Deduplicate overlap lines while preserving order
-                let existing = Set(combinedLines)
-                for line in bottomLines where !existing.contains(line) {
-                    combinedLines.append(line)
-                }
+                // Deduplicate ONLY the seam overlap between the tail of topTile and the head of bottomTile
+                // so repeated lines across different order cards (e.g. same cinema name) are preserved.
+                let dedupedTail = mergeTileOverlap(topLines: combinedLines, bottomLines: bottomLines)
+                combinedLines = dedupedTail
             }
 
             let joined = combinedLines.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
@@ -164,6 +163,37 @@ enum FolioOCRService {
                 .map(\.text)
                 .joined(separator: " ")
         }
+    }
+
+    /// Merges two overlapping vertical OCR tiles by matching only the seam overlap
+    /// near the bottom of `topLines` and the top of `bottomLines`, preserving repeated
+    /// headers (such as the same cinema name appearing on multiple order cards).
+    private static func mergeTileOverlap(topLines: [String], bottomLines: [String]) -> [String] {
+        guard !topLines.isEmpty, !bottomLines.isEmpty else {
+            return topLines + bottomLines
+        }
+
+        // Look for the longest suffix/prefix match within the ~12% overlap zone (at most 8 lines)
+        let maxOverlap = min(8, min(topLines.count, bottomLines.count))
+        for k in stride(from: maxOverlap, through: 1, by: -1) {
+            let topSuffix = Array(topLines.suffix(k))
+            let bottomPrefix = Array(bottomLines.prefix(k))
+            if topSuffix == bottomPrefix {
+                return topLines + Array(bottomLines.dropFirst(k))
+            }
+        }
+
+        // Fuzzy seam fallback: drop leading lines of bottomTile that appear in the last 4 lines of topTile
+        let tailWindow = Set(topLines.suffix(4))
+        var dropCount = 0
+        for line in bottomLines.prefix(4) {
+            if tailWindow.contains(line) {
+                dropCount += 1
+            } else {
+                break
+            }
+        }
+        return topLines + Array(bottomLines.dropFirst(dropCount))
     }
 
     private static func detectTicketBarcodes(

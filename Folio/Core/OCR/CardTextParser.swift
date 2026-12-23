@@ -4,6 +4,7 @@ struct ParsedCardDraft {
     var suggestedCategory: CardCategory
     var detectedFields: [String]
     var rawText: String
+    var suggestedStatus: CardStatus? = nil
 
     // Gift card candidates
     var redeemCode: String?
@@ -36,6 +37,10 @@ struct ParsedCardDraft {
     var formatLabel: String?
     var movieChannel: String?
     var ticketCode: String?
+
+    /// When a screenshot contains a list of multiple movie ticket orders (e.g. Damai / Taopiaopiao order list),
+    /// each parsed order is stored here so the user can switch or batch-import them cleanly.
+    var movieCandidates: [ParsedCardDraft] = []
 }
 
 enum CardTextParser {
@@ -70,6 +75,9 @@ enum CardTextParser {
             || normalized.contains("电影院")
             || normalized.contains("淘票票")
             || normalized.contains("猫眼")
+            || normalized.contains("大麦")
+            || normalized.contains("已放映")
+            || normalized.contains("待放映")
             || normalized.contains("取票码")
             || normalized.contains("取票验证")
             || normalized.contains("影厅")
@@ -81,7 +89,7 @@ enum CardTextParser {
             || normalized.contains("杜比全景声")
             || normalized.localizedCaseInsensitiveContains("CINEMA")
             || firstMatch(in: normalized, pattern: #"\d{1,2}\s*排\s*\d{1,2}\s*座"#) != nil
-            || firstMatch(in: normalized, pattern: #"\d{1,2}\s*号?[^\n]{0,8}厅"#) != nil
+            || firstMatch(in: normalized, pattern: #"(?:\d{1,2}|[一二三四五六七八九十两]{1,3})\s*号?[^\n]{0,8}厅"#) != nil
 
         let isLikelyGiftCard = normalized.localizedCaseInsensitiveContains("Gift Card")
             || normalized.contains("礼品卡")
@@ -399,69 +407,229 @@ enum CardTextParser {
     }
 
     private static func parseMovieTicket(_ text: String, rawText: String) -> ParsedCardDraft {
-        var draft = ParsedCardDraft(suggestedCategory: .movieTicket, detectedFields: [], rawText: rawText)
-        let lines = text
+        let allLines = text
             .components(separatedBy: .newlines)
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
 
-        // Strip trailing promotional / concession banners
+        // Detect global channel hint from page-level banners (e.g. "大麦票根纪念册" / "淘票票")
+        let globalChannel = detectMovieChannel(in: text)
+
+        // Split multi-order list screenshots (Damai / Taopiaopiao / Maoyan "我的电影票") into clean per-order blocks
+        let blocks = splitMovieOrderBlocks(from: allLines)
+        if blocks.count >= 2 {
+            var candidates: [ParsedCardDraft] = []
+            var lastKnownCinema: String? = nil
+
+            for block in blocks {
+                var item = parseSingleMovieBlock(
+                    lines: block,
+                    rawText: block.joined(separator: "\n"),
+                    fallbackChannel: globalChannel
+                )
+                if let cinema = item.cinemaName {
+                    lastKnownCinema = cinema
+                } else if let inherited = lastKnownCinema {
+                    item.cinemaName = inherited
+                    if !item.detectedFields.contains("影院") {
+                        item.detectedFields.append("影院")
+                    }
+                }
+                if item.movieTitle != nil || item.showtime != nil {
+                    candidates.append(item)
+                }
+            }
+
+            if var primary = candidates.first {
+                primary.rawText = rawText
+                primary.movieCandidates = candidates
+                return primary
+            }
+        }
+
+        var single = parseSingleMovieBlock(lines: allLines, rawText: rawText, fallbackChannel: globalChannel)
+        if single.movieTitle != nil || single.cinemaName != nil {
+            single.movieCandidates = [single]
+        }
+        return single
+    }
+
+    /// Splits a multi-order list screenshot (like Damai / Taopiaopiao / Maoyan ticket lists) into individual card blocks.
+    private static func splitMovieOrderBlocks(from lines: [String]) -> [[String]] {
+        // Locate showtime anchor indices (YYYY-MM-DD HH:MM / YYYY年MM月DD日 HH:MM)
+        let dateAnchorIndices: [Int] = lines.indices.filter { idx in
+            firstMatch(in: lines[idx], pattern: #"20\d{2}[年\-/\.]\d{1,2}[月\-/\.]\d{1,2}日?\s*\d{1,2}:\d{2}"#) != nil
+        }
+
+        guard dateAnchorIndices.count >= 2 else {
+            return [lines]
+        }
+
+        // For each showtime anchor, find the start line of its card (look up to 4 lines back for cinema header or "电影票 <Title>")
+        var cardStarts: [Int] = []
+        for (anchorPos, dateIdx) in dateAnchorIndices.enumerated() {
+            let lowerBound = anchorPos == 0 ? 0 : (dateAnchorIndices[anchorPos - 1] + 1)
+            let searchStart = max(lowerBound, dateIdx - 4)
+            var startIdx = dateIdx
+
+            for i in stride(from: dateIdx - 1, through: searchStart, by: -1) {
+                let line = lines[i]
+                if isCinemaHeaderLine(line) {
+                    startIdx = i
+                    break
+                }
+                if isMovieBadgeTitleLine(line) {
+                    startIdx = i
+                    // Keep looking 1 line higher in case cinema header sits right above it
+                    if i - 1 >= searchStart && isCinemaHeaderLine(lines[i - 1]) {
+                        startIdx = i - 1
+                        break
+                    }
+                }
+            }
+
+            if let prev = cardStarts.last, startIdx <= prev {
+                startIdx = dateIdx
+            }
+            cardStarts.append(startIdx)
+        }
+
+        var blocks: [[String]] = []
+        for idx in 0..<cardStarts.count {
+            let start = cardStarts[idx]
+            let end = (idx + 1 < cardStarts.count) ? cardStarts[idx + 1] : lines.count
+            if start < end {
+                blocks.append(Array(lines[start..<end]))
+            }
+        }
+        return blocks
+    }
+
+    private static func isCinemaHeaderLine(_ line: String) -> Bool {
+        guard !line.contains("影院直出"),
+              !line.contains("自助取票"),
+              !line.contains("更多影院服务") else {
+            return false
+        }
+        return line.contains("影城")
+            || line.contains("影院")
+            || line.contains("电影院")
+            || line.localizedCaseInsensitiveContains("CINEMA")
+    }
+
+    private static func isMovieBadgeTitleLine(_ line: String) -> Bool {
+        let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed.hasPrefix("电影票") else { return false }
+        let rest = trimmed.dropFirst("电影票".count).trimmingCharacters(in: .whitespacesAndNewlines)
+        return rest.count >= 2 && rest.count <= 34
+    }
+
+    private static func parseSingleMovieBlock(
+        lines: [String],
+        rawText: String,
+        fallbackChannel: String?
+    ) -> ParsedCardDraft {
+        var draft = ParsedCardDraft(suggestedCategory: .movieTicket, detectedFields: [], rawText: rawText)
+
+        // Strip trailing promotional / concession banners (single-ticket order detail screenshots)
         let adCutoff = lines.firstIndex(where: {
             $0.contains("爆米花") || $0.contains("观影小食") || $0.contains("退改签须知") || $0.contains("更多影院服务")
         }) ?? lines.count
         let scopeLines = Array(lines.prefix(adCutoff))
         let scopedText = scopeLines.joined(separator: "\n")
 
+        // 0. Status hint (e.g. 已放映 / 已观影 / 已检票)
+        if scopedText.contains("已放映") || scopedText.contains("已观影") || scopedText.contains("已检票") {
+            draft.suggestedStatus = .used
+        }
+
         // 1. Cinema Name
-        if let cinemaLine = scopeLines.first(where: { line in
-            (line.contains("影城") || line.contains("影院") || line.contains("电影院") || line.localizedCaseInsensitiveContains("CINEMA"))
-                && !line.contains("影院直出")
-                && !line.contains("自助取票")
-        }) {
-            var cleanedCinema = cinemaLine
-            if let matched = firstMatch(
-                in: cinemaLine,
-                pattern: #"([\u4e00-\u9fa5A-Za-z0-9·\s]{2,22}(?:影城|影院|电影院|CINEMA)(?:\s*[\(（·\-][^\n\)）]{1,16}[\)）]?)?)"#,
-                group: 1
-            ) {
-                cleanedCinema = matched
-            }
-            cleanedCinema = cleanedCinema
-                .replacingOccurrences(of: #"^(?:【[^】]+】|影院[: ]*)"#, with: "", options: .regularExpression)
-                .trimmingCharacters(in: .whitespacesAndNewlines)
+        var cinemaLineIdx: Int? = nil
+        if let idx = scopeLines.firstIndex(where: { isCinemaHeaderLine($0) }) {
+            cinemaLineIdx = idx
+            let cinemaLine = scopeLines[idx]
+            let cleanedCinema = cleanCinemaName(cinemaLine)
             if !cleanedCinema.isEmpty {
                 draft.cinemaName = cleanedCinema
                 draft.detectedFields.append("影院")
             }
         }
 
-        // 2. Movie Title (prefer 《...》, then explicit 影片: label, then prominent title line)
+        // 2. Showtime (extract early so we can anchor Movie Title above it)
+        let showtimeLineIdx = scopeLines.firstIndex(where: {
+            firstMatch(in: $0, pattern: #"20\d{2}[年\-/\.]\d{1,2}[月\-/\.]\d{1,2}日?\s*\d{1,2}:\d{2}"#) != nil
+                || firstMatch(in: $0, pattern: #"\d{1,2}月\d{1,2}日\s*\d{1,2}:\d{2}"#) != nil
+        })
+
+        if let dt = parseDepartureDate(from: scopedText) {
+            draft.showtime = dt
+            draft.detectedFields.append("放映时间")
+        } else if let splitDt = parseMovieSplitDateTime(from: scopedText) {
+            draft.showtime = splitDt
+            draft.detectedFields.append("放映时间")
+        }
+
+        // 3. Movie Title
+        // Priority A: Explicit 《...》
         if let quotedTitle = firstMatch(in: scopedText, pattern: #"《([^》\n]{1,36})》"#, group: 1) {
             draft.movieTitle = cleanMovieTitle(quotedTitle)
             draft.detectedFields.append("片名")
-        } else if let labeledTitle = firstMatch(in: scopedText, pattern: #"(?:影片|片名|电影)[: ]*([^\n]{1,36})"#, group: 1) {
+        }
+        // Priority B: Explicit 影片:/片名: label (never eat the "票" in "电影票 功夫女足")
+        else if let labeledTitle = firstMatch(in: scopedText, pattern: #"(?:影片|片名|电影(?!票))[ \t]*:[ \t]*([^\n]{1,36})"#, group: 1) {
             draft.movieTitle = cleanMovieTitle(labeledTitle)
             draft.detectedFields.append("片名")
-        } else {
+        }
+        // Priority C: Order list thumbnail badge row ("电影票 功夫女足" / "电影票 飞驰人生3")
+        else if let badgeLine = scopeLines.first(where: { isMovieBadgeTitleLine($0) }) {
+            let stripped = badgeLine
+                .replacingOccurrences(of: #"^电影票\s*"#, with: "", options: .regularExpression)
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            let cleaned = cleanMovieTitle(stripped)
+            if !cleaned.isEmpty {
+                draft.movieTitle = cleaned
+                draft.detectedFields.append("片名")
+            }
+        }
+        // Priority D: Anchor search between cinema line and showtime line (avoids top banners & poster taglines)
+        else {
+            let searchStart = cinemaLineIdx.map { $0 + 1 } ?? 0
+            let searchEnd = showtimeLineIdx ?? scopeLines.count
+            let candidatePool = (searchStart < searchEnd)
+                ? Array(scopeLines[searchStart..<searchEnd])
+                : scopeLines
+
             let skipKeywords = [
-                "订单", "淘票票", "猫眼", "万达电影", "影城", "影院", "电影院", "取票",
-                "票价", "实付", "服务费", "座位", "影厅", "开场", "时间", "扫码", "序列号",
-                "网售", "影票联", "副券", "NO.", "退票", "改签"
+                "订单", "淘票票", "猫眼", "万达电影", "大麦", "纪念册", "电子纪念票", "去查看", "查看",
+                "评价影片", "恭喜你", "影城", "影院", "电影院", "取票", "票价", "实付", "服务费",
+                "座位", "影厅", "开场", "时间", "扫码", "序列号", "网售", "影票联", "副券",
+                "NO.", "退票", "改签", "已放映", "待放映", "更多", "停车", "票根"
             ]
-            if let candidate = scopeLines.first(where: { line in
-                let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+
+            func isCleanTitleCandidate(_ line: String) -> Bool {
+                let trimmed = line
+                    .replacingOccurrences(of: #"^(?:电影票|热映|点映|重映)\s*"#, with: "", options: .regularExpression)
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
                 guard trimmed.count >= 2, trimmed.count <= 34 else { return false }
                 if skipKeywords.contains(where: { trimmed.localizedCaseInsensitiveContains($0) }) { return false }
-                if firstMatch(in: trimmed, pattern: #"^\d{2,4}[-/\.:年]"#) != nil { return false }
+                // Exclude poster marketing exclamations like "高分！" / "全家！欢笑！" / "回来了！"
+                if trimmed.contains("！") || trimmed.contains("!") { return false }
+                if firstMatch(in: trimmed, pattern: #"^\d{1,4}[-/\.:年]"#) != nil { return false }
                 if firstMatch(in: trimmed, pattern: #"\d{1,2}\s*排\s*\d{1,2}\s*座"#) != nil { return false }
+                if firstMatch(in: trimmed, pattern: #"^(?:共\d+张|\d+号厅|[一二三四五六七八九十两]+号厅)"#) != nil { return false }
                 return trimmed.range(of: #"[\u4e00-\u9fa5A-Za-z]"#, options: .regularExpression) != nil
-            }) {
-                draft.movieTitle = cleanMovieTitle(candidate)
+            }
+
+            if let candidate = candidatePool.first(where: isCleanTitleCandidate)
+                ?? scopeLines.first(where: isCleanTitleCandidate) {
+                let stripped = candidate
+                    .replacingOccurrences(of: #"^(?:电影票|热映|点映|重映)\s*"#, with: "", options: .regularExpression)
+                draft.movieTitle = cleanMovieTitle(stripped)
                 draft.detectedFields.append("片名")
             }
         }
 
-        // 3. Format & Language Label
+        // 4. Format & Language Label
         var formatParts: [String] = []
         let techTags: [(pattern: String, label: String)] = [
             (#"IMAX\s*3D"#, "IMAX 3D"),
@@ -494,57 +662,32 @@ enum CardTextParser {
             draft.detectedFields.append("制式")
         }
 
-        // 4. Hall Name (e.g. "3号激光IMAX厅", "6号杜比全景声厅", "1号学术报告厅", "5厅")
+        // 5. Hall Name (supports both Arabic digits "3号激光IMAX厅" AND Chinese numerals "五号厅"/"六号厅"/"三号厅")
+        // Uses horizontal space [ \t]* and negative lookbehind (?<![:\d]) so HH:MM times never bleed across newlines.
         if let hall = firstMatch(
             in: scopedText,
-            pattern: #"((?:\d{1,2}\s*号?|[A-Z]\s*号?)[^\s,，。：:\n]{0,12}(?:激光|IMAX|CINITY|杜比|全景声|巨幕|VIP|学术报告|特效)?厅)"#,
+            pattern: #"((?:(?<![:\d])\d{1,2}[ \t]*号?|[一二三四五六七八九十两]{1,3}[ \t]*号?|[A-Z][ \t]*号?)[^\s,，。：:\n\(（\)）]{0,12}(?:激光|IMAX|CINITY|杜比|全景声|巨幕|VIP|学术报告|特效)?厅)"#,
             group: 1
         ) {
             draft.hallName = hall.replacingOccurrences(of: " ", with: "")
             draft.detectedFields.append("影厅")
-        } else if let hallByLabel = firstMatch(in: scopedText, pattern: #"影厅[: ]*([^\s\n]{2,16})"#, group: 1) {
+        } else if let hallByLabel = firstMatch(in: scopedText, pattern: #"影厅[ \t]*:[ \t]*([^\s\n\(（]{2,16})"#, group: 1) {
             draft.hallName = hallByLabel
             draft.detectedFields.append("影厅")
         }
 
-        // 5. Seat Label (supports Chinese "7排12座" / multi-seat and English "Row E Seat 12" / "F12")
-        if let seatRegex = try? NSRegularExpression(pattern: #"(\d{1,2})\s*排\s*(\d{1,2})\s*座"#) {
-            let matches = seatRegex.matches(in: scopedText, range: NSRange(scopedText.startIndex..., in: scopedText))
-            var formattedSeats: [String] = []
-            for m in matches.prefix(2) {
-                if let r1 = Range(m.range(at: 1), in: scopedText),
-                   let r2 = Range(m.range(at: 2), in: scopedText),
-                   let row = Int(scopedText[r1]),
-                   let col = Int(scopedText[r2]) {
-                    let item = String(format: "%02d排 %02d座", row, col)
-                    if !formattedSeats.contains(item) {
-                        formattedSeats.append(item)
-                    }
-                }
-            }
-            if !formattedSeats.isEmpty {
-                draft.movieSeatLabel = formattedSeats.joined(separator: " / ")
-                draft.detectedFields.append("座位")
-            }
-        }
-        if draft.movieSeatLabel == nil {
-            if let enSeat = firstMatch(in: scopedText, pattern: #"(?:ROW\s*([A-Z])\s*SEAT\s*(\d{1,2})|SEAT[: ]*([A-Z]\d{1,2}))"#) {
-                draft.movieSeatLabel = enSeat.uppercased()
-                draft.detectedFields.append("座位")
-            }
+        // 6. Seat Label (handles single/multi seats + wrapped lines like "5排06\n座5排07座" and "7\n...排7座")
+        let extractedSeats = extractMovieSeats(from: scopeLines)
+        if !extractedSeats.isEmpty {
+            draft.movieSeatLabel = extractedSeats.joined(separator: " / ")
+            draft.detectedFields.append("座位")
+        } else if let enSeat = firstMatch(in: scopedText, pattern: #"(?:ROW\s*([A-Z])\s*SEAT\s*(\d{1,2})|SEAT[: ]*([A-Z]\d{1,2}))"#) {
+            draft.movieSeatLabel = enSeat.uppercased()
+            draft.detectedFields.append("座位")
         }
 
-        // 6. Showtime
-        if let dt = parseDepartureDate(from: scopedText) {
-            draft.showtime = dt
-            draft.detectedFields.append("放映时间")
-        } else if let splitDt = parseMovieSplitDateTime(from: scopedText) {
-            draft.showtime = splitDt
-            draft.detectedFields.append("放映时间")
-        }
-
-        // 7. Price (avoid service fee or coupon amounts)
-        if let priceStr = firstMatch(in: scopedText, pattern: #"(?:实付|票价|总价|合计)[: ]*¥?\s*(\d+(?:\.\d{1,2})?)"#, group: 1)
+        // 7. Price (handles 实付款¥125.6, 实付¥54.9, 票价: ¥68.00, etc.)
+        if let priceStr = firstMatch(in: scopedText, pattern: #"(?:实付款|实付|票价|总价|合计)[: ]*¥?\s*(\d+(?:\.\d{1,2})?)"#, group: 1)
             ?? firstMatch(in: scopedText, pattern: #"¥\s*(\d+(?:\.\d{1,2})?)"#, group: 1)
             ?? firstMatch(in: scopedText, pattern: #"(\d+(?:\.\d{1,2})?)\s*元"#, group: 1),
            let dec = Decimal(string: priceStr) {
@@ -553,14 +696,13 @@ enum CardTextParser {
         }
 
         // 8. Purchase Channel
-        let knownMovieChannels = ["淘票票", "猫眼电影", "猫眼", "万达电影", "抖音", "微信电影", "CGV", "UME", "英皇"]
-        if let channel = knownMovieChannels.first(where: { scopedText.localizedCaseInsensitiveContains($0) }) {
+        if let channel = detectMovieChannel(in: scopedText) ?? fallbackChannel {
             draft.movieChannel = channel
             draft.detectedFields.append("渠道")
         }
 
         // 9. Ticket Code / Barcode
-        if let code = firstMatch(in: text, pattern: #"(?:取票条码|取票码|取票验证码|验证码|序列号|票号|电影票号)[: ]*([A-Z0-9][A-Z0-9\s\-]{5,24})"#, group: 1) {
+        if let code = firstMatch(in: scopedText, pattern: #"(?:取票条码|取票码|取票验证码|验证码|序列号|票号|电影票号)[: ]*([A-Z0-9][A-Z0-9\s\-]{5,24})"#, group: 1) {
             let cleaned = code
                 .trimmingCharacters(in: .whitespacesAndNewlines)
                 .replacingOccurrences(of: #"[^A-Z0-9 ]"#, with: "", options: .regularExpression)
@@ -572,6 +714,80 @@ enum CardTextParser {
         }
 
         return draft
+    }
+
+    private static func detectMovieChannel(in text: String) -> String? {
+        let knownMovieChannels = ["大麦", "淘票票", "猫眼电影", "猫眼", "万达电影", "抖音", "微信电影", "CGV", "UME", "英皇"]
+        return knownMovieChannels.first(where: { text.localizedCaseInsensitiveContains($0) })
+    }
+
+    private static func cleanCinemaName(_ rawLine: String) -> String {
+        var line = rawLine
+            .replacingOccurrences(of: "＞", with: ">")
+            .replacingOccurrences(of: "〉", with: ">")
+            .replacingOccurrences(of: #"^(?:【[^】]+】|影院[: ]*)"#, with: "", options: .regularExpression)
+            .replacingOccurrences(of: #"\s*(?:>|已放映|待放映|待观影|已退票|已完成).*$"#, with: "", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+
+        if let matched = firstMatch(
+            in: line,
+            pattern: #"([\u4e00-\u9fa5A-Za-z0-9·\s]{2,22}(?:影城|影院|电影院|CINEMA)(?:\s*[\(（·\-][^\n\)）]{1,16}[\)）]?)?)"#,
+            group: 1
+        ) {
+            line = matched.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        return line
+    }
+
+    /// Extracts all Chinese cinema seats (`05排06座`) while reconstructing line-wrapped patterns:
+    /// - `"5排06"` followed by `"座5排07座5排08座"`
+    /// - `"三号厅（...）7"` followed by `"... 排7座"` (where poster OCR text appears at the start of the next line)
+    private static func extractMovieSeats(from lines: [String]) -> [String] {
+        var normalizedLines = lines
+
+        // Bridge wrapped seats across adjacent lines
+        for idx in 0..<max(0, normalizedLines.count - 1) {
+            let current = normalizedLines[idx]
+            let next = normalizedLines[idx + 1]
+
+            // Case 1: current ends with "5排06" and next starts with "座"
+            if firstMatch(in: current, pattern: #"\d{1,2}\s*排\s*\d{1,2}$"#) != nil,
+               next.hasPrefix("座") {
+                normalizedLines[idx] = current + "座"
+                normalizedLines[idx + 1] = String(next.dropFirst())
+            }
+            // Case 2: current ends with trailing row number ("...）7") and next contains orphaned "排7座" (no digit before 排)
+            else if firstMatch(in: current, pattern: #"(?<!\d)\d{1,2}$"#) != nil,
+                    let orphanSeat = firstMatch(in: next, pattern: #"(?<!\d)排\s*(\d{1,2})\s*座"#, group: 1) {
+                normalizedLines[idx] = current + "排\(orphanSeat)座"
+                normalizedLines[idx + 1] = next.replacingOccurrences(
+                    of: #"(?<!\d)排\s*\d{1,2}\s*座"#,
+                    with: "",
+                    options: .regularExpression
+                )
+            }
+        }
+
+        let joined = normalizedLines.joined(separator: " ")
+        guard let seatRegex = try? NSRegularExpression(pattern: #"(\d{1,2})\s*排\s*(\d{1,2})\s*座"#) else {
+            return []
+        }
+
+        var results: [String] = []
+        let matches = seatRegex.matches(in: joined, range: NSRange(joined.startIndex..., in: joined))
+        for m in matches.prefix(4) {
+            if let r1 = Range(m.range(at: 1), in: joined),
+               let r2 = Range(m.range(at: 2), in: joined),
+               let row = Int(joined[r1]),
+               let col = Int(joined[r2]),
+               row > 0, row <= 40, col > 0, col <= 60 {
+                let formatted = String(format: "%02d排%02d座", row, col)
+                if !results.contains(formatted) {
+                    results.append(formatted)
+                }
+            }
+        }
+        return results
     }
 
     private static func cleanMovieTitle(_ raw: String) -> String {
