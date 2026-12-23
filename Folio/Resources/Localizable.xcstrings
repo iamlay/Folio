@@ -236,6 +236,56 @@
         }
       }
     },
+    "%lld场": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld家": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld年": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld站": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
     "04车 06F号 · ¥553": {},
     "09:00 开 · 二等座": {},
     "1:1 打印": {
@@ -287,6 +337,26 @@
     },
     "BeiJingNan": {},
     "CINEMA": {},
+    "CINITY / 杜比": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CINITY / Dolby"
+          }
+        }
+      }
+    },
+    "D/C 动车": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D/C EMU"
+          }
+        }
+      }
+    },
     "Departure": {},
     "FOLIOT": {},
     "FOLIOT ARCHIVE": {},
@@ -330,6 +400,16 @@
     "Foliot · 电子票卡与数字藏品夹": {},
     "Foliot 中生成的火车票卡面、邮戳与打印版 PDF 仅作个人旅行纪念收藏使用，不具备官方乘车、检票或财务报销凭证效力。": {},
     "Foliot 是一款本地优先的数字票卡收纳工具，无需注册账号，不集成任何第三方统计、广告或追踪 SDK，也不会将您的礼品卡兑换码、乘车信息或图片上传至开发者服务器。": {},
+    "G 高铁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "G High-Speed"
+          }
+        }
+      }
+    },
     "G21次": {},
     "Gift Card": {},
     "Gift Card · %@": {
@@ -343,6 +423,16 @@
       }
     },
     "HALL 影厅": {},
+    "IMAX %lld%% · 特效 %lld%% · 常规 %lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IMAX %1$lld%% · Premium %2$lld%% · Std %3$lld%%"
+          }
+        }
+      }
+    },
     "IMAX 激光蓝": {
       "extractionState": "stale",
       "localizations": {
@@ -363,6 +453,16 @@
     "ShangHaiHongQiao": {},
     "TIME": {},
     "WATCHED": {},
+    "Z/T/K 普速": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z/T/K Regular"
+          }
+        }
+      }
+    },
     "iCloud 私有同步已连接": {
       "localizations": {
         "en": {
@@ -499,6 +599,16 @@
         }
       }
     },
+    "仅看已撕副券": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detached Stub Only"
+          }
+        }
+      }
+    },
     "从 JSON 备份恢复": {
       "localizations": {
         "en": {
@@ -551,6 +661,16 @@
         }
       }
     },
+    "倒序": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desc"
+          }
+        }
+      }
+    },
     "偏爱放映制式": {
       "localizations": {
         "en": {
@@ -585,6 +705,16 @@
     "兑换码与来源": {},
     "兑换码仅存储在您的设备本地。": {},
     "兑换码已加密隐藏": {},
+    "全选": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select All"
+          }
+        }
+      }
+    },
     "全部": {
       "extractionState": "stale",
       "localizations": {
@@ -736,6 +866,16 @@
         }
       }
     },
+    "出行年份": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year"
+          }
+        }
+      }
+    },
     "分享": {
       "localizations": {
         "en": {
@@ -752,6 +892,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Switch to Compact Stack"
+          }
+        }
+      }
+    },
+    "切时间": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By Date"
+          }
+        }
+      }
+    },
+    "切票价": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By Price"
+          }
+        }
+      }
+    },
+    "列车类型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Train Type"
           }
         }
       }
@@ -809,6 +979,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add Arrival Postmark"
+          }
+        }
+      }
+    },
+    "加盖印章": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Stamp"
           }
         }
       }
@@ -953,12 +1133,42 @@
         }
       }
     },
+    "卧铺": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleeper"
+          }
+        }
+      }
+    },
+    "印章与副券": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamp & Stub"
+          }
+        }
+      }
+    },
     "取消": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        }
+      }
+    },
+    "取消全选": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deselect All"
           }
         }
       }
@@ -1232,6 +1442,16 @@
         }
       }
     },
+    "多选卡片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select Cards"
+          }
+        }
+      }
+    },
     "好的": {
       "localizations": {
         "en": {
@@ -1268,6 +1488,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        }
+      }
+    },
+    "实时": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live"
           }
         }
       }
@@ -1336,6 +1566,26 @@
       }
     },
     "展示最新 %lld 张": {},
+    "已为 %lld 张电影票撕离副券": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torn stubs on %lld movie tickets"
+          }
+        }
+      }
+    },
+    "已为 %lld 张票据统一加盖印章": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamped %lld tickets"
+          }
+        }
+      }
+    },
     "已享 A4 拼版打印、iCloud 同步与全部高级海报主题": {
       "localizations": {
         "en": {
@@ -1353,6 +1603,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Redeemed"
+          }
+        }
+      }
+    },
+    "已使用 (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used (%lld)"
           }
         }
       }
@@ -1379,6 +1639,36 @@
         }
       }
     },
+    "已复原 %lld 张电影票副券": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restored stubs on %lld movie tickets"
+          }
+        }
+      }
+    },
+    "已将 %lld 张卡片移入废纸篓": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moved %lld cards to Trash"
+          }
+        }
+      }
+    },
+    "已将 %lld 张卡片设为「%@」": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marked %1$lld cards as %2$@"
+          }
+        }
+      }
+    },
     "已归档": {
       "extractionState": "stale",
       "localizations": {
@@ -1386,6 +1676,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Archived"
+          }
+        }
+      }
+    },
+    "已撕副券": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torn Stub"
           }
         }
       }
@@ -1413,6 +1713,16 @@
         }
       }
     },
+    "已盖印章": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamped"
+          }
+        }
+      }
+    },
     "已盖戳": {
       "localizations": {
         "en": {
@@ -1433,6 +1743,16 @@
         }
       }
     },
+    "已移除 %lld 张票据的印章": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed stamps from %lld tickets"
+          }
+        }
+      }
+    },
     "已观影纪念": {},
     "已过期": {
       "extractionState": "stale",
@@ -1441,6 +1761,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Expired"
+          }
+        }
+      }
+    },
+    "已过期 (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expired (%lld)"
+          }
+        }
+      }
+    },
+    "已选 %lld 张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Selected"
           }
         }
       }
@@ -1468,6 +1808,36 @@
       }
     },
     "席别": {},
+    "常去到达站": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top Station"
+          }
+        }
+      }
+    },
+    "常去影院": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top Cinema"
+          }
+        }
+      }
+    },
+    "平均票价": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg Price"
+          }
+        }
+      }
+    },
     "平均评分": {
       "extractionState": "stale",
       "localizations": {
@@ -1649,6 +2019,26 @@
       }
     },
     "影片名称（如 沙丘2）": {},
+    "影票状态": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "影院": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinemas"
+          }
+        }
+      }
+    },
     "影院名称（如 北京万达影城 · CBD店）": {},
     "影院粉纸": {
       "extractionState": "stale",
@@ -1693,12 +2083,32 @@
         }
       }
     },
+    "待使用 (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active (%lld)"
+          }
+        }
+      }
+    },
     "待使用 · 即将到来": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Active · Upcoming"
+          }
+        }
+      }
+    },
+    "待出行": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upcoming"
           }
         }
       }
@@ -1769,6 +2179,16 @@
         }
       }
     },
+    "待观影": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upcoming"
+          }
+        }
+      }
+    },
     "待观影 %lld · 票根墙": {
       "extractionState": "stale",
       "localizations": {
@@ -1787,6 +2207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld upcoming · %2$lld cinemas"
+          }
+        }
+      }
+    },
+    "快选": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick"
           }
         }
       }
@@ -1819,6 +2249,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quickly add cards · Ready for movies, concerts & more"
+          }
+        }
+      }
+    },
+    "总票面": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
           }
         }
       }
@@ -1915,6 +2355,16 @@
         }
       }
     },
+    "打卡站": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stations"
+          }
+        }
+      }
+    },
     "打印": {
       "extractionState": "stale",
       "localizations": {
@@ -1964,6 +2414,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Printer Sound: On"
+          }
+        }
+      }
+    },
+    "批量移入废纸篓 (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move %lld to Trash"
           }
         }
       }
@@ -2178,6 +2638,36 @@
         }
       }
     },
+    "收起": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide"
+          }
+        }
+      }
+    },
+    "放映制式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format"
+          }
+        }
+      }
+    },
+    "放映制式分布": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screening Formats"
+          }
+        }
+      }
+    },
     "放映时间": {
       "localizations": {
         "en": {
@@ -2241,6 +2731,26 @@
         }
       }
     },
+    "时间": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        }
+      }
+    },
+    "明细": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        }
+      }
+    },
     "晚霞粉票": {
       "extractionState": "stale",
       "localizations": {
@@ -2285,6 +2795,16 @@
         }
       }
     },
+    "更多": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        }
+      }
+    },
     "更多功能": {
       "localizations": {
         "en": {
@@ -2315,12 +2835,62 @@
         }
       }
     },
+    "最高单程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max Fare"
+          }
+        }
+      }
+    },
     "有效 %lld 张 · 废纸篓 %lld 张": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld Active · %lld in Trash"
+          }
+        }
+      }
+    },
+    "未盖印章": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unstamped"
+          }
+        }
+      }
+    },
+    "未盖印章 (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unstamped (%lld)"
+          }
+        }
+      }
+    },
+    "未盖戳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unstamped"
+          }
+        }
+      }
+    },
+    "未评分": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unrated"
           }
         }
       }
@@ -2364,6 +2934,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aurora Mist"
+          }
+        }
+      }
+    },
+    "查看 %lld 张匹配影票": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show %lld Movie Tickets"
+          }
+        }
+      }
+    },
+    "查看 %lld 张匹配车票": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show %lld Tickets"
           }
         }
       }
@@ -2466,6 +3056,16 @@
         }
       }
     },
+    "正序": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asc"
+          }
+        }
+      }
+    },
     "正面": {},
     "每一张蓝色票根，都是一段抵达的坐标": {},
     "每页自动排版 8 张 86×54mm 实体比例纪念票，支持批量导出全部车票 PDF。": {
@@ -2485,6 +3085,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No matching cards"
+          }
+        }
+      }
+    },
+    "没有符合当前筛选条件的%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching %@"
           }
         }
       }
@@ -2565,6 +3175,26 @@
       }
     },
     "清空废纸篓中的所有 %lld 张卡片？": {},
+    "清空筛选": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        }
+      }
+    },
+    "清空筛选条件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Filters"
+          }
+        }
+      }
+    },
     "火车票": {
       "extractionState": "stale",
       "localizations": {
@@ -2615,6 +3245,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warming thermal head…"
+          }
+        }
+      }
+    },
+    "热门影院": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequent Cinemas"
+          }
+        }
+      }
+    },
+    "热门车站（出发或到达）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequent Stations"
           }
         }
       }
@@ -2843,6 +3493,16 @@
         }
       }
     },
+    "移除印章": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Stamp"
+          }
+        }
+      }
+    },
     "移除观影戳": {
       "localizations": {
         "en": {
@@ -2869,6 +3529,46 @@
     },
     "端侧离线智能识别（Vision）": {},
     "第 %lld 页": {},
+    "筛选": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter"
+          }
+        }
+      }
+    },
+    "筛选火车票": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter Train Tickets"
+          }
+        }
+      }
+    },
+    "筛选电影票": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter Movie Tickets"
+          }
+        }
+      }
+    },
+    "筛选统计": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtered Stats"
+          }
+        }
+      }
+    },
     "类型": {},
     "粘贴文本解析": {
       "localizations": {
@@ -2902,6 +3602,16 @@
         }
       }
     },
+    "纪念邮戳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Postmark"
+          }
+        }
+      }
+    },
     "纪念邮戳墙": {
       "extractionState": "stale",
       "localizations": {
@@ -2931,6 +3641,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Railway Blue"
+          }
+        }
+      }
+    },
+    "统一复原电影票副券": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Movie Stubs"
+          }
+        }
+      }
+    },
+    "统一撕离电影票副券": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tear Movie Stubs"
+          }
+        }
+      }
+    },
+    "统一移除印章": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Stamps"
+          }
+        }
+      }
+    },
+    "统一设为已归档": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark Archived"
           }
         }
       }
@@ -3030,6 +3780,16 @@
         }
       }
     },
+    "观影": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movies"
+          }
+        }
+      }
+    },
     "观影场次": {
       "extractionState": "stale",
       "localizations": {
@@ -3037,6 +3797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Screenings"
+          }
+        }
+      }
+    },
+    "观影年份": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year"
           }
         }
       }
@@ -3098,6 +3868,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Movie Stub Wall"
+          }
+        }
+      }
+    },
+    "观影行程统计": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinema Summary"
           }
         }
       }
@@ -3260,6 +4040,16 @@
     },
     "跳过": {},
     "车厢（如 05车）": {},
+    "车型分布": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Train Types"
+          }
+        }
+      }
+    },
     "车次与站点": {
       "localizations": {
         "en": {
@@ -3271,6 +4061,26 @@
       }
     },
     "车次（如 G12）": {},
+    "车票": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tickets"
+          }
+        }
+      }
+    },
+    "车票状态": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
     "轻点卡片翻回正面 · 下拉收起": {},
     "轻点卡片翻转查看敏感信息 / 印章与打印": {},
     "轻点展开并查看卡片详情": {},
@@ -3346,6 +4156,26 @@
         }
       }
     },
+    "选择": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select"
+          }
+        }
+      }
+    },
+    "选择%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select %@"
+          }
+        }
+      }
+    },
     "邮戳册等待你的第一枚印章": {
       "localizations": {
         "en": {
@@ -3382,6 +4212,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Replay Onboarding"
+          }
+        }
+      }
+    },
+    "重置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        }
+      }
+    },
+    "铁路行程统计": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Railway Summary"
           }
         }
       }
@@ -3473,6 +4323,16 @@
         }
       }
     },
+    "高分 4-5★": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top Rated 4-5★"
+          }
+        }
+      }
+    },
     "高级收藏海报主题与票根长图": {
       "extractionState": "stale",
       "localizations": {
@@ -3491,6 +4351,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "High-Speed (G)"
+          }
+        }
+      }
+    },
+    "高铁 %lld%% · 动车 %lld%% · 普速 %lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "G %1$lld%% · D/C %2$lld%% · Regular %3$lld%%"
           }
         }
       }

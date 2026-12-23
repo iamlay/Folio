@@ -56,6 +56,8 @@
 		F50000000000000000002003 /* Folio/Features/CardTypes/MovieTicket/MovieTicketBackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000001003 /* Folio/Features/CardTypes/MovieTicket/MovieTicketBackView.swift */; };
 		F50000000000000000002004 /* Folio/Features/CardTypes/MovieTicket/MovieTicketPrinterOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000001004 /* Folio/Features/CardTypes/MovieTicket/MovieTicketPrinterOverlay.swift */; };
 		F50000000000000000002005 /* Folio/Features/MovieWall/MovieStubWallSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000001005 /* Folio/Features/MovieWall/MovieStubWallSheet.swift */; };
+		F50000000000000000002006 /* Folio/Features/Deck/FolderTicketFilterSort.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000001006 /* Folio/Features/Deck/FolderTicketFilterSort.swift */; };
+		F50000000000000000002007 /* Folio/Features/Deck/DeckBatchActionDock.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000001007 /* Folio/Features/Deck/DeckBatchActionDock.swift */; };
 		F53F59F60BA562E0A73879EC /* Folio/Core/Models/SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F99BD3F6C1EA301FE99F1965 /* Folio/Core/Models/SampleData.swift */; };
 		FEFAAC2FB45A92705C22B86B /* Folio/Features/CardTypes/TrainTicket/TrainTicketBackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B74229A1E94301B88874274 /* Folio/Features/CardTypes/TrainTicket/TrainTicketBackView.swift */; };
 /* End PBXBuildFile section */
@@ -146,6 +148,8 @@
 		F50000000000000000001003 /* Folio/Features/CardTypes/MovieTicket/MovieTicketBackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/CardTypes/MovieTicket/MovieTicketBackView.swift; sourceTree = "<group>"; };
 		F50000000000000000001004 /* Folio/Features/CardTypes/MovieTicket/MovieTicketPrinterOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/CardTypes/MovieTicket/MovieTicketPrinterOverlay.swift; sourceTree = "<group>"; };
 		F50000000000000000001005 /* Folio/Features/MovieWall/MovieStubWallSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/MovieWall/MovieStubWallSheet.swift; sourceTree = "<group>"; };
+		F50000000000000000001006 /* Folio/Features/Deck/FolderTicketFilterSort.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/Deck/FolderTicketFilterSort.swift; sourceTree = "<group>"; };
+		F50000000000000000001007 /* Folio/Features/Deck/DeckBatchActionDock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/Deck/DeckBatchActionDock.swift; sourceTree = "<group>"; };
 		F537911AB3FFB9728CF7E3AF /* Folio/Features/CardTypes/GiftCard/GiftCardBackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Features/CardTypes/GiftCard/GiftCardBackView.swift; sourceTree = "<group>"; };
 		F7212686322FD3CDF59F76E6 /* Folio/Core/OCR/CardTextParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/OCR/CardTextParser.swift; sourceTree = "<group>"; };
 		F99BD3F6C1EA301FE99F1965 /* Folio/Core/Models/SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folio/Core/Models/SampleData.swift; sourceTree = "<group>"; };
@@ -212,6 +216,8 @@
 				F50000000000000000001005 /* Folio/Features/MovieWall/MovieStubWallSheet.swift */,
 				AF9519B2C9F1478320CA6B1D /* Folio/Features/Deck/CardDetailOverlay.swift */,
 				1F56C88C53DD87D8E97F4B91 /* Folio/Features/Deck/DeckView.swift */,
+				F50000000000000000001006 /* Folio/Features/Deck/FolderTicketFilterSort.swift */,
+				F50000000000000000001007 /* Folio/Features/Deck/DeckBatchActionDock.swift */,
 				55AE16A770464A51129281D9 /* Folio/Features/Deck/TrashSheet.swift */,
 				3CCE3D72322B41F5A1BAA803 /* Folio/Features/Editor/CardEditorSheet.swift */,
 				F100A1B2C3D4E5F600002001 /* Folio/Features/Footprint/RailwayFootprintModel.swift */,
@@ -409,6 +415,8 @@
 				03BF0E96F8BB9E3DE16B64D8 /* Folio/Core/Motion/FolioMotion.swift in Sources */,
 				F50000000000000000002001 /* Folio/Core/Motion/ThermalPrinterAudioEngine.swift in Sources */,
 				C8EAE346D259EC62EDB9BA5C /* Folio/Features/Deck/DeckView.swift in Sources */,
+				F50000000000000000002006 /* Folio/Features/Deck/FolderTicketFilterSort.swift in Sources */,
+				F50000000000000000002007 /* Folio/Features/Deck/DeckBatchActionDock.swift in Sources */,
 				8140822FC343AF18098BD4DF /* Folio/Features/Deck/CardDetailOverlay.swift in Sources */,
 				8A4ACF94D0A3DC38E9A25149 /* Folio/Features/Deck/TrashSheet.swift in Sources */,
 				65EFF071B74A6AF865DE7ED6 /* Folio/Features/Editor/CardEditorSheet.swift in Sources */,
