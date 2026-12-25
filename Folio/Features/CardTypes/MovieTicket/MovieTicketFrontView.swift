@@ -18,39 +18,33 @@ struct MovieTicketFrontView: View {
     }
 
     var body: some View {
-        GeometryReader { proxy in
-            let totalWidth = proxy.size.width
-            let mainWidth = totalWidth * 0.73
-            let stubWidth = totalWidth - mainWidth
+        let formattedDate = payload.formattedDate
+        let formattedTime = payload.formattedTime
+        let displaySerial = payload.displaySerial
+        let mainShape = MovieTicketMainShape(
+            cornerRadius: 14,
+            notchRadius: 6,
+            hasTornTopEdge: hasTornTopEdge
+        )
+        let stubShape = MovieTicketStubShape(
+            cornerRadius: 14,
+            notchRadius: 6,
+            hasTornTopEdge: hasTornTopEdge
+        )
 
-            HStack(spacing: 0) {
-                // MARK: - Main Ticket Body (73%)
+        MovieTicketSplitLayout(mainRatio: 0.73) {
+            // MARK: - Main Ticket Body (73%)
+            ZStack {
+                // Single clipped paper background layer (avoids 3 redundant shape masks per ticket)
                 ZStack {
-                    MovieTicketMainShape(
-                        cornerRadius: 14,
-                        notchRadius: 6,
-                        hasTornTopEdge: hasTornTopEdge
-                    )
-                    .fill(
-                        LinearGradient(
-                            colors: card.theme.gradientColors,
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
+                    LinearGradient(
+                        colors: card.theme.gradientColors,
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
                     )
 
-                    // Subtle thermal paper roller micro-stripes & paper highlight
-                    ThermalPaperTextureOverlay(isDark: palette.isDark)
-                        .clipShape(
-                            MovieTicketMainShape(
-                                cornerRadius: 14,
-                                notchRadius: 6,
-                                hasTornTopEdge: hasTornTopEdge
-                            )
-                        )
-                        .allowsHitTesting(false)
+                    ThermalPaperTextureOverlay(isDark: palette.isDark, showMicroStripes: !isCompact)
 
-                    // Pre-printed top micro-ribbon on classic thermal & box-office pink tickets
                     if palette.hasPreprintedTopRibbon {
                         VStack(spacing: 0) {
                             Rectangle()
@@ -58,224 +52,203 @@ struct MovieTicketFrontView: View {
                                 .frame(height: hasTornTopEdge ? 7 : 4)
                             Spacer()
                         }
-                        .clipShape(
-                            MovieTicketMainShape(
-                                cornerRadius: 14,
-                                notchRadius: 6,
-                                hasTornTopEdge: hasTornTopEdge
-                            )
-                        )
-                        .allowsHitTesting(false)
+                    }
+                }
+                .clipShape(mainShape)
+                .allowsHitTesting(false)
+
+                // Main Content
+                VStack(alignment: .leading, spacing: 0) {
+                    // Row 1: Cinema Header + Serial
+                    HStack(alignment: .center, spacing: 5) {
+                        MovieCircledMark(character: "影", color: palette.accent)
+                        Text(payload.cinemaName)
+                            .font(.system(size: isCompact ? 9.5 : 11, weight: .semibold))
+                            .foregroundStyle(palette.ink)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.78)
+
+                        Spacer(minLength: 4)
+
+                        Text("NO.\(displaySerial)")
+                            .font(.system(size: isCompact ? 8 : 9.5, weight: .bold, design: .monospaced))
+                            .foregroundStyle(palette.accent)
+                            .lineLimit(1)
+                    }
+                    .padding(.bottom, isCompact ? 4 : 6)
+                    .overlay(alignment: .bottom) {
+                        HorizontalDashedLine()
+                            .stroke(palette.divider, style: StrokeStyle(lineWidth: 0.75, dash: [3, 2.5]))
+                            .frame(height: 1)
                     }
 
-                    // Main Content
-                    VStack(alignment: .leading, spacing: 0) {
-                        // Row 1: Cinema Header + Serial
-                        HStack(alignment: .center, spacing: 5) {
-                            MovieCircledMark(character: "影", color: palette.accent)
-                            Text(payload.cinemaName)
-                                .font(.system(size: isCompact ? 9.5 : 11, weight: .semibold))
+                    if isCompact {
+                        // Keep title pinned tightly inside the top ~84pt visible band when cards are stacked
+                        Spacer().frame(height: 5)
+                    } else {
+                        Spacer(minLength: 4)
+                    }
+
+                    // Row 2: Movie Title & Format Pill
+                    VStack(alignment: .leading, spacing: isCompact ? 2.5 : 2) {
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            Text(payload.movieTitle)
+                                .font(.system(size: isCompact ? 18 : 19.5, weight: .heavy, design: .rounded))
                                 .foregroundStyle(palette.ink)
                                 .lineLimit(1)
-                                .minimumScaleFactor(0.78)
+                                .minimumScaleFactor(0.72)
 
-                            Spacer(minLength: 4)
+                            Spacer(minLength: 2)
 
-                            Text("NO.\(payload.displaySerial)")
-                                .font(.system(size: isCompact ? 8 : 9.5, weight: .bold, design: .monospaced))
-                                .foregroundStyle(palette.accent)
+                            Text(payload.primaryFormatBadge)
+                                .font(.system(size: 8.5, weight: .bold, design: .monospaced))
+                                .foregroundStyle(palette.isDark ? palette.accent : palette.ink)
+                                .padding(.horizontal, 5)
+                                .padding(.vertical, 2)
+                                .background(palette.badgeBg, in: RoundedRectangle(cornerRadius: 4, style: .continuous))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 4, style: .continuous)
+                                        .strokeBorder(palette.badgeBorder, lineWidth: 0.7)
+                                )
                                 .lineLimit(1)
-                        }
-                        .padding(.bottom, isCompact ? 4 : 6)
-                        .overlay(alignment: .bottom) {
-                            HorizontalDashedLine()
-                                .stroke(palette.divider, style: StrokeStyle(lineWidth: 0.75, dash: [3, 2.5]))
-                                .frame(height: 1)
                         }
 
                         if isCompact {
-                            // Keep title pinned tightly inside the top ~84pt visible band when cards are stacked
-                            Spacer().frame(height: 5)
-                        } else {
-                            Spacer(minLength: 4)
-                        }
-
-                        // Row 2: Movie Title & Format Pill
-                        VStack(alignment: .leading, spacing: isCompact ? 2.5 : 2) {
-                            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                                Text(payload.movieTitle)
-                                    .font(.system(size: isCompact ? 18 : 19.5, weight: .heavy, design: .rounded))
-                                    .foregroundStyle(palette.ink)
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.72)
-
-                                Spacer(minLength: 2)
-
-                                Text(payload.primaryFormatBadge)
-                                    .font(.system(size: 8.5, weight: .bold, design: .monospaced))
-                                    .foregroundStyle(palette.isDark ? palette.accent : palette.ink)
-                                    .padding(.horizontal, 5)
-                                    .padding(.vertical, 2)
-                                    .background(palette.badgeBg, in: RoundedRectangle(cornerRadius: 4, style: .continuous))
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 4, style: .continuous)
-                                            .strokeBorder(palette.badgeBorder, lineWidth: 0.7)
-                                    )
-                                    .lineLimit(1)
+                            // Show glanceable date, time & hall right beneath the title inside the exposed 84pt strip
+                            HStack(spacing: 4) {
+                                Text("\(formattedDate) \(formattedTime)")
+                                    .font(.system(size: 9.5, weight: .semibold, design: .monospaced))
+                                Text("·")
+                                Text(payload.hallName)
+                                    .font(.system(size: 9.5, weight: .medium))
                             }
-
-                            if isCompact {
-                                // Show glanceable date, time & hall right beneath the title inside the exposed 84pt strip
-                                HStack(spacing: 4) {
-                                    Text("\(payload.formattedDate) \(payload.formattedTime)")
-                                        .font(.system(size: 9.5, weight: .semibold, design: .monospaced))
-                                    Text("·")
-                                    Text(payload.hallName)
-                                        .font(.system(size: 9.5, weight: .medium))
-                                }
+                            .foregroundStyle(palette.muted)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+                        } else if !payload.originalTitle.isEmpty {
+                            Text("\(payload.originalTitle.uppercased()) · \(payload.formatLabel)")
+                                .font(.system(size: 8, weight: .medium, design: .monospaced))
                                 .foregroundStyle(palette.muted)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.75)
-                            } else if !payload.originalTitle.isEmpty {
-                                Text("\(payload.originalTitle.uppercased()) · \(payload.formatLabel)")
-                                    .font(.system(size: 8, weight: .medium, design: .monospaced))
-                                    .foregroundStyle(palette.muted)
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.75)
-                            } else if !payload.formatLabel.isEmpty {
-                                Text(payload.formatLabel)
-                                    .font(.system(size: 8.5, weight: .medium))
-                                    .foregroundStyle(palette.muted)
-                                    .lineLimit(1)
-                            }
+                        } else if !payload.formatLabel.isEmpty {
+                            Text(payload.formatLabel)
+                                .font(.system(size: 8.5, weight: .medium))
+                                .foregroundStyle(palette.muted)
+                                .lineLimit(1)
                         }
+                    }
 
-                        Spacer(minLength: isCompact ? 34 : 6)
+                    Spacer(minLength: isCompact ? 34 : 6)
 
-                        // Row 3: Dark-Theater High-Legibility Logistics Grid (Hall / Seat / Time)
-                        HStack(alignment: .bottom, spacing: 8) {
-                            VStack(alignment: .leading, spacing: 1.5) {
-                                Text("HALL 影厅")
-                                    .font(.system(size: 7, weight: .semibold, design: .monospaced))
-                                    .foregroundStyle(palette.muted)
-                                Text(payload.hallName)
-                                    .font(.system(size: isCompact ? 10.5 : 11.5, weight: .bold))
-                                    .foregroundStyle(palette.ink)
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.72)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-
-                            VStack(alignment: .leading, spacing: 1.5) {
-                                Text("SEAT 座位")
-                                    .font(.system(size: 7, weight: .semibold, design: .monospaced))
-                                    .foregroundStyle(palette.muted)
-                                Text(payload.seatLabel)
-                                    .font(.system(size: isCompact ? 12 : 13.5, weight: .heavy, design: .monospaced))
-                                    .foregroundStyle(palette.isDark ? palette.accent : palette.ink)
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.72)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-
-                            VStack(alignment: .trailing, spacing: 1.5) {
-                                Text("TIME")
-                                    .font(.system(size: 7, weight: .semibold, design: .monospaced))
-                                    .foregroundStyle(palette.muted)
-                                Text(payload.formattedTime)
-                                    .font(.system(size: isCompact ? 11.5 : 13, weight: .heavy, design: .monospaced))
-                                    .foregroundStyle(palette.ink)
-                                    .lineLimit(1)
-                            }
-                        }
-                        .padding(.vertical, isCompact ? 5 : 6.5)
-                        .overlay(alignment: .top) {
-                            Rectangle()
-                                .fill(palette.divider)
-                                .frame(height: 0.7)
-                        }
-                        .overlay(alignment: .bottom) {
-                            HorizontalDashedLine()
-                                .stroke(palette.divider, style: StrokeStyle(lineWidth: 0.75, dash: [3, 2.5]))
-                                .frame(height: 1)
-                        }
-
-                        // Row 4: Date, Channel, Price & Compliance Footer
-                        HStack(alignment: .center, spacing: 5) {
-                            Text(payload.formattedDate)
-                                .font(.system(size: 9, weight: .semibold, design: .monospaced))
-                                .foregroundStyle(palette.ink.opacity(0.88))
-
-                            if !payload.channel.isEmpty {
-                                Text(payload.channel)
-                                    .font(.system(size: 8, weight: .medium))
-                                    .foregroundStyle(palette.muted)
-                                    .padding(.horizontal, 4.5)
-                                    .padding(.vertical, 1.5)
-                                    .background(palette.bandBg, in: RoundedRectangle(cornerRadius: 3.5, style: .continuous))
-                                    .lineLimit(1)
-                            }
-
-                            Spacer(minLength: 4)
-
-                            Text(payload.formattedTicketPrice)
-                                .font(.system(size: 10.5, weight: .bold, design: .monospaced))
+                    // Row 3: Dark-Theater High-Legibility Logistics Grid (Hall / Seat / Time)
+                    HStack(alignment: .bottom, spacing: 8) {
+                        VStack(alignment: .leading, spacing: 1.5) {
+                            Text("HALL 影厅")
+                                .font(.system(size: 7, weight: .semibold, design: .monospaced))
+                                .foregroundStyle(palette.muted)
+                            Text(payload.hallName)
+                                .font(.system(size: isCompact ? 10.5 : 11.5, weight: .bold))
                                 .foregroundStyle(palette.ink)
-
-                            MovieCircledMark(character: "网", color: palette.muted)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.72)
                         }
-                        .padding(.top, isCompact ? 5 : 6)
-                    }
-                    .padding(.leading, 14)
-                    .padding(.trailing, 12)
-                    .padding(.top, hasTornTopEdge ? 14 : (isCompact ? 10 : 12))
-                    .padding(.bottom, isCompact ? 9 : 11)
+                        .frame(maxWidth: .infinity, alignment: .leading)
 
-                    // Optional Watched Commemorative Stamp
-                    if payload.hasWatchedStamp {
-                        MovieWatchedStampView(
-                            dateText: payload.formattedStampDate,
-                            tint: palette.accent,
-                            isDarkPaper: palette.isDark
-                        )
-                        .rotationEffect(.degrees(-14))
-                        .offset(x: mainWidth * 0.27, y: isCompact ? 12 : 16)
+                        VStack(alignment: .leading, spacing: 1.5) {
+                            Text("SEAT 座位")
+                                .font(.system(size: 7, weight: .semibold, design: .monospaced))
+                                .foregroundStyle(palette.muted)
+                            Text(payload.seatLabel)
+                                .font(.system(size: isCompact ? 12 : 13.5, weight: .heavy, design: .monospaced))
+                                .foregroundStyle(palette.isDark ? palette.accent : palette.ink)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.72)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                        VStack(alignment: .trailing, spacing: 1.5) {
+                            Text("TIME")
+                                .font(.system(size: 7, weight: .semibold, design: .monospaced))
+                                .foregroundStyle(palette.muted)
+                            Text(formattedTime)
+                                .font(.system(size: isCompact ? 11.5 : 13, weight: .heavy, design: .monospaced))
+                                .foregroundStyle(palette.ink)
+                                .lineLimit(1)
+                        }
                     }
+                    .padding(.vertical, isCompact ? 5 : 6.5)
+                    .overlay(alignment: .top) {
+                        Rectangle()
+                            .fill(palette.divider)
+                            .frame(height: 0.7)
+                    }
+                    .overlay(alignment: .bottom) {
+                        HorizontalDashedLine()
+                            .stroke(palette.divider, style: StrokeStyle(lineWidth: 0.75, dash: [3, 2.5]))
+                            .frame(height: 1)
+                    }
+
+                    // Row 4: Date, Channel, Price & Compliance Footer
+                    HStack(alignment: .center, spacing: 5) {
+                        Text(formattedDate)
+                            .font(.system(size: 9, weight: .semibold, design: .monospaced))
+                            .foregroundStyle(palette.ink.opacity(0.88))
+
+                        if !payload.channel.isEmpty {
+                            Text(payload.channel)
+                                .font(.system(size: 8, weight: .medium))
+                                .foregroundStyle(palette.muted)
+                                .padding(.horizontal, 4.5)
+                                .padding(.vertical, 1.5)
+                                .background(palette.bandBg, in: RoundedRectangle(cornerRadius: 3.5, style: .continuous))
+                                .lineLimit(1)
+                        }
+
+                        Spacer(minLength: 4)
+
+                        Text(payload.formattedTicketPrice)
+                            .font(.system(size: 10.5, weight: .bold, design: .monospaced))
+                            .foregroundStyle(palette.ink)
+
+                        MovieCircledMark(character: "网", color: palette.muted)
+                    }
+                    .padding(.top, isCompact ? 5 : 6)
                 }
-                .frame(width: mainWidth, height: proxy.size.height)
-                .overlay {
-                    MovieTicketMainShape(
-                        cornerRadius: 14,
-                        notchRadius: 6,
-                        hasTornTopEdge: hasTornTopEdge
+                .padding(.leading, 14)
+                .padding(.trailing, 12)
+                .padding(.top, hasTornTopEdge ? 14 : (isCompact ? 10 : 12))
+                .padding(.bottom, isCompact ? 9 : 11)
+            }
+            .overlay(alignment: .trailing) {
+                if payload.hasWatchedStamp {
+                    MovieWatchedStampView(
+                        dateText: payload.formattedStampDate,
+                        tint: palette.accent,
+                        isDarkPaper: palette.isDark
                     )
+                    .rotationEffect(.degrees(-14))
+                    .padding(.trailing, 20)
+                    .offset(y: isCompact ? 12 : 16)
+                    .allowsHitTesting(false)
+                }
+            }
+            .overlay {
+                mainShape
                     .stroke(palette.border, lineWidth: 0.7)
-                }
+                    .allowsHitTesting(false)
+            }
 
-                // MARK: - Right Tear-Off Stub (27%)
+            // MARK: - Right Tear-Off Stub (27%)
+            ZStack {
                 ZStack {
-                    MovieTicketStubShape(
-                        cornerRadius: 14,
-                        notchRadius: 6,
-                        hasTornTopEdge: hasTornTopEdge
-                    )
-                    .fill(
-                        LinearGradient(
-                            colors: card.theme.gradientColors,
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
+                    LinearGradient(
+                        colors: card.theme.gradientColors,
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
                     )
 
-                    ThermalPaperTextureOverlay(isDark: palette.isDark)
-                        .clipShape(
-                            MovieTicketStubShape(
-                                cornerRadius: 14,
-                                notchRadius: 6,
-                                hasTornTopEdge: hasTornTopEdge
-                            )
-                        )
-                        .allowsHitTesting(false)
+                    ThermalPaperTextureOverlay(isDark: palette.isDark, showMicroStripes: !isCompact)
 
                     if palette.hasPreprintedTopRibbon {
                         VStack(spacing: 0) {
@@ -284,113 +257,110 @@ struct MovieTicketFrontView: View {
                                 .frame(height: hasTornTopEdge ? 7 : 4)
                             Spacer()
                         }
-                        .clipShape(
-                            MovieTicketStubShape(
-                                cornerRadius: 14,
-                                notchRadius: 6,
-                                hasTornTopEdge: hasTornTopEdge
-                            )
+                    }
+                }
+                .clipShape(stubShape)
+                .allowsHitTesting(false)
+
+                // Vertical Perforation Seam
+                HStack {
+                    VerticalDashedLine()
+                        .stroke(palette.divider, style: StrokeStyle(lineWidth: 1.1, dash: [3.2, 2.8]))
+                        .frame(width: 1.2)
+                        .padding(.vertical, 8)
+                    Spacer()
+                }
+                .allowsHitTesting(false)
+
+                // Stub Content
+                VStack(spacing: 0) {
+                    VStack(spacing: 1.5) {
+                        Text("副券 STUB")
+                            .font(.system(size: 7, weight: .bold, design: .monospaced))
+                            .foregroundStyle(palette.muted)
+                        Text(payload.seatLabel)
+                            .font(.system(size: 9.5, weight: .heavy, design: .monospaced))
+                            .foregroundStyle(palette.ink)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.65)
+                        if isCompact {
+                            Text(formattedTime)
+                                .font(.system(size: 8.5, weight: .bold, design: .monospaced))
+                                .foregroundStyle(palette.accent)
+                                .padding(.top, 1)
+                        }
+                    }
+
+                    Spacer(minLength: 4)
+
+                    // Authentic vertical thermal barcode (single combined Path)
+                    HStack(spacing: 4) {
+                        VerticalThermalBarcodeView(
+                            seed: payload.ticketCode.isEmpty ? payload.movieTitle + formattedDate : payload.ticketCode,
+                            color: palette.ink
                         )
-                        .allowsHitTesting(false)
+                        .frame(width: 18, height: isCompact ? 56 : 72)
+
+                        Text(compactStubCode)
+                            .font(.system(size: 6.5, weight: .semibold, design: .monospaced))
+                            .foregroundStyle(palette.muted)
+                            .rotationEffect(.degrees(90))
+                            .fixedSize()
+                            .frame(width: 9, height: isCompact ? 56 : 72)
                     }
 
-                    // Vertical Perforation Seam
-                    HStack {
-                        VerticalDashedLine()
-                            .stroke(palette.divider, style: StrokeStyle(lineWidth: 1.1, dash: [3.2, 2.8]))
-                            .frame(width: 1.2)
-                            .padding(.vertical, 8)
-                        Spacer()
+                    Spacer(minLength: 4)
+
+                    VStack(spacing: 1) {
+                        Text(formattedTime)
+                            .font(.system(size: 9.5, weight: .bold, design: .monospaced))
+                            .foregroundStyle(palette.ink)
+                        Text(payload.isStubTorn ? "✓ 已检票" : "检票留存")
+                            .font(.system(size: 7.5, weight: .semibold))
+                            .foregroundStyle(payload.isStubTorn ? palette.accent : palette.muted)
+                            .lineLimit(1)
                     }
-                    .allowsHitTesting(false)
-
-                    // Stub Content
-                    VStack(spacing: 0) {
-                        VStack(spacing: 1.5) {
-                            Text("副券 STUB")
-                                .font(.system(size: 7, weight: .bold, design: .monospaced))
-                                .foregroundStyle(palette.muted)
-                            Text(payload.seatLabel)
-                                .font(.system(size: 9.5, weight: .heavy, design: .monospaced))
-                                .foregroundStyle(palette.ink)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.65)
-                            if isCompact {
-                                Text(payload.formattedTime)
-                                    .font(.system(size: 8.5, weight: .bold, design: .monospaced))
-                                    .foregroundStyle(palette.accent)
-                                    .padding(.top, 1)
-                            }
-                        }
-
-                        Spacer(minLength: 4)
-
-                        // Authentic vertical thermal barcode
-                        HStack(spacing: 4) {
-                            VerticalThermalBarcodeView(
-                                seed: payload.ticketCode.isEmpty ? payload.movieTitle + payload.formattedDate : payload.ticketCode,
-                                color: palette.ink
-                            )
-                            .frame(width: 18, height: isCompact ? 56 : 72)
-
-                            Text(compactStubCode)
-                                .font(.system(size: 6.5, weight: .semibold, design: .monospaced))
-                                .foregroundStyle(palette.muted)
-                                .rotationEffect(.degrees(90))
-                                .fixedSize()
-                                .frame(width: 9, height: isCompact ? 56 : 72)
-                        }
-
-                        Spacer(minLength: 4)
-
-                        VStack(spacing: 1) {
-                            Text(payload.formattedTime)
-                                .font(.system(size: 9.5, weight: .bold, design: .monospaced))
-                                .foregroundStyle(palette.ink)
-                            Text(payload.isStubTorn ? "✓ 已检票" : "检票留存")
-                                .font(.system(size: 7.5, weight: .semibold))
-                                .foregroundStyle(payload.isStubTorn ? palette.accent : palette.muted)
-                                .lineLimit(1)
-                        }
-                    }
-                    .padding(.leading, 8)
-                    .padding(.trailing, 7)
-                    .padding(.top, hasTornTopEdge ? 14 : 11)
-                    .padding(.bottom, 10)
                 }
-                .frame(width: stubWidth, height: proxy.size.height)
-                .overlay {
-                    MovieTicketStubShape(
-                        cornerRadius: 14,
-                        notchRadius: 6,
-                        hasTornTopEdge: hasTornTopEdge
-                    )
-                    .stroke(palette.border, lineWidth: 0.7)
-                }
-                .rotationEffect(.degrees(showStubDetached ? 5.2 : 0), anchor: .topLeading)
-                .offset(x: showStubDetached ? 7 : 0, y: showStubDetached ? 5 : 0)
-                .opacity(showStubDetached ? 0.84 : 1.0)
-                .animation(FolioMotion.stampSpring, value: showStubDetached)
+                .padding(.leading, 8)
+                .padding(.trailing, 7)
+                .padding(.top, hasTornTopEdge ? 14 : 11)
+                .padding(.bottom, 10)
             }
+            .overlay {
+                stubShape
+                    .stroke(palette.border, lineWidth: 0.7)
+                    .allowsHitTesting(false)
+            }
+            .rotationEffect(.degrees(showStubDetached ? 5.2 : 0), anchor: .topLeading)
+            .offset(x: showStubDetached ? 7 : 0, y: showStubDetached ? 5 : 0)
+            .opacity(showStubDetached ? 0.84 : 1.0)
+            .animation(FolioMotion.stampSpring, value: showStubDetached)
         }
         .aspectRatio(1.586, contentMode: .fit)
-        .drawingGroup(opaque: false)
+        .movieTicketRasterized(motion != nil || hasTornTopEdge)
         .overlay {
-            MotionSpecularSheenView(
-                motion: motion,
-                fallbackTiltX: tiltX,
-                fallbackTiltY: tiltY,
-                cornerRadius: 14,
-                intensity: palette.isDark ? 0.22 : 0.14
-            )
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            if motion != nil || tiltX != 0 || tiltY != 0 || !isCompact {
+                MotionSpecularSheenView(
+                    motion: motion,
+                    fallbackTiltX: tiltX,
+                    fallbackTiltY: tiltY,
+                    cornerRadius: 14,
+                    intensity: palette.isDark ? 0.22 : 0.14
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
         }
         .background {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill((card.theme.gradientColors.last ?? Color.white).opacity(0.85))
+                .fill(card.theme.gradientColors.last ?? Color.white)
                 .padding(.horizontal, 6)
                 .padding(.vertical, 2)
-                .shadow(color: .black.opacity(palette.isDark ? 0.36 : 0.22), radius: 12, x: 0, y: 7)
+                .shadow(
+                    color: .black.opacity(palette.isDark ? 0.34 : 0.20),
+                    radius: isCompact ? 8 : 12,
+                    x: 0,
+                    y: isCompact ? 5 : 7
+                )
         }
     }
 
@@ -490,10 +460,51 @@ private struct MovieTicketPaperStyle {
     }
 }
 
+// MARK: - Single-Pass Split Layout & Rasterization Helper
+
+private struct MovieTicketSplitLayout: Layout {
+    var mainRatio: CGFloat = 0.73
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 340
+        let height = proposal.height ?? (width / 1.586)
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard subviews.count == 2 else { return }
+        let mainWidth = bounds.width * mainRatio
+        let stubWidth = bounds.width - mainWidth
+
+        subviews[0].place(
+            at: CGPoint(x: bounds.minX, y: bounds.minY),
+            anchor: .topLeading,
+            proposal: ProposedViewSize(width: mainWidth, height: bounds.height)
+        )
+        subviews[1].place(
+            at: CGPoint(x: bounds.minX + mainWidth, y: bounds.minY),
+            anchor: .topLeading,
+            proposal: ProposedViewSize(width: stubWidth, height: bounds.height)
+        )
+    }
+}
+
+private extension View {
+    @ViewBuilder
+    func movieTicketRasterized(_ enabled: Bool) -> some View {
+        if enabled {
+            self.drawingGroup(opaque: false)
+        } else {
+            self
+        }
+    }
+}
+
 // MARK: - Supporting Shapes & Micro-Components
 
 private struct ThermalPaperTextureOverlay: View {
     let isDark: Bool
+    var showMicroStripes: Bool = true
 
     var body: some View {
         ZStack {
@@ -507,13 +518,17 @@ private struct ThermalPaperTextureOverlay: View {
                 endPoint: .bottomTrailing
             )
 
-            Canvas { context, size in
-                let step: CGFloat = 4
-                let lineColor = isDark ? Color.white.opacity(0.018) : Color.black.opacity(0.016)
-                var y: CGFloat = 2
-                while y < size.height {
-                    context.fill(Path(CGRect(x: 0, y: y, width: size.width, height: 0.6)), with: .color(lineColor))
-                    y += step
+            if showMicroStripes {
+                Canvas { context, size in
+                    let step: CGFloat = 4
+                    let lineColor = isDark ? Color.white.opacity(0.018) : Color.black.opacity(0.016)
+                    var stripes = Path()
+                    var y: CGFloat = 2
+                    while y < size.height {
+                        stripes.addRect(CGRect(x: 0, y: y, width: size.width, height: 0.6))
+                        y += step
+                    }
+                    context.fill(stripes, with: .color(lineColor))
                 }
             }
         }
@@ -709,6 +724,7 @@ private struct VerticalThermalBarcodeView: View {
                 hash = hash &* 16_777_619
             }
 
+            var bars = Path()
             var y: CGFloat = 0
             var index: UInt32 = 0
             while y < size.height && index < 42 {
@@ -716,12 +732,12 @@ private struct VerticalThermalBarcodeView: View {
                 let barHeight = CGFloat((hash % 3) + 1) * 1.35
                 let gap = CGFloat(((hash >> 3) % 2) + 1) * 1.25
                 if y + barHeight <= size.height {
-                    let rect = CGRect(x: 0, y: y, width: size.width, height: barHeight)
-                    context.fill(Path(rect), with: .color(color.opacity(0.86)))
+                    bars.addRect(CGRect(x: 0, y: y, width: size.width, height: barHeight))
                 }
                 y += barHeight + gap
                 index += 1
             }
+            context.fill(bars, with: .color(color.opacity(0.86)))
         }
     }
 }

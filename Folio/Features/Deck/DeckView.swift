@@ -304,9 +304,13 @@ struct DeckView: View {
         return cards.first(where: { $0.id == selectedCardID })
     }
 
-    private var compactStackSpacing: CGFloat {
-        let cardHeight = deckCardWidth / 1.586
-        return -max(108, cardHeight - 84)
+    private var deckCardHeight: CGFloat {
+        deckCardWidth / 1.586
+    }
+
+    private var compactExposedStep: CGFloat {
+        let cardHeight = deckCardHeight
+        return max(60, cardHeight - max(108, cardHeight - 84))
     }
 
     private func folderSummaryLine(for category: CardCategory) -> String {
@@ -1547,20 +1551,20 @@ struct DeckView: View {
 
     private func cardStackList(items: [FolioCard], heroPrefix: String) -> some View {
         let hasAnySelection = isMultiSelectMode && !selectedCardIDs.isEmpty
+        let cardHeight = deckCardHeight
+        let exposedStep = compactExposedStep
 
-        return LazyVStack(spacing: isExpandedDeck ? 16 : compactStackSpacing) {
+        // Keep strictly non-negative spacing and deterministic positive row heights so
+        // LazyVStack never recomputes negative-overlap scroll anchors or snaps at the bottom.
+        return LazyVStack(spacing: isExpandedDeck ? 16 : 0) {
             ForEach(Array(items.enumerated()), id: \.element.id) { idx, card in
                 let heroID = "\(heroPrefix)-\(card.id.uuidString)"
                 let isHeroSelected = selectedCardID == card.id && selectedCardHeroID == heroID
                 let isMultiSelected = isMultiSelectMode && selectedCardIDs.contains(card.id)
                 let isLastCard = idx == items.count - 1
+                let rowHeight: CGFloat = (isExpandedDeck || isLastCard) ? cardHeight : exposedStep
 
-                ZStack {
-                    Color.clear
-                        .aspectRatio(1.586, contentMode: .fit)
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-
+                ZStack(alignment: .top) {
                     if !isHeroSelected {
                         ZStack(alignment: .topTrailing) {
                             CardFrontRouterView(
@@ -1585,6 +1589,7 @@ struct DeckView: View {
                                 .padding(.trailing, 10)
                             }
                         }
+                        .frame(height: cardHeight)
                         .scaleEffect(isMultiSelected ? 1.015 : 1.0)
                         .opacity(hasAnySelection && !isMultiSelected ? 0.70 : 1.0)
                         .animation(FolioMotion.deckSpring, value: isMultiSelected)
@@ -1605,6 +1610,7 @@ struct DeckView: View {
                         .accessibilityHint(isMultiSelectMode ? "轻点勾选或取消勾选卡片" : "轻点展开并查看卡片详情")
                     }
                 }
+                .frame(maxWidth: .infinity, minHeight: rowHeight, maxHeight: rowHeight, alignment: .top)
                 .zIndex(Double(idx))
             }
         }

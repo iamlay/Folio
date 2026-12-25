@@ -362,7 +362,7 @@ struct MovieStubWallSheet: View {
             }
 
             // Organic Tactile Stub Wall
-            VStack(spacing: 16) {
+            LazyVStack(spacing: 16) {
                 ForEach(Array(stats.items.enumerated()), id: \.element.id) { index, item in
                     let tilt: Double = index % 3 == 0 ? -1.1 : (index % 3 == 1 ? 0.9 : -0.4)
                     Button {
